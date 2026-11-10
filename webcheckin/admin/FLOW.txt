@@ -1,0 +1,148 @@
+Aarya Stays — web check-in data and backend flow
+=================================================
+Living notes for /webcheckin/admin. Update this file when the stored shape,
+routes, filters, or storage layout change.
+
+Last updated: 2026-11-09
+
+
+What this is
+------------
+Public form: https://www.aaryastays.com/webcheckin
+  aaryastays.com/webcheckin redirects to the www host, which is the canonical site.
+  /check-in permanently redirects to /webcheckin.
+Staff review: https://www.aaryastays.com/webcheckin/admin
+
+
+Guest path
+----------
+1. CheckInPortal collects the form. Photos stay in the browser as data URLs.
+2. submitCheckIn POSTs only file names, slots, and content types to
+   /api/webcheckin/uploads.
+3. That route returns a short-lived S3 POST form for each photo, plus a signed
+   plan. The browser uploads each photo directly to incoming/{id}/ in the bucket.
+   This avoids the host's request-size limit. Photos are JPEG, PNG, or WebP,
+   at most 8 MB each.
+4. submitCheckIn then POSTs the guest fields and the signed plan to
+   /api/webcheckin. The server checks the signature, confirms each upload,
+   copies it to media/{id}/, writes records/{id}.json, and deletes the
+   incoming copies.
+5. The guest sees "Submission received" only after the record is stored.
+   Unfinished incoming files expire after one day.
+
+
+Object layout
+-------------
+Bucket: WEBCHECKIN_BUCKET (aarya-stays-webcheckin-187520076593)
+Region: AWS_REGION (ap-southeast-2). Do not create this bucket in another Region.
+
+incoming/{id}/{slot}.jpg|png|webp
+  Temporary photo upload. Copied into media/ when the record is saved.
+  A lifecycle rule deletes anything still here after 1 day.
+
+records/{id}.json
+  Guest fields and file pointers. No image bytes.
+
+media/{id}/aadhaar-front-{n}.jpg|png|webp
+media/{id}/aadhaar-back-{n}.jpg|png|webp
+media/{id}/live-photo.jpg|png|webp
+media/{id}/signature.png
+media/{id}/couple-1.jpg|png|webp
+media/{id}/couple-2.jpg|png|webp
+media/{id}/couple-3.jpg|png|webp
+  Couple files exist only when purpose of stay is Couple.
+
+Record fields
+  id, submittedAt (UTC ISO)
+  firstName, lastName, gender, purposeOfStay, ageGroup, nationality
+  arrivalDate, departureDate (YYYY-MM-DD)
+  contactIso, contactDialCode, contactNumber
+  whatsappSameAsContact, whatsappIso, whatsappDialCode, whatsappNumber
+  houseRulesAccepted
+  aadhaarFront[], aadhaarBack[]  each item: key, name, contentType
+  livePhoto, signature           key, name, contentType
+  couplePics                     pic1, pic2, pic3 or null
+
+
+Admin path
+----------
+Page: /webcheckin/admin
+Sign-in: POST /api/webcheckin/session with the password in CHECKIN_ADMIN_PASSWORD.
+  Sets an httpOnly cookie for 12 hours. DELETE clears it.
+List: GET /api/webcheckin/records
+  Reads every records/*.json object, filters in the app, returns 50 rows per page.
+  Submitted dates are matched in Asia/Kolkata. Arrival and departure use the
+  stored calendar dates.
+Export: GET /api/webcheckin/export
+  Same filters as the list, every matching row, one Excel sheet.
+  Photos are not embedded. The sheet has file names.
+Files: GET /api/webcheckin/media?key=media/{id}/...
+  Streams the private object after the admin cookie is checked.
+
+Filters, all optional, combined together
+  The filter panel is closed until the filter icon, left of Export Excel, is opened.
+  A click outside the panel closes it.
+  Clear and Apply live inside that panel.
+  search                                          one box matched against name, gender,
+                                                  purpose, age group, nationality, phones,
+                                                  arrival, departure, and submitted time
+  gender, purposeOfStay, ageGroup, nationality    exact
+  arrivalFrom                                     arrival on or after this date
+  departureTo                                     departure on or before this date
+
+
+Security on the bucket
+----------------------
+Block Public Access is on.
+Object ownership is bucket-owner-enforced, so ACLs are not used.
+Default encryption is SSE-S3 (AES-256). Each upload also sets AES256.
+A bucket policy denies requests that are not HTTPS.
+Versioning is on.
+Incomplete multipart uploads are aborted after 7 days.
+The dashboard is not linked from the public site and is marked noindex.
+
+Still recommended, not turned on here because each one is a separate resource
+and a separate charge:
+  S3 server access logging into its own bucket
+  CloudTrail data events for this bucket
+  CloudWatch request metrics
+  A customer-managed KMS key if identity images need key-level audit
+
+
+Cost shape
+----------
+Charges follow Amazon S3 Standard in the selected Region: stored bytes,
+PUT/GET requests, and a small amount of version storage if an object is
+replaced. Pricing dimensions are listed at https://aws.amazon.com/s3/pricing/
+This bucket is the only new AWS resource for web check-in.
+
+
+Environment
+-----------
+AWS_REGION=ap-southeast-2
+WEBCHECKIN_BUCKET=aarya-stays-webcheckin-187520076593
+CHECKIN_ADMIN_PASSWORD=   local only, in .env.local, never committed
+
+The server uses the AWS SDK default credential chain. It does not embed
+access keys in the app.
+
+
+Change log
+----------
+2026-11-06
+  First storage path. Guest submit writes S3. Admin list, filters, 50-row
+  pages, Excel export, and signed-in image viewing added.
+  Flow file created at webcheckin/admin/FLOW.txt.
+
+2026-11-09
+  Public form moved to /webcheckin. /check-in redirects there.
+  Photos upload directly to S3 with a presigned POST, then the app copies
+  them from incoming/ to media/ and writes the JSON record.
+  Added a one-day expiry for unfinished incoming uploads and browser CORS
+  for aaryastays.com and www.aaryastays.com.
+
+2026-11-09
+  Admin filters open from an icon beside Export Excel.
+  One search box covers name, phone, and the other guest text.
+  The panel keeps gender, purpose, age group, nationality, arrival from,
+  and departure to. Clear and Apply sit inside the panel.

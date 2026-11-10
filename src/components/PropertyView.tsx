@@ -1,0 +1,180 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { Footer } from "./Footer";
+import { Navbar } from "./Navbar";
+import type { Property } from "@/lib/types";
+
+export function PropertyView({
+  property,
+  checkIn,
+  checkOut,
+  guests,
+}: {
+  property: Property;
+  checkIn?: string;
+  checkOut?: string;
+  guests?: string;
+}) {
+  const [live, setLive] = useState(property);
+  useEffect(() => {
+    const raw = localStorage.getItem("aarya-stays-local");
+    if (!raw) return;
+    try {
+      const local = JSON.parse(raw) as Property[];
+      const match = local.find((item) => item.slug === property.slug);
+      if (match) setLive(match);
+    } catch {
+      /* keep server property */
+    }
+  }, [property.slug]);
+  const photos = live.gallery.length ? live.gallery : live.cardImages;
+  const [index, setIndex] = useState(0);
+  const [saved, setSaved] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [more, setMore] = useState(false);
+  const stay = live;
+  const photo = photos[index % photos.length];
+  const meta = useMemo(() => {
+    const range = [checkIn, checkOut].filter(Boolean).join(" – ") || "Add dates";
+    return `${range}  |  ${guests || "2"} Guest`;
+  }, [checkIn, checkOut, guests]);
+
+  async function share() {
+    const url = window.location.href;
+    if (navigator.share) {
+      await navigator.share({ title: stay.title, url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    setCopied(true);
+  }
+
+  return (
+    <div className="bg-cream text-ink">
+      <Navbar mobileTitle={stay.title} mobileMeta={meta} />
+      <main className="mx-auto max-w-[1240px] px-4 py-6 md:px-0 md:py-8">
+        <div className="relative">
+          <img src={photo} alt={stay.title} className="h-[280px] w-full rounded-[25px] object-cover md:h-[539px]" />
+          <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 justify-between md:inset-x-8">
+            <button type="button" className="grid size-[50px] place-items-center rounded-full bg-white/85" onClick={() => setIndex((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
+            <button type="button" className="grid size-[50px] place-items-center rounded-full bg-white/85" onClick={() => setIndex((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
+          </div>
+          <span className="absolute bottom-4 right-4 rounded-[15px] bg-black/50 px-3 py-2 text-[17px] font-semibold text-white">
+            {index + 1}/{photos.length}
+          </span>
+          <div className="absolute right-4 top-4 flex gap-2">
+            <button type="button" onClick={share} className="grid size-11 place-items-center rounded-full bg-white/90" aria-label="Share">↗</button>
+            <button type="button" onClick={() => setSaved((value) => !value)} className={`grid size-11 place-items-center rounded-full bg-white/90 text-xl ${saved ? "text-clay" : ""}`} aria-label="Save">♥</button>
+          </div>
+        </div>
+        {copied && <p className="mt-2 text-[13px] text-pine">Link copied.</p>}
+
+        <div className="mt-4 flex gap-3 overflow-x-auto">
+          {photos.map((src, photoIndex) => (
+            <button key={src + photoIndex} type="button" onClick={() => setIndex(photoIndex)} className={`h-[110px] w-[140px] shrink-0 overflow-hidden rounded-[15px] md:h-[180px] md:w-[235px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
+              <img src={src} alt="" className="h-full w-full object-cover" />
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[15px] tracking-[0.15px] text-pine">{stay.region}</p>
+            <h1 className="font-display text-[32px] leading-[1.15] md:text-[40px] md:leading-[50px]">{stay.title}</h1>
+          </div>
+          <div className="grid h-[60px] w-[95px] place-items-center rounded-[10px] bg-[#FDF7EB] text-center">
+            <p className="text-[20px] font-semibold">★ {stay.rating.toFixed(1)}</p>
+            <p className="text-[13px] text-[#687281]">({stay.reviewCount} reviews)</p>
+          </div>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[stay.guestsLabel, stay.bedroomsLabel, "Female Friendly", "Wi-Fi", "Safe & Secure", "Kitchen", "Parking"].map((chip) => (
+            <span key={chip} className="rounded-[7px] bg-sage/30 px-3 py-2 text-[13px] font-medium text-[#474732]">{chip}</span>
+          ))}
+        </div>
+
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,720px)_420px]">
+          <div>
+            <p className="text-[14px] italic text-pine">About the stay</p>
+            <h2 className="font-display text-[32px]">Why You’ll Love This Stay</h2>
+            <p className="mt-3 text-[15px] font-semibold leading-[1.9]">A peaceful home in the heart of {stay.city}, made for comfort and connection.</p>
+            <p className="text-[15px] leading-[1.9] text-mist">
+              {more ? stay.description : stay.description.slice(0, 140)}
+              {stay.description.length > 140 && (
+                <button type="button" className="ml-2 font-bold text-clay underline" onClick={() => setMore((value) => !value)}>
+                  {more ? "Show less" : "Read More →"}
+                </button>
+              )}
+            </p>
+
+            <p className="mt-10 text-[14px] italic text-pine">What&apos;s included</p>
+            <h2 className="font-display text-[32px]">Facilities</h2>
+            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+              {stay.amenities.map((amenity) => (
+                <div key={amenity} className="rounded-2xl border border-line bg-white px-3 py-3 text-[14px]">{amenity}</div>
+              ))}
+            </div>
+
+            <p className="mt-10 text-[14px] italic text-pine">What&apos;s nearby</p>
+            <h2 className="font-display text-[32px]">Explore</h2>
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {stay.nearby.map((group) => (
+                <div key={group.category} className="rounded-2xl border border-line bg-white p-4">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.4px] text-pine">{group.category}</p>
+                  {group.places.map((place) => (
+                    <div key={place.name} className="mt-3 flex items-center justify-between text-[14px]">
+                      <span>{place.name}</span>
+                      <span className="rounded-full border border-clay/40 px-2 py-1 text-[11px] text-clay">{place.distance}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-10 text-[14px] italic text-pine">Before you book</p>
+            <h2 className="font-display text-[32px]">House Rule & Policies</h2>
+            <div className="mt-4 grid gap-x-12 md:grid-cols-2">
+              {[
+                ["Check-in", stay.checkIn],
+                ["Check-out", stay.checkOut],
+                ["Cancellation", stay.cancellation],
+                ["Max Guests", stay.maxGuests],
+                ["Pets", stay.pets],
+                ["Smoking", stay.smoking],
+              ].map(([label, value]) => (
+                <div key={label} className="flex items-center justify-between border-b border-line py-3 text-[14px]">
+                  <span className="text-[#64748b]">{label}</span>
+                  <span className="font-medium text-clay/90">{value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <aside id="location" className="lg:sticky lg:top-24">
+            <h2 className="font-display text-[24px]">Location</h2>
+            <iframe
+              title={`Map of ${stay.title}`}
+              className="mt-4 h-[320px] w-full rounded-[20px] border-0 md:h-[464px]"
+              src={`https://maps.google.com/maps?q=${stay.lat},${stay.lng}&z=14&output=embed`}
+            />
+            <p className="mt-3 text-[13px] text-mist">{stay.address}</p>
+            <div className="mt-5 flex items-center justify-between gap-3 rounded-[10px] border border-[#E1DCD4] p-3">
+              <div className="flex items-center gap-2">
+                <img src={stay.hostImage} alt="" className="size-11 rounded-full object-cover" />
+                <div>
+                  <p className="text-[14px] font-semibold">Hosted by {stay.hostName}</p>
+                  <p className="text-[11px] text-[#64748b]">{stay.hostNote}</p>
+                </div>
+              </div>
+              <a href="tel:+917999913023" className="rounded-[12px] border border-[#203321]/50 bg-sage/30 px-3 py-3 text-[12px] font-medium text-[#474732]">
+                Connect with Host
+              </a>
+            </div>
+          </aside>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
