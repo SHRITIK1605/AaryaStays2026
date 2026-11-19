@@ -25,6 +25,15 @@ const config: Config = {
         nav: "0 4px 6px rgba(168,69,43,0.08)",
         enquire: "0 2px 1px rgba(0,0,0,0.2)",
       },
+      keyframes: {
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        marquee: "marquee 42s linear infinite",
+      },
     },
   },
   plugins: [],

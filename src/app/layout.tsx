@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, Fraunces, Inter } from "next/font/google";
+import { EnquireProvider } from "@/components/EnquireOverlay";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -20,14 +21,14 @@ const barlow = Barlow({
 
 export const metadata: Metadata = {
   title: "Aarya Stays",
-  description: "Comfortable stays, made to feel like home.",
+  description: "Thoughtfully designed stays with the perfect blend of comfort, style and convenience.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={`${fraunces.variable} ${inter.variable} ${barlow.variable} font-sans antialiased`}>
-        {children}
+        <EnquireProvider>{children}</EnquireProvider>
       </body>
     </html>
   );

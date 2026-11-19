@@ -1,24 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { defaultStayQuery, formatStayDay, isoDate, parseIsoDate } from "@/lib/stay-query";
 
 type StaySearchProps = {
   onSearch: (stay: { checkIn: string; checkOut: string; guests: number }) => void;
 };
 
 function iso(date: Date) {
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${date.getFullYear()}-${month}-${day}`;
+  return isoDate(date);
 }
 
 function parseIso(value: string) {
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day);
+  return parseIsoDate(value);
 }
 
 function formatDay(value: string) {
-  return parseIso(value).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  return formatStayDay(value);
 }
 
 function monthLabel(date: Date) {
@@ -27,21 +25,6 @@ function monthLabel(date: Date) {
 
 function addMonths(date: Date, count: number) {
   return new Date(date.getFullYear(), date.getMonth() + count, 1);
-}
-
-function Chevron({ open = false }: { open?: boolean }) {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden
-      className={`shrink-0 text-[#2b2b2b] transition-transform ${open ? "rotate-180" : ""}`}
-    >
-      <path d="M4.5 7.25 10 12.75 15.5 7.25" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 function MonthGrid({
@@ -108,17 +91,18 @@ function MonthGrid({
   );
 }
 
-export function StaySearch({ onSearch }: StaySearchProps) {
+export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps & { appearance?: "compact" | "dock" }) {
   const root = useRef<HTMLFormElement>(null);
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+  const initialStay = useMemo(() => defaultStayQuery(), []);
+  const [checkIn, setCheckIn] = useState(initialStay.checkIn);
+  const [checkOut, setCheckOut] = useState(initialStay.checkOut);
   const [hover, setHover] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [guestOpen, setGuestOpen] = useState(false);
-  const [guests, setGuests] = useState(2);
+  const [guests, setGuests] = useState(initialStay.guests);
   const [month, setMonth] = useState(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
+    const start = parseIsoDate(defaultStayQuery().checkIn);
+    return new Date(start.getFullYear(), start.getMonth(), 1);
   });
   const nextMonth = useMemo(() => addMonths(month, 1), [month]);
 
@@ -146,11 +130,12 @@ export function StaySearch({ onSearch }: StaySearchProps) {
       setCheckOut("");
     } else {
       setCheckOut(value);
-      setCalendarOpen(false);
     }
   }
 
-  const whenLabel = checkIn && checkOut ? `${formatDay(checkIn)} – ${formatDay(checkOut)}` : checkIn ? `${formatDay(checkIn)} –` : "mm/dd/yyyy";
+  const whenLabel = checkIn && checkOut ? `${formatDay(checkIn)} – ${formatDay(checkOut)}` : checkIn ? formatDay(checkIn) : "Add dates";
+  const guestLabel = guests === 0 ? "Add guests" : guests === 1 ? "1 guest" : `${guests} guests`;
+  const dock = appearance === "dock";
 
   return (
     <form
@@ -159,81 +144,113 @@ export function StaySearch({ onSearch }: StaySearchProps) {
         event.preventDefault();
         onSearch({ checkIn, checkOut, guests });
       }}
-      className="absolute left-1/2 top-[236px] z-20 flex w-[min(888px,calc(100%-2rem))] -translate-x-1/2 flex-col items-end gap-3 rounded-[18px] border border-white/40 bg-white/25 px-4 py-4 backdrop-blur-md md:top-[300px] md:flex-row md:gap-5 md:px-6 md:py-4"
+      className={dock
+        ? "relative flex h-[78px] w-max max-w-full items-center rounded-full bg-white pl-5 pr-3 shadow-[0_8px_28px_rgba(28,28,28,0.1)] ring-1 ring-black/[0.06]"
+        : "relative flex h-11 w-full min-w-0 max-w-[340px] items-center overflow-hidden rounded-full border border-black/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]"}
     >
-      <div className="relative w-full flex-1 text-white">
-        <span className="text-[13px] font-semibold tracking-[0.12px]">WHEN</span>
-        <button
-          type="button"
-          onClick={() => {
-            setCalendarOpen((open) => !open);
-            setGuestOpen(false);
-          }}
-          className="mt-2 flex h-11 w-full items-center justify-between rounded-[12px] bg-[#FAF7F2]/95 px-4 text-left text-[14px]"
-        >
-          <span className={checkIn ? "font-medium text-ink" : "text-[#9a9a9a]"}>
-            {whenLabel}
-          </span>
-          <Chevron open={calendarOpen} />
-        </button>
-        {calendarOpen && (
-          <div className="absolute left-0 top-[calc(100%+12px)] z-30 rounded-[16px] bg-white p-4 text-ink shadow-[0_12px_40px_rgba(0,0,0,0.16)]" onMouseLeave={() => setHover("")}>
-            <div className="mb-2 flex items-center justify-between">
-              <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[#f3f3f3]" aria-label="Previous month" onClick={() => setMonth((current) => addMonths(current, -1))}>
-                ‹
-              </button>
-              <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[#f3f3f3] md:ml-auto" aria-label="Next month" onClick={() => setMonth((current) => addMonths(current, 1))}>
-                ›
-              </button>
-            </div>
-            <div className="flex flex-col gap-6 md:flex-row md:gap-10">
-              <MonthGrid month={month} checkIn={checkIn} checkOut={checkOut} hover={checkIn && !checkOut ? hover : ""} onPick={pick} onHover={setHover} />
-              <div className="hidden md:block">
-                <MonthGrid month={nextMonth} checkIn={checkIn} checkOut={checkOut} hover={checkIn && !checkOut ? hover : ""} onPick={pick} onHover={setHover} />
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="relative w-full flex-1 text-white">
-        <span className="text-[13px] font-semibold tracking-[0.12px]">GUESTS</span>
-        <button
-          type="button"
-          onClick={() => {
-            setGuestOpen((open) => !open);
-            setCalendarOpen(false);
-          }}
-          className="mt-2 flex h-11 w-full items-center justify-between rounded-[12px] bg-[#FAF7F2]/95 px-4 text-[14px] font-medium text-ink"
-        >
-          {guests === 1 ? "1 Guest" : `${guests} Guests`}
-          <Chevron open={guestOpen} />
-        </button>
-        {guestOpen && (
-          <div className="absolute left-0 top-[calc(100%+12px)] z-30 w-full overflow-hidden rounded-[14px] bg-white py-1 text-ink shadow-[0_12px_40px_rgba(0,0,0,0.16)]">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((count) => (
-              <button
-                key={count}
-                type="button"
-                className="block w-full px-4 py-2.5 text-left text-[14px] hover:bg-sand"
-                onClick={() => {
-                  setGuests(count);
-                  setGuestOpen(false);
-                }}
-              >
-                {count} Guest{count > 1 ? "s" : ""}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <button type="submit" className="grid size-[76px] shrink-0 place-items-center self-end rounded-full bg-pine text-white md:size-[84px]" aria-label="Search stays">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden>
+      {!dock && <span className="min-w-2 flex-1" aria-hidden />}
+      <button
+        type="button"
+        onClick={() => {
+          setCalendarOpen((open) => !open);
+          setGuestOpen(false);
+        }}
+        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1"}`}
+      >
+        <CalendarIcon compact={!dock} />
+        <span className="min-w-0">
+          <span className={`block font-semibold leading-none text-ink ${dock ? "text-[15px]" : "text-[9px]"}`}>When</span>
+          <span className={`block leading-none ${dock ? "truncate text-[13px]" : "mt-1 text-[10px] font-normal"} ${checkIn ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{whenLabel}</span>
+        </span>
+      </button>
+      {dock ? (
+        <span className="mx-3 h-9 w-px shrink-0 bg-[#e4e4e4]" />
+      ) : (
+        <span className="flex min-w-2 flex-1 justify-center" aria-hidden>
+          <span className="h-5 w-px bg-[#e4e4e4]" />
+        </span>
+      )}
+      <button
+        type="button"
+        onClick={() => {
+          setGuestOpen((open) => !open);
+          setCalendarOpen(false);
+        }}
+        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1"}`}
+      >
+        <GuestsIcon compact={!dock} large={dock} />
+        <span className="min-w-0">
+          <span className={`block font-semibold leading-none text-ink ${dock ? "text-[15px]" : "text-[9px]"}`}>Who</span>
+          <span className={`block leading-none ${dock ? "truncate text-[13px]" : "mt-1 text-[10px] font-normal"} ${guests ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{guestLabel}</span>
+        </span>
+      </button>
+      {!dock && <span className="min-w-2 flex-1" aria-hidden />}
+      <button type="submit" className={dock ? "inline-flex h-[52px] shrink-0 items-center gap-2 rounded-full bg-pine px-6 text-[16px] font-medium text-white" : "grid size-8 shrink-0 place-items-center rounded-full bg-pine text-white"} aria-label="Find a stay">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
           <circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" strokeWidth="2.2" />
           <path d="M15.2 15.2 20.5 20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
+        {dock && "Find a Stay"}
       </button>
+      {!dock && <span className="min-w-2 flex-1" aria-hidden />}
+
+      {calendarOpen && (
+        <div className="fixed inset-x-3 top-[78px] z-50 max-h-[calc(100vh-96px)] overflow-auto rounded-[16px] bg-white p-4 text-ink shadow-[0_12px_40px_rgba(0,0,0,0.16)] md:absolute md:inset-x-auto md:left-0 md:top-[calc(100%+10px)] md:max-h-none" onMouseLeave={() => setHover("")}>
+          <div className="mb-2 flex items-center justify-between">
+            <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[#f3f3f3]" aria-label="Previous month" onClick={() => setMonth((current) => addMonths(current, -1))}>
+              ‹
+            </button>
+            <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[#f3f3f3] md:ml-auto" aria-label="Next month" onClick={() => setMonth((current) => addMonths(current, 1))}>
+              ›
+            </button>
+          </div>
+          <div className="flex flex-col gap-6 md:flex-row md:gap-10">
+            <MonthGrid month={month} checkIn={checkIn} checkOut={checkOut} hover={checkIn && !checkOut ? hover : ""} onPick={pick} onHover={setHover} />
+            <div className="hidden md:block">
+              <MonthGrid month={nextMonth} checkIn={checkIn} checkOut={checkOut} hover={checkIn && !checkOut ? hover : ""} onPick={pick} onHover={setHover} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {guestOpen && (
+        <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-44 overflow-hidden rounded-[14px] bg-white py-1 text-ink shadow-[0_12px_40px_rgba(0,0,0,0.16)]">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((count) => (
+            <button
+              key={count}
+              type="button"
+              className="block w-full px-4 py-2.5 text-left text-[14px] hover:bg-sand"
+              onClick={() => {
+                setGuests(count);
+                setGuestOpen(false);
+              }}
+            >
+              {count} guest{count > 1 ? "s" : ""}
+            </button>
+          ))}
+        </div>
+      )}
     </form>
+  );
+}
+
+function CalendarIcon({ compact = false }: { compact?: boolean }) {
+  const size = compact ? 14 : 18;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-pine">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M8 3.5v3M16 3.5v3M3.5 10h17" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function GuestsIcon({ large = false, compact = false }: { large?: boolean; compact?: boolean }) {
+  const size = large ? 23 : compact ? 15 : 18;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-pine">
+      <circle cx="9" cy="8" r="2.4" stroke="currentColor" strokeWidth="1.7" />
+      <circle cx="16" cy="9" r="2" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M4.5 18.5c.6-2.4 2.4-3.7 4.5-3.7s3.9 1.3 4.5 3.7M14 14.9c1.3-.5 2.6-.4 3.8.4 1 .7 1.6 1.8 1.9 3.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
   );
 }

@@ -31,3 +31,29 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 100%;
   cursor: pointer;
 }
+
+@keyframes review-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.review-marquee {
+  animation: review-marquee 42s linear infinite;
+}
+
+.review-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee {
+    animation: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .amenity-label {
+    letter-spacing: -0.08em;
+    white-space: nowrap;
+  }
+}

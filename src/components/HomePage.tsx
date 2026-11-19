@@ -1,51 +1,197 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { saveStayQuery } from "@/lib/stay-query";
 import { Footer } from "./Footer";
+import { Photo } from "./Photo";
 import { Navbar } from "./Navbar";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
 
-const perks = [
-  { title: "Free Cancellation", text: "Cancel 24 hours before check-in" },
-  { title: "Welcome Drinks", text: "Get welcome drinks on arrival" },
-  { title: "upto 20% OFF", text: "10% off on weekly & 20% on monthly stays" },
+const heroSlides = [
+  {
+    alt: "A reading nook with an olive sofa and warm light",
+    landscape: "/images/hero/reading-landscape.webp",
+    square: "/images/hero/reading-square.webp",
+  },
+  {
+    alt: "Friends cooking together in a cozy kitchen",
+    landscape: "/images/hero/cooking-landscape.webp",
+    square: "/images/hero/cooking-square.webp",
+  },
+  {
+    alt: "A family playing a board game together",
+    landscape: "/images/hero/games-landscape.webp",
+    square: "/images/hero/games-square.webp",
+  },
 ];
 
+function HeroSlideshow() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % heroSlides.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="absolute inset-0">
+      {heroSlides.map((slide, slideIndex) => {
+        const active = slideIndex === index;
+        return (
+          <div key={slide.landscape} className={`absolute inset-0 transition-opacity ease-in-out ${active ? "opacity-100" : "opacity-0"}`} style={{ transitionDuration: "2500ms" }} aria-hidden={!active}>
+            <Photo src={slide.square} alt={active ? slide.alt : ""} fill priority={slideIndex === 0} sizes="100vw" className="object-cover object-center lg:hidden" />
+            <Photo src={slide.landscape} alt={active ? slide.alt : ""} fill priority={slideIndex === 0} sizes="(min-width: 1024px) 58vw, 100vw" className="hidden object-cover object-center lg:block" />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const perks = [
+  { title: "Free Cancellation", text: "24 hours before check-in", icon: "calendar" },
+  { title: "Welcome Drinks", text: "on arrival", icon: "drink" },
+  { title: "Festive OFF", text: "10% weekly & 20% on monthly stays", icon: "tag" },
+] as const;
+
 const facilities = [
-  { title: "Safe & Secure", text: "CCTV and verified properties ensure a safe and peaceful stay.", image: "/images/facility-cctv.png", tone: "bg-sage/30", icon: "bg-sage" },
-  { title: "Female-Friendly", text: "Thoughtfully selected homes for a comfortable stay.", image: "/images/facility-female.png", tone: "bg-blush/30", icon: "bg-blush" },
-  { title: "Kitchen Space", text: "Cooking facilities make preparing meals simple and convenient.", image: "/images/facility-kitchen.png", tone: "bg-sage/30", icon: "bg-sage" },
-  { title: "City-Centered", text: "Stay central, with everything just minutes away.", image: "/images/facility-city.png", tone: "bg-blush/30", icon: "bg-blush" },
+  { title: "Safe & Secure", text: "CCTV and verified properties ensure a safe and peaceful stay.", icon: "/icons/facilities/cctv.svg" },
+  { title: "Female-Friendly", text: "Thoughtfully selected homes for a comfortable stay.", icon: "/icons/facilities/female.svg" },
+  { title: "Kitchen Space", text: "Cooking facilities make preparing meals simple and convenient.", icon: "/icons/facilities/kitchen.svg" },
+  { title: "City-Centered", text: "Stay central, with everything just minutes away.", icon: "/icons/facilities/city.svg" },
 ];
 
 const smallFacilities = [
-  "Private Parking",
-  "Comfortable Living",
-  "Wi-Fi",
-  "TV",
-  "Air Conditioning",
-  "Washing Machine",
+  { title: "Parking", icon: "/icons/facilities/parking.svg" },
+  { title: "Comfort Living", icon: "/icons/facilities/living.svg" },
+  { title: "Wifi", icon: "/icons/facilities/wifi.svg" },
+  { title: "TV", icon: "/icons/facilities/tv.svg" },
+  { title: "AC", icon: "/icons/facilities/ac.svg" },
+  { title: "Washing Machine", icon: "/icons/facilities/washing.svg" },
 ];
 
+function FacilityIcon({ src, className }: { src: string; className: string }) {
+  const mask = `url(${src}) center / contain no-repeat`;
+  return <span aria-hidden className={`inline-block shrink-0 bg-[#5A5844] ${className}`} style={{ mask, WebkitMask: mask }} />;
+}
+
 const places = [
-  ["Thane Railway Station", "1.2 km", "/images/near-station.png"],
-  ["LakeShore Mall", "1.1 km", "/images/near-mall.png"],
-  ["Tikuji Ni Wadi Waterpark", "2.7 km", "/images/near-waterpark.png"],
-  ["Jupiter Hospital", "1.0 km", "/images/near-hospital.png"],
-  ["Talao Pali", "1.5 km", "/images/near-lake.png"],
+  ["Thane Railway Station", "1.2 km", "/images/near-station.webp"],
+  ["LakeShore Mall", "1.1 km", "/images/near-mall.webp"],
+  ["Tikuji Ni Wadi Waterpark", "2.7 km", "/images/near-waterpark.webp"],
+  ["Jupiter Hospital", "1.0 km", "/images/near-hospital.webp"],
+  ["Talao Pali", "1.5 km", "/images/near-lake.webp"],
 ];
 
 const stories = [
-  ["Priya Sharma", "Mumbai - Thane, Mumbai", "/images/guest-priya.png", "As a solo female traveler, Aarya Stays gave me the confidence to explore completely worry-free. The host was incredibly warm and the property was exactly as described. My go to for every trip now."],
-  ["Ananya Krishnan", "Bangalore - Thane, Mumbai", "/images/guest-ananya.png", "Traveled with three girlfriends to Coorg and the Forest Canopy Home was magical. Coffee estate views, home-cooked Kodava food, and the most welcoming female host truly a trip to remember."],
-  ["Meera Patel", "Delhi - Thane, Mumbai", "/images/guest-meera.png", "I was nervous about my first solo trip to Kerala. Aarya Stays made it seamless and safe. The backwater cottage was a dream. Their 24/7 support answered every question. I felt genuinely cared for."],
+  ["Priya Sharma", "Mumbai - Thane, Mumbai", "/images/guest-priya.webp", "As a solo female traveler, Aarya Stays gave me the confidence to explore completely worry-free. The host was incredibly warm and the property was exactly as described. My go to for every trip now."],
+  ["Ananya Krishnan", "Bangalore - Thane, Mumbai", "/images/guest-ananya.webp", "Traveled with three girlfriends to Coorg and the Forest Canopy Home was magical. Coffee estate views, home-cooked Kodava food, and the most welcoming female host truly a trip to remember."],
+  ["Meera Patel", "Delhi - Thane, Mumbai", "/images/guest-meera.webp", "I was nervous about my first solo trip to Kerala. Aarya Stays made it seamless and safe. The backwater cottage was a dream. Their 24/7 support answered every question. I felt genuinely cared for."],
 ];
+
+function PerkIcon({ name }: { name: (typeof perks)[number]["icon"] }) {
+  const common = "h-[clamp(26px,8vw,42px)] w-[clamp(26px,8vw,42px)]";
+  if (name === "calendar") {
+    return (
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden className={common}>
+        <rect x="5" y="7" width="22" height="20" rx="3" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M5 13h22M11 5v4M21 5v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M11 19.2h3.2M17.8 19.2H21M11 23h3.2M17.8 23H21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === "drink") {
+    return (
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden className={common}>
+        <path d="M11 13.5h11.2l-1 11.6a2.4 2.4 0 0 1-2.4 2.2h-4.4a2.4 2.4 0 0 1-2.4-2.2l-1-11.6Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M9.5 13.5h14.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M14.2 13.5c.3-2.2 1.4-3.4 3-3.4h.2c1.6 0 2.6 1 3 2.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M20.2 10V6.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M20.2 6.4c1.8.2 2.8 1 2.8 2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden className={common}>
+      <path d="M14.2 6.8h9.2A2.4 2.4 0 0 1 25.8 9.2v13.6a2.4 2.4 0 0 1-2.4 2.4h-9.2L6.8 16l7.4-9.2Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <circle cx="15.4" cy="16" r="1.45" fill="currentColor" />
+    </svg>
+  );
+}
 
 function Stars() {
   return <span className="tracking-[2px] text-[#F5BE2E]">★★★★★</span>;
+}
+
+function badgeTone(badge: string) {
+  const text = badge.toLowerCase();
+  if (text.includes("favourite") || text.includes("favorite")) return "from-[#FF4E88] to-[#FF9B45]";
+  if (text.includes("prime")) return "from-[#C48A52] to-[#E8C48A]";
+  return "from-[#E25A78] to-[#F09A62]";
+}
+
+function locationLine(address: string) {
+  if (/ram maruti/i.test(address) && /gokhale/i.test(address)) {
+    return "Prime location near Ram Maruti Road and Gokhale Road shopping district";
+  }
+  return `Prime location near ${address}`;
+}
+
+function bookedPillLabel(label: string) {
+  return label.replace(/(\d+)/, (count) => String(Math.min(30, Number(count))));
+}
+
+function PinIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+      <path d="M8 14s4.2-3.6 4.2-6.6A4.2 4.2 0 0 0 8 3.2a4.2 4.2 0 0 0-4.2 4.2C3.8 10.4 8 14 8 14Z" stroke="#4d4d4d" strokeWidth="1.3" />
+      <circle cx="8" cy="7.3" r="1.2" fill="#4d4d4d" />
+    </svg>
+  );
+}
+
+function WalkIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+      <circle cx="10.2" cy="2.25" r="1.15" stroke="#4d4d4d" strokeWidth="1.25" />
+      <path d="M9.6 3.55 7.35 8.35" stroke="#4d4d4d" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M8.55 5.45 5.15 7.15M8.55 5.45 12.35 6.55" stroke="#4d4d4d" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7.35 8.35 4.35 13.7M7.35 8.35 10.85 11.55 9.85 14.15" stroke="#4d4d4d" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function MapIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+      <path d="M2.2 4.2 6 2.8l4 1.6 3.8-1.4v9.6L10 14.2l-4-1.6-3.8 1.4V4.2Z" stroke="#4d4d4d" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M6 2.8v9.8M10 4.4v9.8" stroke="#4d4d4d" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+function TrendIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+      <path d="M2.4 11.2 6 7.8l2.1 2L13.2 4.4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M9.6 4.4H13.2V8" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function BuildingIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden className="mt-px shrink-0">
+      <path d="M2.5 13.5h11M3.4 13.5V6.2L8 3.2l4.6 3V13.5" stroke="#14958A" strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M6.4 13.5v-3.2h3.2v3.2M6.2 7.6h.1M9.7 7.6h.1M6.2 9.8h.1M9.7 9.8h.1" stroke="#14958A" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 export function HomePage({
@@ -55,7 +201,6 @@ export function HomePage({
   initialProperties: Property[];
   setupRequired: boolean;
 }) {
-  const router = useRouter();
   const [properties, setProperties] = useState(initialProperties);
   const [saved, setSaved] = useState<string[]>([]);
   const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
@@ -80,116 +225,123 @@ export function HomePage({
   }, [placeStart]);
 
   function search(stay: { checkIn: string; checkOut: string; guests: number }) {
-    const params = new URLSearchParams();
-    if (stay.checkIn) params.set("checkin", stay.checkIn);
-    if (stay.checkOut) params.set("checkout", stay.checkOut);
-    params.set("guests", String(stay.guests));
-    router.push(`/stay/${properties[0]?.slug || "central-located-3bhk"}?${params.toString()}`);
+    saveStayQuery(stay);
+    document.getElementById("stays")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
     <div className="bg-cream text-ink">
-      <Navbar />
-      <section className="relative h-[620px] md:h-[760px]">
-        <img src="/images/hero.png" alt="Family arriving at a warmly lit home" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-x-0 top-[18%] text-center text-white">
-          <h1 className="font-display text-[36px] leading-[1.2] tracking-[0.8px] md:text-[64px] md:tracking-[1.28px]">
-            A Stay That Feels Like Home
-          </h1>
-          <p className="mt-3 text-[16px] tracking-[0.4px] md:text-[20px]">Comfortable stays, made to feel like home.</p>
-        </div>
-        <StaySearch onSearch={search} />
-      </section>
-
-      <section className="mx-auto flex max-w-[1240px] flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-0 md:py-16">
-        {perks.map((perk, index) => (
-          <div key={perk.title} className="flex items-center gap-4 md:contents">
-            {index > 0 && <span className="hidden h-9 w-px bg-[#d9d3c8] md:block" />}
-            <div className="flex items-center gap-4">
-              <span className="grid size-[70px] place-items-center rounded-[20px] bg-[#F8E8DC] text-[26px] text-clay">
-                {index === 0 ? "▦" : index === 1 ? "🥤" : "🏷"}
-              </span>
-              <div>
-                <p className="font-display text-[24px]">{perk.title}</p>
-                <p className="text-[14px] leading-[1.5] text-mist">{perk.text}</p>
-              </div>
-            </div>
+      <Navbar search={<StaySearch onSearch={search} />} desktopSearch={<StaySearch appearance="dock" onSearch={search} />} />
+      <section className="relative bg-[#F4F0E6]">
+        <div className="lg:grid lg:min-h-[640px] lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)]">
+          <div className="flex flex-col justify-center px-5 py-8 lg:px-14 lg:py-16 xl:px-[88px]">
+            <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">HOME-STAYS IN THANE</p>
+            <h1 className="mt-5 font-display text-[36px] font-medium leading-[1.05] tracking-[-0.4px] text-[#1c1c1c] sm:text-[46px] lg:text-[68px] lg:tracking-[-0.8px]">
+              A Stay that
+              <br />
+              <span className="whitespace-nowrap">Feels <span className="italic text-pine">Home</span></span>
+            </h1>
           </div>
-        ))}
+          <div className="relative aspect-square overflow-hidden lg:aspect-auto lg:h-full lg:rounded-tl-[120px]">
+            <HeroSlideshow />
+          </div>
+        </div>
       </section>
 
-      <section id="stays" className="mx-auto max-w-[1240px] px-4 pb-16 md:px-0">
+      <section id="stays" className="mx-auto max-w-[1240px] scroll-mt-24 px-4 py-8 md:px-0 md:py-10">
         <div className="text-center">
-          <h2 className="font-display text-[42px] md:text-[56px]">
-            Stay <span className="text-pine">Your Way</span>
+          <h2 className="font-display text-[26px] font-medium tracking-[-0.4px] sm:text-[36px] md:text-[64px]">
+            Stay <span className="italic text-pine">Your Way</span>
           </h2>
-          <p className="mt-3 font-display text-[22px] italic md:text-[28px]">
-            “Let <span className="not-italic text-clay">Aarya Stays</span> turn your journey into beautiful memories.”
+          <p className="mt-3 font-display text-[15px] italic leading-snug text-[#3c3c3c] sm:text-[20px] md:text-[28px]">
+            “Let <span className="not-italic font-medium text-pine">Aarya Stays</span> turn your journey into<br />
+            <span className="whitespace-nowrap">beautiful memories.”</span>
           </p>
         </div>
-        <p className="mt-10 text-[13px] font-semibold tracking-[0.4px] text-pine">HANDPICKED FOR YOU</p>
-        <h3 className="font-display text-[36px] md:text-[48px]">Featured Stays</h3>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {properties.map((property) => {
-            const photos = property.cardImages.length ? property.cardImages : property.gallery;
+            const photos = [...new Set([...(property.cardImages || []), ...(property.gallery || [])])];
             const index = photoIndex[property.slug] || 0;
             const photo = photos[index % photos.length];
             const liked = saved.includes(property.slug);
             return (
-              <article key={property.slug} className="overflow-hidden rounded-[20px] border border-mist/50 bg-white">
-                <div className="relative h-[220px]">
-                  <img src={photo} alt={property.title} className="h-full w-full object-cover" />
+              <article key={property.slug} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
+                <div className="relative p-2.5 pb-0">
+                  <Link href={`/stay/${property.slug}`} className="relative block h-[214px] overflow-hidden rounded-[16px]">
+                    <Photo src={photo} alt={property.title} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+                    {photos.length > 1 && (
+                      <span className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+                        {photos.slice(0, 4).map((_, dot) => (
+                          <span key={dot} className={`size-[6px] rounded-full bg-white ${dot === index % photos.length ? "" : "opacity-50"}`} />
+                        ))}
+                      </span>
+                    )}
+                  </Link>
                   {property.badge && (
-                    <span className="absolute left-5 top-5 rounded-[5px] bg-[#9d2862] px-2 py-1 text-[11px] text-white">{property.badge}</span>
+                    <span className={`absolute left-5 top-5 z-10 rounded-full bg-gradient-to-r ${badgeTone(property.badge)} px-3 py-1.5 text-[12px] font-medium text-white shadow-sm`}>
+                      {property.badge}
+                    </span>
                   )}
                   <button
                     type="button"
                     aria-label="Save stay"
+                    aria-pressed={liked}
                     onClick={() =>
                       setSaved((current) =>
                         current.includes(property.slug) ? current.filter((slug) => slug !== property.slug) : [...current, property.slug],
                       )
                     }
-                    className={`absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white text-[22px] ${liked ? "text-clay" : "text-[#c5c5c5]"}`}
+                    className="absolute right-5 top-5 z-20 grid size-9 place-items-center rounded-full bg-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
                   >
-                    ♥
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill={liked ? "#2E6A5F" : "none"} aria-hidden>
+                      <path
+                        d="M12.1 19.3 5.4 12.8A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 6.6 5.6l-6.5 6.5Z"
+                        stroke={liked ? "#2E6A5F" : "#3C3C3C"}
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </button>
                   {photos.length > 1 && (
                     <>
-                      <button type="button" className="absolute left-4 top-1/2 -translate-y-1/2 text-white" onClick={() => setPhotoIndex((map) => ({ ...map, [property.slug]: (index + photos.length - 1) % photos.length }))}>‹</button>
-                      <button type="button" className="absolute right-4 top-1/2 -translate-y-1/2 text-white" onClick={() => setPhotoIndex((map) => ({ ...map, [property.slug]: (index + 1) % photos.length }))}>›</button>
+                      <button type="button" className="absolute left-5 top-[118px] z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-white text-lg leading-none text-[#4a4a4a] shadow-[0_2px_8px_rgba(0,0,0,0.16)]" onClick={() => setPhotoIndex((map) => ({ ...map, [property.slug]: (index + photos.length - 1) % photos.length }))} aria-label="Previous photo">‹</button>
+                      <button type="button" className="absolute right-5 top-[118px] z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-white text-lg leading-none text-[#4a4a4a] shadow-[0_2px_8px_rgba(0,0,0,0.16)]" onClick={() => setPhotoIndex((map) => ({ ...map, [property.slug]: (index + 1) % photos.length }))} aria-label="Next photo">›</button>
                     </>
                   )}
-                  <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-                    {photos.slice(0, 4).map((_, dot) => (
-                      <span key={dot} className={`size-[8px] rounded-full bg-white ${dot === index % photos.length ? "" : "opacity-40"}`} />
-                    ))}
-                  </div>
                 </div>
-                <div className="px-5 pb-5 pt-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <h4 className="font-display text-[24px] leading-[25px]">{property.title}</h4>
-                    <span className="inline-flex h-[25px] items-center gap-1 rounded-[5px] bg-[#FEF9E1] px-2 text-[12px] font-semibold">
-                      ★ {property.cardRating.toFixed(1)}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[11px] text-[#767676]">{property.blurb}</p>
-                  <p className="mt-2 text-[10px] text-[#767676]">
-                    {property.city} · {property.walkNote} ·{" "}
-                    <a href={`/stay/${property.slug}#location`} className="underline">See on Map</a>
-                  </p>
-                  <p className="mt-4 inline-flex rounded-[5px] bg-gradient-to-r from-[#00483b] to-pine px-2 py-1 text-[10px] text-white">
-                    {property.bookedLabel}
-                  </p>
-                  <p className="mt-3 text-[9px] text-[#767676]">{property.address}</p>
-                  <div className="mt-5 flex gap-3">
-                    <Link href={`/stay/${property.slug}`} className="grid h-[55px] flex-1 place-items-center rounded-[15px] border border-pine text-[15px] font-medium text-pine">
-                      View Details
+                <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
+                  <Link href={`/stay/${property.slug}`} className="block text-inherit">
+                    <div className="flex items-start justify-between gap-3">
+                      <h4 className="font-display text-[16px] font-medium leading-[1.15] tracking-[-0.2px] text-[#1c1c1c] sm:text-[22px]">{property.title}</h4>
+                      <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFF4C8] px-2 py-1 text-[12px] font-semibold text-[#1c1c1c]">
+                        <span className="text-[#E2B100]">★</span>
+                        {property.cardRating.toFixed(1)}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[13px] leading-snug text-[#6d6d6d]">{property.blurb}</p>
+                  </Link>
+                  <p className="mt-3 flex items-center gap-x-1 whitespace-nowrap text-[11px] leading-none text-[#4d4d4d]">
+                    <PinIcon />
+                    {property.city}
+                    <span className="text-[#c8c8c8]">|</span>
+                    <WalkIcon />
+                    {property.walkNote}
+                    <span className="text-[#c8c8c8]">|</span>
+                    <MapIcon />
+                    <Link href={`/stay/${property.slug}#location`} className="underline decoration-[#4d4d4d]/40 underline-offset-2">
+                      Map
                     </Link>
-                    <a href="tel:+917999913023" className="grid h-[55px] flex-1 place-items-center rounded-[15px] bg-clay/90 text-[15px] font-medium text-white">
-                      Enquire
-                    </a>
-                  </div>
+                  </p>
+                  <Link href={`/stay/${property.slug}`} className="mt-auto block pt-3 text-inherit">
+                    <p className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#146B3A] to-[#2E9A62] px-3 py-1.5 text-[12px] font-medium text-white">
+                      <TrendIcon />
+                      {bookedPillLabel(property.bookedLabel)}
+                    </p>
+                    <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-[#14958A]">
+                      <BuildingIcon />
+                      <span>{locationLine(property.address)}</span>
+                    </p>
+                  </Link>
                 </div>
               </article>
             );
@@ -197,39 +349,56 @@ export function HomePage({
         </div>
       </section>
 
-      <section id="facilities" className="mx-auto max-w-[1240px] px-4 pb-16 md:px-0">
-        <div className="text-center">
-          <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">AARYA STAYS FACILITIES</p>
-          <h2 className="mt-2 font-display text-[36px] md:text-[40px]">
-            Comfort that <span className="italic text-clay">matters.</span>
-          </h2>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {facilities.map((item) => (
-            <article key={item.title} className={`rounded-[20px] border border-line p-4 text-center ${item.tone}`}>
-              <span className={`mx-auto mt-2 grid size-[70px] place-items-center rounded-full text-[22px] ${item.icon}`}>⌂</span>
-              <h3 className="mt-4 font-display text-[20px] font-semibold text-[#46433f]">{item.title}</h3>
-              <p className="mt-1 text-[13px] leading-[1.2] text-[#a89c9c]">{item.text}</p>
-              <img src={item.image} alt="" className="mt-4 h-[115px] w-full rounded-[11px] object-cover" />
-            </article>
-          ))}
-        </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-          {smallFacilities.map((title) => (
-            <article key={title} className="rounded-[20px] border border-line bg-[#FCFAF4] px-3 py-6 text-center">
-              <span className="mx-auto grid size-[60px] place-items-center rounded-full bg-sage text-[18px]">•</span>
-              <h3 className="mt-4 font-display text-[16px] font-semibold text-[#46433f]">{title}</h3>
-            </article>
+      <section className="mx-auto max-w-[1240px] px-3 py-8 sm:px-4 md:px-0 md:py-10">
+        <h2 className="text-center font-display text-[22px] font-medium leading-[1.15] text-ink sm:text-[28px] md:text-[36px]">With Every Stay</h2>
+        <div className="mt-8 flex items-start">
+          {perks.map((perk) => (
+            <div key={perk.title} className="flex min-w-0 flex-1 flex-col items-center px-1 text-center">
+              <span className="grid size-[clamp(44px,14vw,76px)] shrink-0 place-items-center rounded-[clamp(14px,2.6vw,22px)] bg-[linear-gradient(180deg,#FFFBF6_0%,#F4F0E6_48%,#E6DCCB_100%)] text-pine shadow-[0_8px_14px_rgba(90,70,40,0.14),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-7px_10px_rgba(120,90,40,0.12)]">
+                <PerkIcon name={perk.icon} />
+              </span>
+              <p className="mt-2 w-full font-display text-[11px] leading-[1.15] text-ink sm:text-[15px] md:text-[clamp(18px,1.6vw,26px)] md:leading-[1.15]">{perk.title}</p>
+              <p className="mt-1 line-clamp-2 w-full text-[10px] leading-[1.2] text-mist sm:text-[13px] md:text-[clamp(13px,1.15vw,16px)] md:leading-[1.35]">{perk.text}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      <section id="explore" className="bg-sand py-14">
+      <section id="facilities" className="mx-auto max-w-[1240px] px-1.5 py-8 sm:px-4 md:px-0 md:py-10">
+        <div className="text-center">
+          <h2 className="font-display text-[24px] font-normal leading-[1.15] tracking-[0.2px] text-ink sm:text-[32px] md:text-[40px] md:tracking-[0.8px]">
+            Comfort that <span className="italic text-pine">matters.</span>
+          </h2>
+        </div>
+        <div className="mt-8 flex gap-[clamp(6px,1.2vw,16px)]">
+          {facilities.map((item) => (
+            <article key={item.title} className="flex min-w-0 flex-1 flex-col items-center rounded-[clamp(12px,1.6vw,18px)] bg-[#F4F4EA] px-[clamp(4px,1vw,20px)] py-[clamp(10px,1.6vw,18px)] text-center md:aspect-[298/201] md:justify-center">
+              <span className="grid size-[clamp(34px,8vw,69px)] shrink-0 place-items-center rounded-full bg-[#E0E0C4]">
+                <FacilityIcon src={item.icon} className="size-[clamp(16px,3.6vw,32px)]" />
+              </span>
+              <h3 className="mt-[clamp(6px,1vw,24px)] w-full truncate text-center font-sans text-[8px] font-normal leading-none tracking-tight text-[#46433F] sm:text-[11px] md:text-[clamp(13px,1.5vw,20px)] md:leading-[1.15] md:tracking-normal">{item.title}</h3>
+              <p className="mt-2 hidden max-w-[220px] text-[clamp(10px,1vw,13px)] leading-[1.25] text-[#A89C9C] md:block">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-4 flex items-start justify-between gap-0.5 rounded-[20px] bg-[#F4F4EA] px-0.5 py-[clamp(12px,2vw,28px)] sm:gap-[clamp(4px,1vw,12px)] sm:px-[clamp(8px,1.6vw,40px)] md:h-[clamp(118px,14vw,175px)] md:items-center md:py-0">
+          {smallFacilities.map((item) => (
+            <div key={item.title} className="flex min-w-0 flex-1 flex-col items-center text-center">
+              <span className="grid size-[clamp(26px,6.4vw,60px)] place-items-center rounded-full bg-[#E0E0C4]">
+                <FacilityIcon src={item.icon} className="size-[clamp(13px,3vw,28px)]" />
+              </span>
+              <h3 className="amenity-label mt-[clamp(6px,0.8vw,16px)] w-full whitespace-nowrap text-center font-sans text-[8px] font-normal leading-none text-[#46433F] sm:text-[10px] md:text-[clamp(12px,1.2vw,16px)] md:leading-[1.15]">{item.title}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="explore" className="bg-sand py-8 md:py-10">
         <div className="mx-auto max-w-[1240px] px-4 md:px-0">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">EXPLORE AROUND AARYA</p>
-              <h2 className="mt-2 font-display text-[34px] font-semibold leading-[1.2] md:text-[40px]">
+              <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">EXPLORE AROUND AARYA STAYS</p>
+              <h2 className="mt-3 font-display text-[24px] font-semibold leading-[1.15] sm:text-[32px] md:text-[40px] md:leading-[1.2]">
                 Everything you need,
                 <br />
                 <span className="italic text-clay">just a minutes away.</span>
@@ -243,11 +412,17 @@ export function HomePage({
           <div className="mt-8 flex gap-5 overflow-x-auto pb-2">
             {visiblePlaces.map(([name, distance, image]) => (
               <article key={name} className="relative h-[220px] w-[260px] shrink-0 overflow-hidden rounded-[20px] md:w-[295px]">
-                <img src={image} alt={name} className="h-full w-full object-cover" />
+                <Photo src={image} alt={name} fill sizes="295px" className="object-cover" />
                 <div className="absolute inset-0 bg-black/25" />
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-white">
                   <p className="text-[15px] font-semibold">{name}</p>
-                  <p className="text-[13px]">⌖ {distance}</p>
+                  <p className="flex shrink-0 items-center gap-1 text-[13px] leading-none">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+                      <path d="M8 14.2s4.3-3.6 4.3-6.7A4.3 4.3 0 0 0 8 3.2a4.3 4.3 0 0 0-4.3 4.3c0 3.1 4.3 6.7 4.3 6.7Z" stroke="white" strokeWidth="1.3" />
+                      <circle cx="8" cy="7.4" r="1.2" fill="white" />
+                    </svg>
+                    {distance}
+                  </p>
                 </div>
               </article>
             ))}
@@ -255,61 +430,30 @@ export function HomePage({
         </div>
       </section>
 
-      <section id="about" className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 py-16 md:grid-cols-[520px_1fr] md:px-0">
-        <div className="relative h-[520px]">
-          <img src="/images/why-1.png" alt="Guest arriving in a bedroom" className="absolute left-0 top-0 h-[375px] w-[375px] max-w-[78%] rounded-[30px] object-cover" />
-          <img src="/images/why-2.png" alt="Guests in a kitchen" className="absolute bottom-0 right-0 h-[320px] w-[320px] max-w-[70%] rounded-[30px] object-cover shadow-xl" />
-        </div>
-        <div>
-          <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">WHY AARYA STAYS</p>
-          <h2 className="mt-2 font-display text-[36px] font-semibold leading-[1.2] md:text-[40px]">
-            Built for comfort.
-            <br />
-            <span className="italic text-clay">Made for every journey</span>.
-          </h2>
-          <p className="mt-5 max-w-[486px] text-[15px] font-medium leading-[1.9] text-mist">
-            Aarya Stays was founded with a single belief every people deserves to travel with joy, not anxiety. We handpick properties that meet our strict safety, comfort, and hospitality standards so you can focus on the experience.
-          </p>
-          <ul className="mt-6 space-y-4">
-            {[
-              ["Safe & Secure", "Verified spaces designed to give you a comfortable and worry-free stay."],
-              ["Female-Friendly", "Welcoming stays where women can feel confident, comfortable, and at ease."],
-              ["Comforts That Matter", "Enjoy practical amenities like Wi-Fi, AC, kitchen facilities, parking, and more."],
-              ["24/7 Guest Support", "Our support team is always available whenever you need assistance."],
-            ].map(([title, text]) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid size-[60px] shrink-0 place-items-center rounded-[20px] bg-[#EDF6F4] text-pine">✓</span>
-                <span>
-                  <p className="text-[17px] font-semibold">{title}</p>
-                  <p className="text-[14px] leading-[1.5] text-mist">{text}</p>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="stories" className="mx-auto max-w-[1240px] px-4 pb-20 md:px-0">
+      <section id="stories" className="mx-auto max-w-[1240px] px-4 py-8 md:px-0 md:py-10">
         <div className="text-center">
-          <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">REAL STORY</p>
-          <h2 className="mt-2 font-display text-[36px] font-semibold md:text-[40px]">
+          <h2 className="font-display text-[24px] font-semibold sm:text-[32px] md:text-[40px]">
             Hear From Our <span className="italic text-clay">Guest</span>
           </h2>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {stories.map(([name, trip, photo, quote]) => (
-            <article key={name} className="rounded-[15px] border border-mist/50 bg-white p-5 shadow-[0_1px_0.5px_rgba(0,0,0,0.1)]">
-              <div className="flex items-center gap-3">
-                <img src={photo} alt="" className="size-11 rounded-full object-cover" />
-                <div>
-                  <p className="font-semibold text-[#191d23]">{name}</p>
-                  <p className="text-[14px] text-mist">{trip}</p>
+        <div className="mt-8 overflow-hidden">
+          <div className="review-marquee flex w-max gap-6">
+            {[0, 1].flatMap((copy) =>
+              stories.map(([name, trip, photo, quote]) => (
+              <article key={`${name}-${copy}`} aria-hidden={copy === 1 || undefined} className="w-[min(82vw,360px)] shrink-0 rounded-[15px] border border-mist/50 bg-white p-5 shadow-[0_1px_0.5px_rgba(0,0,0,0.1)]">
+                <div className="flex items-center gap-3">
+                  <Photo src={photo} alt="" width={88} height={88} sizes="44px" className="size-11 rounded-full object-cover" />
+                  <div>
+                    <p className="font-semibold text-[#191d23]">{name}</p>
+                    <p className="text-[14px] text-mist">{trip}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-5"><Stars /></div>
+                <div className="mt-5"><Stars /></div>
               <p className="mt-4 text-[16px] italic leading-[1.3] text-[#191d23]">“{quote}”</p>
             </article>
-          ))}
+              )),
+            )}
+          </div>
         </div>
       </section>
       <Footer />

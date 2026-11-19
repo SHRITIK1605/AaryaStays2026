@@ -1,15 +1,30 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { saveStayQuery } from "@/lib/stay-query";
+import { useEnquire } from "./EnquireOverlay";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
+import { Photo } from "./Photo";
+import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
+
+function stayDisplayTitle(title: string) {
+  return /^boho\s+2\s*bhk$/i.test(title.trim()) ? "Bohemian 2 BHK" : title;
+}
+
+function stayArea(address: string, city: string) {
+  const skip = new Set([city, "Maharashtra", "India"].map((part) => part.trim().toLowerCase()).filter(Boolean));
+  return address
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part && !skip.has(part.toLowerCase()))
+    .join(" / ");
+}
 
 export function PropertyView({
   property,
-  checkIn,
-  checkOut,
-  guests,
 }: {
   property: Property;
   checkIn?: string;
@@ -30,63 +45,66 @@ export function PropertyView({
   }, [property.slug]);
   const photos = live.gallery.length ? live.gallery : live.cardImages;
   const [index, setIndex] = useState(0);
-  const [saved, setSaved] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [more, setMore] = useState(false);
+  const { openEnquire } = useEnquire();
+  const router = useRouter();
   const stay = live;
+  const title = stayDisplayTitle(stay.title);
+  const area = stayArea(stay.address, stay.city);
   const photo = photos[index % photos.length];
-  const meta = useMemo(() => {
-    const range = [checkIn, checkOut].filter(Boolean).join(" – ") || "Add dates";
-    return `${range}  |  ${guests || "2"} Guest`;
-  }, [checkIn, checkOut, guests]);
 
-  async function share() {
-    const url = window.location.href;
-    if (navigator.share) {
-      await navigator.share({ title: stay.title, url });
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
+  function search(query: { checkIn: string; checkOut: string; guests: number }) {
+    saveStayQuery(query);
+    router.push("/#stays");
   }
 
   return (
     <div className="bg-cream text-ink">
-      <Navbar mobileTitle={stay.title} mobileMeta={meta} />
-      <main className="mx-auto max-w-[1240px] px-4 py-6 md:px-0 md:py-8">
-        <div className="relative">
-          <img src={photo} alt={stay.title} className="h-[280px] w-full rounded-[25px] object-cover md:h-[539px]" />
-          <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 justify-between md:inset-x-8">
-            <button type="button" className="grid size-[50px] place-items-center rounded-full bg-white/85" onClick={() => setIndex((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
-            <button type="button" className="grid size-[50px] place-items-center rounded-full bg-white/85" onClick={() => setIndex((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
+      <Navbar search={<StaySearch onSearch={search} />} desktopSearch={<StaySearch appearance="dock" onSearch={search} />} />
+      <main className="mx-auto max-w-[1240px] px-4 pt-3 md:px-0">
+        <div className="flex flex-col gap-3">
+          <div className="relative flex h-[calc((100svh-218px)*0.75)] items-center justify-center overflow-hidden rounded-[25px] bg-[#E6E6E6] lg:h-[calc((100svh-216px)*0.75)]">
+            <Photo src={photo} alt={stay.title} fill priority sizes="(max-width: 1280px) 100vw, 1240px" className="object-contain" />
+            <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:inset-x-6">
+              <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
+              <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
+            </div>
+            <span className="absolute bottom-3 right-3 rounded-md bg-black/50 px-1.5 py-0.5 text-[11px] font-medium text-white">
+              {index + 1}/{photos.length}
+            </span>
           </div>
-          <span className="absolute bottom-4 right-4 rounded-[15px] bg-black/50 px-3 py-2 text-[17px] font-semibold text-white">
-            {index + 1}/{photos.length}
-          </span>
-          <div className="absolute right-4 top-4 flex gap-2">
-            <button type="button" onClick={share} className="grid size-11 place-items-center rounded-full bg-white/90" aria-label="Share">↗</button>
-            <button type="button" onClick={() => setSaved((value) => !value)} className={`grid size-11 place-items-center rounded-full bg-white/90 text-xl ${saved ? "text-clay" : ""}`} aria-label="Save">♥</button>
+          <div className="flex shrink-0 gap-3 overflow-x-auto">
+            {photos.map((src, photoIndex) => (
+              <button key={src + photoIndex} type="button" onClick={() => setIndex(photoIndex)} className={`relative h-[110px] w-[140px] shrink-0 overflow-hidden rounded-[15px] lg:h-[128px] lg:w-[180px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
+                <Photo src={src} alt="" fill sizes="180px" className="object-cover" />
+              </button>
+            ))}
           </div>
         </div>
-        {copied && <p className="mt-2 text-[13px] text-pine">Link copied.</p>}
-
-        <div className="mt-4 flex gap-3 overflow-x-auto">
-          {photos.map((src, photoIndex) => (
-            <button key={src + photoIndex} type="button" onClick={() => setIndex(photoIndex)} className={`h-[110px] w-[140px] shrink-0 overflow-hidden rounded-[15px] md:h-[180px] md:w-[235px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
-              <img src={src} alt="" className="h-full w-full object-cover" />
-            </button>
-          ))}
+        <div className="mt-8 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="whitespace-nowrap font-display text-[20px] leading-none tracking-[-0.2px] sm:text-[28px] md:text-[36px]">{title}</h1>
+            <p className="mt-1 truncate text-[12px] leading-tight text-pine sm:text-[14px]">{area}</p>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="font-display text-[20px] font-semibold leading-none sm:text-[28px] md:text-[36px]">★ {stay.rating.toFixed(1)}</p>
+            <p className="mt-1 text-[12px] leading-tight text-[#687281] sm:text-[14px]">({stay.reviewCount} reviews)</p>
+          </div>
         </div>
-
-        <div className="mt-8 flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[15px] tracking-[0.15px] text-pine">{stay.region}</p>
-            <h1 className="font-display text-[32px] leading-[1.15] md:text-[40px] md:leading-[50px]">{stay.title}</h1>
+        <div className="mt-4 flex items-center gap-2 rounded-[10px] border border-[#E1DCD4] px-2.5 py-2">
+          <Photo src={stay.hostImage} alt="" width={36} height={36} sizes="36px" className="size-9 shrink-0 rounded-full object-cover" />
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-none sm:text-[14px]">
+              <span className="font-semibold">{stay.hostName}</span>
+              <span className="inline-flex items-center gap-0.5 font-semibold" aria-label="Rated 4.7">
+                <span aria-hidden="true">★</span>4.7
+              </span>
+            </p>
+            <p className="mt-1 text-[11px] leading-none text-[#64748b] sm:text-[13px]">Typically responds in hours</p>
           </div>
-          <div className="grid h-[60px] w-[95px] place-items-center rounded-[10px] bg-[#FDF7EB] text-center">
-            <p className="text-[20px] font-semibold">★ {stay.rating.toFixed(1)}</p>
-            <p className="text-[13px] text-[#687281]">({stay.reviewCount} reviews)</p>
-          </div>
+          <button type="button" onClick={() => openEnquire({ stay: stay.title })} className="shrink-0 whitespace-nowrap rounded-[10px] border border-[#203321]/50 bg-sage/30 px-2.5 py-2 text-[12px] font-medium leading-none text-[#474732]">
+            Contact Host
+          </button>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {[stay.guestsLabel, stay.bedroomsLabel, "Female Friendly", "Wi-Fi", "Safe & Secure", "Kitchen", "Parking"].map((chip) => (
@@ -151,7 +169,7 @@ export function PropertyView({
             </div>
           </div>
 
-          <aside id="location" className="lg:sticky lg:top-24">
+          <aside id="location" className="lg:sticky lg:top-6">
             <h2 className="font-display text-[24px]">Location</h2>
             <iframe
               title={`Map of ${stay.title}`}
@@ -159,18 +177,6 @@ export function PropertyView({
               src={`https://maps.google.com/maps?q=${stay.lat},${stay.lng}&z=14&output=embed`}
             />
             <p className="mt-3 text-[13px] text-mist">{stay.address}</p>
-            <div className="mt-5 flex items-center justify-between gap-3 rounded-[10px] border border-[#E1DCD4] p-3">
-              <div className="flex items-center gap-2">
-                <img src={stay.hostImage} alt="" className="size-11 rounded-full object-cover" />
-                <div>
-                  <p className="text-[14px] font-semibold">Hosted by {stay.hostName}</p>
-                  <p className="text-[11px] text-[#64748b]">{stay.hostNote}</p>
-                </div>
-              </div>
-              <a href="tel:+917999913023" className="rounded-[12px] border border-[#203321]/50 bg-sage/30 px-3 py-3 text-[12px] font-medium text-[#474732]">
-                Connect with Host
-              </a>
-            </div>
           </aside>
         </div>
       </main>

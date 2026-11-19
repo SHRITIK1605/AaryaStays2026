@@ -1,4 +1,8 @@
+"use client";
+
+import { useEnquire } from "./EnquireOverlay";
 import { Logo } from "./Logo";
+import { Photo } from "./Photo";
 
 const columns = [
   {
@@ -35,22 +39,22 @@ const columns = [
 ];
 
 export function Footer() {
+  const { openEnquire } = useEnquire();
+
   return (
     <footer>
-      <section className="relative flex min-h-[420px] items-center justify-center overflow-hidden px-6 py-16 text-center text-white md:min-h-[479px]">
-        <img src="/images/cta-bed.png" alt="" className="absolute inset-0 h-full w-full object-cover object-bottom" />
-        <div className="absolute inset-0 bg-black/25" />
-        <div className="relative z-10 max-w-[590px]">
-          <h2 className="font-display text-[32px] font-semibold tracking-[0.8px] md:text-[40px]">Your next stay is waiting.</h2>
-          <p className="mt-3 text-[15px] leading-[1.6] tracking-[0.3px]">
-            Join thousands of women who trust Aarya Stays for safe, curated travel across India. Your perfect stay is just one click away.
-          </p>
-          <a
-            href="tel:+917999913023"
-            className="mt-8 inline-flex h-[60px] w-[220px] items-center justify-center rounded-[10px] border border-white text-[15px] font-semibold"
+      <section className="relative flex aspect-[819.2/352] items-center justify-center overflow-hidden px-4 py-3 text-center text-white sm:px-6 sm:py-6">
+        <Photo src="/images/cta-bench.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
+        <div className="absolute inset-0 z-[1] bg-black/20" />
+        <div className="relative z-10 max-w-[640px]">
+          <h2 className="font-display text-[15px] font-semibold leading-tight tracking-[0.2px] sm:text-[26px] md:text-[36px] md:tracking-[0.6px]">Your ideal stay is just one click away.</h2>
+          <button
+            type="button"
+            onClick={() => openEnquire()}
+            className="mt-2 inline-flex h-9 w-[168px] items-center justify-center rounded-[10px] border border-white text-[12px] font-semibold sm:mt-4 sm:h-12 sm:w-[200px] sm:text-[14px] md:mt-6 md:h-[52px] md:w-[220px] md:text-[15px]"
           >
             Speak to Our Team
-          </a>
+          </button>
         </div>
       </section>
       <div className="bg-footer px-6 py-12 text-white md:px-[100px]">
