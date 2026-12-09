@@ -7,7 +7,7 @@ const sharedRules = {
   pets: "Not permitted",
   smoking: "Outdoors only",
   hostName: "Rohit Arya",
-  hostNote: "Typically responds in a few hours",
+  hostNote: "Superhost · Responds within an hour",
   hostImage: "/images/host-rohit.webp",
 };
 
@@ -98,6 +98,10 @@ export const seedProperties: Property[] = [
     ],
     maxGuests: "Up to 10 guests",
     ...sharedRules,
+    tagline: "Room for the whole family, a short walk from Lakeshore Mall.",
+    highlights: ["3 Bedrooms", "4 Beds", "2 Bathrooms", "Up to 10 Guests", "Free Parking", "Wi-Fi", "Kitchen"],
+    pets: "Not permitted",
+    smoking: "Not allowed",
   },
   {
     slug: "boho-2-bhk",
@@ -199,6 +203,10 @@ export const seedProperties: Property[] = [
     ],
     maxGuests: "Up to 15 guests (8 on floor mattresses)",
     ...sharedRules,
+    tagline: "Colourful, calm and right next to Thane Station.",
+    highlights: ["2 Bedrooms", "2 Bathrooms", "Up to 15 Guests", "Pet Friendly", "Wi-Fi", "Kitchen", "Pay & Park Nearby"],
+    pets: "Allowed (1 pet max)",
+    smoking: "Allowed",
   },
   {
     slug: "moviemax-1bhk-majiwada",
@@ -269,7 +277,10 @@ export const seedProperties: Property[] = [
     ],
     maxGuests: "Up to 4 guests",
     ...sharedRules,
-    smoking: "Allowed",
+    tagline: "Your own private cinema for movie nights in Majiwada.",
+    highlights: ["1 Bedroom", "1 Bed", "1 Bathroom", "Up to 4 Guests", "Movie Projector", "Free Parking", "Wi-Fi"],
+    pets: "Not permitted",
+    smoking: "Outdoors only",
   },
 ];
 

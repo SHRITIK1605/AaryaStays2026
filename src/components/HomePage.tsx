@@ -142,7 +142,7 @@ function locationLine(address: string) {
   if (/ram maruti/i.test(address) && /gokhale/i.test(address)) {
     return "Prime location near Ram Maruti Road and Gokhale Road shopping district";
   }
-  return `Prime location near ${address}`;
+  return `Prime location near ${address.replace(/^near\s+/i, "")}`;
 }
 
 function bookedPillLabel(property: Property) {
