@@ -9,6 +9,7 @@ import { Navbar } from "./Navbar";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
 import { bookedLabel } from "@/lib/bookings";
+import { track } from "@/lib/analytics";
 
 const heroSlides = [
   {
@@ -248,7 +249,7 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
             const photo = photos[index % photos.length];
             const liked = saved.includes(property.slug);
             return (
-              <article key={property.slug} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
+              <article key={property.slug} onClickCapture={(event) => { if ((event.target as HTMLElement).closest("a")) track("select_item", { item_id: property.slug, item_name: property.title }); }} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
                 <div className="relative p-2.5 pb-0">
                   <Link href={`/stay/${property.slug}`} className="relative block h-[214px] overflow-hidden rounded-[16px]">
                     <Photo src={photo} alt={`${property.title} in ${property.city}`} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />

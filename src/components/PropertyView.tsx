@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import { saveStayQuery } from "@/lib/stay-query";
 import { useEnquire } from "./EnquireOverlay";
 import { Footer } from "./Footer";
@@ -36,6 +37,9 @@ export function PropertyView({
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
   const { openEnquire } = useEnquire();
+  useEffect(() => {
+    track("view_item", { item_id: property.slug, item_name: property.title, item_category: property.bedroomsLabel });
+  }, [property.slug, property.title, property.bedroomsLabel]);
   const router = useRouter();
   const stay = live;
   const title = stayDisplayTitle(stay.title);
