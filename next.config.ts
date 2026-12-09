@@ -6,9 +6,24 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [{ protocol: "https", hostname: "**.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },
+  // Put <title>, description and social tags in the initial <head> for every client, not just known bots.
+  htmlLimitedBots: /.*/,
   serverExternalPackages: ["@aws-sdk/client-s3", "@aws-sdk/s3-presigned-post", "exceljs"],
+  async headers() {
+    return [
+      {
+        // Stay photos and icons rarely change; let browsers and the CDN keep them for a week.
+        source: "/:dir(images|icons)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+    ];
+  },
   async redirects() {
-    return [{ source: "/check-in", destination: "/webcheckin", permanent: true }];
+    return [
+      { source: "/check-in", destination: "/webcheckin", permanent: true },
+      // Removed listing: send old links and search results to the stays list instead of a 404.
+      { source: "/stay/1-bhk-apartment", destination: "/#stays", permanent: true },
+    ];
   },
   // Mehmaaan landing page lives in its own Vercel project; show it at aaryastays.com/mehmaaan
   async rewrites() {

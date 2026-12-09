@@ -8,6 +8,8 @@ import { Photo } from "./Photo";
 import { Navbar } from "./Navbar";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
+import { bookedLabel } from "@/lib/bookings";
+import { track } from "@/lib/analytics";
 
 const heroSlides = [
   {
@@ -143,8 +145,8 @@ function locationLine(address: string) {
   return `Prime location near ${address}`;
 }
 
-function bookedPillLabel(label: string) {
-  return label.replace(/(\d+)/, (count) => String(Math.min(30, Number(count))));
+function bookedPillLabel(property: Property) {
+  return bookedLabel(property.slug);
 }
 
 function PinIcon() {
@@ -194,29 +196,11 @@ function BuildingIcon() {
   );
 }
 
-export function HomePage({
-  initialProperties,
-  setupRequired,
-}: {
-  initialProperties: Property[];
-  setupRequired: boolean;
-}) {
-  const [properties, setProperties] = useState(initialProperties);
+export function HomePage({ initialProperties }: { initialProperties: Property[] }) {
+  const properties = initialProperties;
   const [saved, setSaved] = useState<string[]>([]);
   const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
   const [placeStart, setPlaceStart] = useState(0);
-
-  useEffect(() => {
-    if (!setupRequired) return;
-    const raw = localStorage.getItem("aarya-stays-local");
-    if (!raw) return;
-    try {
-      const local = JSON.parse(raw) as Property[];
-      if (Array.isArray(local) && local.length) setProperties(local);
-    } catch {
-      /* keep server data */
-    }
-  }, [setupRequired]);
 
   const visiblePlaces = useMemo(() => {
     const list = [];
@@ -265,10 +249,10 @@ export function HomePage({
             const photo = photos[index % photos.length];
             const liked = saved.includes(property.slug);
             return (
-              <article key={property.slug} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
+              <article key={property.slug} onClickCapture={(event) => { if ((event.target as HTMLElement).closest("a")) track("select_item", { item_id: property.slug, item_name: property.title }); }} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
                 <div className="relative p-2.5 pb-0">
                   <Link href={`/stay/${property.slug}`} className="relative block h-[214px] overflow-hidden rounded-[16px]">
-                    <Photo src={photo} alt={property.title} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+                    <Photo src={photo} alt={`${property.title} in ${property.city}`} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                     {photos.length > 1 && (
                       <span className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
                         {photos.slice(0, 4).map((_, dot) => (
@@ -310,7 +294,7 @@ export function HomePage({
                   )}
                 </div>
                 <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
-                  <Link href={`/stay/${property.slug}`} className="block text-inherit">
+                  <Link href={`/stay/${property.slug}`} className="block text-inherit after:absolute after:inset-0 after:rounded-[22px] after:content-['']" aria-label={`View ${property.title}`}>
                     <div className="flex items-start justify-between gap-3">
                       <h4 className="font-display text-[16px] font-medium leading-[1.15] tracking-[-0.2px] text-[#1c1c1c] sm:text-[22px]">{property.title}</h4>
                       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFF4C8] px-2 py-1 text-[12px] font-semibold text-[#1c1c1c]">
@@ -328,14 +312,14 @@ export function HomePage({
                     {property.walkNote}
                     <span className="text-[#c8c8c8]">|</span>
                     <MapIcon />
-                    <Link href={`/stay/${property.slug}#location`} className="underline decoration-[#4d4d4d]/40 underline-offset-2">
+                    <Link href={`/stay/${property.slug}#location`} className="relative z-10 underline decoration-[#4d4d4d]/40 underline-offset-2">
                       Map
                     </Link>
                   </p>
                   <Link href={`/stay/${property.slug}`} className="mt-auto block pt-3 text-inherit">
                     <p className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#146B3A] to-[#2E9A62] px-3 py-1.5 text-[12px] font-medium text-white">
                       <TrendIcon />
-                      {bookedPillLabel(property.bookedLabel)}
+                      <span suppressHydrationWarning>{bookedPillLabel(property)}</span>
                     </p>
                     <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-[#14958A]">
                       <BuildingIcon />

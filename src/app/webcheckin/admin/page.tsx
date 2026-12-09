@@ -4,7 +4,7 @@ import { AdminConsole } from "@/components/webcheckin/AdminConsole";
 import { isWebcheckinAdmin } from "@/lib/webcheckin/auth";
 
 export const metadata: Metadata = {
-  title: "Web check-in records · Aarya Stays",
+  title: { absolute: "Web check-in records · Aarya Stays" },
   description: "Review guest check-in submissions.",
   robots: { index: false, follow: false },
 };
