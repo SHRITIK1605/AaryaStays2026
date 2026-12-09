@@ -98,7 +98,7 @@ const stories = [
 ];
 
 function PerkIcon({ name }: { name: (typeof perks)[number]["icon"] }) {
-  const common = "h-[clamp(26px,8vw,42px)] w-[clamp(26px,8vw,42px)]";
+  const common = "h-6 w-6 md:h-7 md:w-7";
   if (name === "calendar") {
     return (
       <svg viewBox="0 0 32 32" fill="none" aria-hidden className={common}>
@@ -333,16 +333,23 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-3 py-8 sm:px-4 md:px-0 md:py-10">
-        <h2 className="text-center font-display text-[22px] font-medium leading-[1.15] text-ink sm:text-[28px] md:text-[36px]">With Every Stay</h2>
-        <div className="mt-8 flex items-start">
+      <section className="mx-auto max-w-[1240px] px-4 py-8 md:px-0 md:py-12">
+        <div className="text-center">
+          <p className="text-[13px] font-semibold tracking-[0.28px] text-pine">INCLUDED AT NO EXTRA COST</p>
+          <h2 className="mt-2 font-display text-[26px] font-normal leading-[1.15] text-ink sm:text-[32px] md:text-[40px]">
+            With every <span className="italic text-pine">stay.</span>
+          </h2>
+        </div>
+        <div className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
           {perks.map((perk) => (
-            <div key={perk.title} className="flex min-w-0 flex-1 flex-col items-center px-1 text-center">
-              <span className="grid size-[clamp(44px,14vw,76px)] shrink-0 place-items-center rounded-[clamp(14px,2.6vw,22px)] bg-[linear-gradient(180deg,#FFFBF6_0%,#F4F0E6_48%,#E6DCCB_100%)] text-pine shadow-[0_8px_14px_rgba(90,70,40,0.14),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-7px_10px_rgba(120,90,40,0.12)]">
+            <div key={perk.title} className="flex items-center gap-4 rounded-[18px] border border-[#E6DCCB] bg-[#FBF8F2] px-4 py-4 md:px-6 md:py-6">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-pine text-white md:size-14">
                 <PerkIcon name={perk.icon} />
               </span>
-              <p className="mt-2 w-full font-display text-[11px] leading-[1.15] text-ink sm:text-[15px] md:text-[clamp(18px,1.6vw,26px)] md:leading-[1.15]">{perk.title}</p>
-              <p className="mt-1 line-clamp-2 w-full text-[10px] leading-[1.2] text-mist sm:text-[13px] md:text-[clamp(13px,1.15vw,16px)] md:leading-[1.35]">{perk.text}</p>
+              <div className="min-w-0">
+                <p className="font-display text-[18px] leading-[1.2] text-ink md:text-[21px]">{perk.title}</p>
+                <p className="mt-1 text-[13px] leading-[1.35] text-mist md:text-[14px]">{perk.text}</p>
+              </div>
             </div>
           ))}
         </div>
