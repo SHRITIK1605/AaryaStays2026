@@ -6,6 +6,7 @@ import { saveStayQuery } from "@/lib/stay-query";
 import { Footer } from "./Footer";
 import { Photo } from "./Photo";
 import { Navbar } from "./Navbar";
+import { useEnquire } from "./EnquireOverlay";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
 
@@ -224,6 +225,8 @@ export function HomePage({
     return list;
   }, [placeStart]);
 
+  const { openEnquire } = useEnquire();
+
   function search(stay: { checkIn: string; checkOut: string; guests: number }) {
     saveStayQuery(stay);
     document.getElementById("stays")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -241,6 +244,25 @@ export function HomePage({
               <br />
               <span className="whitespace-nowrap">Feels <span className="italic text-pine">Home</span></span>
             </h1>
+            <div className="mt-7 flex flex-wrap items-start gap-3 sm:gap-4 lg:mt-9">
+              <button
+                type="button"
+                onClick={() => openEnquire()}
+                className="inline-flex h-[48px] items-center gap-2 rounded-full bg-pine px-6 text-[15px] font-medium text-white transition hover:opacity-90"
+              >
+                <img src="/icons/phone.svg" alt="" width={18} height={18} />
+                Talk to us
+              </button>
+              <div className="flex flex-col items-center">
+                <a
+                  href="/mehmaaan"
+                  className="inline-flex h-[48px] items-center rounded-full border border-pine px-6 text-[15px] font-medium text-pine transition hover:bg-pine hover:text-white"
+                >
+                  Visit Mehmaaan
+                </a>
+                <span className="mt-1.5 text-[12px] tracking-[0.04em] text-[#5c5c5c]">for hosts</span>
+              </div>
+            </div>
           </div>
           <div className="relative aspect-square overflow-hidden lg:aspect-auto lg:h-full lg:rounded-tl-[120px]">
             <HeroSlideshow />
