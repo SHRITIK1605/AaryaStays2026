@@ -144,6 +144,75 @@ export const seedProperties: Property[] = [
     maxGuests: "Up to 2 guests",
     ...sharedRules,
   },
+  {
+    slug: "moviemax-1bhk-majiwada",
+    title: "MovieMax 1BHK",
+    city: "Thane",
+    region: "MAJIWADA, THANE, MAHARASHTRA",
+    blurb: "A movie-night 1BHK with its own projector, en route to Lodha Majiwada",
+    description:
+      "Enjoy a stylish movie projector experience at this centrally located home. The air-conditioned bedroom is made for a good night's sleep, and the kitchen has a microwave, fridge, induction cooktop and enough utensils for a get-together. The flat is on the third floor of a building on the service road towards Lodha, a minute's walk from McDonald's, and food delivery apps deliver here. There is no lift, so it is not suited to senior citizens.",
+    cardRating: 5,
+    rating: 5,
+    reviewCount: 1,
+    guestsLabel: "4 Guest",
+    bedroomsLabel: "1 Bedroom",
+    badge: "New",
+    bookedLabel: "Newly listed",
+    address: "Service Road towards Lodha, Majiwada, Thane, Maharashtra",
+    walkNote: "1 min walk to McDonald's",
+    lat: 19.2122,
+    lng: 72.9797,
+    cardImages: ["/images/stays/moviemax-1bhk/projector.webp"],
+    gallery: [
+      "/images/stays/moviemax-1bhk/projector.webp",
+      "/images/stays/moviemax-1bhk/living-room.webp",
+      "/images/stays/moviemax-1bhk/bedroom.webp",
+      "/images/stays/moviemax-1bhk/bedroom-2.webp",
+      "/images/stays/moviemax-1bhk/display-shelf.webp",
+      "/images/stays/moviemax-1bhk/display-shelf-2.webp",
+      "/images/stays/moviemax-1bhk/kitchen.webp",
+      "/images/stays/moviemax-1bhk/kitchen-drawer.webp",
+      "/images/stays/moviemax-1bhk/washbasin.webp",
+      "/images/stays/moviemax-1bhk/bathroom.webp",
+      "/images/stays/moviemax-1bhk/utility.webp",
+    ],
+    amenities: [
+      "Movie Projector",
+      "Air Conditioning",
+      "Kitchen Space",
+      "Wi-Fi",
+      "TV",
+      "Washing Machine",
+      "Private Parking",
+      "Comfortable Living",
+    ],
+    nearby: [
+      {
+        category: "Shopping",
+        places: [
+          { name: "Lake City Mall", distance: "500 m" },
+        ],
+      },
+      {
+        category: "Dining",
+        places: [
+          { name: "McDonald's", distance: "100 m" },
+          { name: "Boulevard", distance: "400 m" },
+        ],
+      },
+      {
+        category: "Attractions",
+        places: [
+          { name: "Jari Mari Mata Temple", distance: "1.9 km" },
+          { name: "St John the Baptist Church", distance: "2.0 km" },
+        ],
+      },
+    ],
+    maxGuests: "Up to 4 guests",
+    ...sharedRules,
+    smoking: "Allowed",
+  },
 ];
 
 export function cloneSeed(): Property[] {
