@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/check-in", destination: "/webcheckin", permanent: true }];
   },
+  // Mehmaaan landing page lives in its own Vercel project; show it at aaryastays.com/mehmaaan
+  async rewrites() {
+    return [
+      { source: "/mehmaaan", destination: "https://mehmaaan.vercel.app/mehmaaan" },
+      { source: "/mehmaaan/:path*", destination: "https://mehmaaan.vercel.app/mehmaaan/:path*" },
+    ];
+  },
 };
 
 export default nextConfig;
