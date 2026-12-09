@@ -1,25 +1,19 @@
-import { getSupabase } from "@/lib/supabase";
+import { saveMedia } from "@/lib/properties-admin";
+import { isWebcheckinAdmin } from "@/lib/webcheckin/auth";
+
+export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const body = (await request.json()) as { filename?: string; dataUrl?: string };
-  if (!body.dataUrl?.startsWith("data:image/")) {
-    return Response.json({ ok: false, error: "Choose an image file." }, { status: 400 });
+  if (!(await isWebcheckinAdmin())) {
+    return Response.json({ ok: false, error: "Please log in to the admin first." }, { status: 401 });
   }
-  const match = body.dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-  if (!match) return Response.json({ ok: false, error: "Could not read that image." }, { status: 400 });
-
-  const supabase = getSupabase();
-  if (!supabase) return Response.json({ ok: false, stored: false });
-
-  const bytes = Buffer.from(match[2], "base64");
-  const ext = match[1].includes("png") ? "png" : "jpg";
-  const path = `${Date.now()}-${(body.filename || "photo").replace(/[^\w.-]+/g, "")}.${ext}`;
-  const { error } = await supabase.storage.from("property-media").upload(path, bytes, {
-    contentType: match[1],
-    upsert: false,
-  });
-  if (error) return Response.json({ ok: false, stored: false, error: error.message });
-
-  const { data } = supabase.storage.from("property-media").getPublicUrl(path);
-  return Response.json({ ok: true, stored: true, url: data.publicUrl });
+  const body = (await request.json()) as { filename?: string; dataUrl?: string };
+  const match = body.dataUrl?.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
+  if (!match) return Response.json({ ok: false, error: "Choose a JPEG, PNG or WebP image." }, { status: 400 });
+  try {
+    const url = await saveMedia(match[1], match[2]);
+    return Response.json({ ok: true, stored: true, url });
+  } catch (error) {
+    return Response.json({ ok: false, error: (error as Error).message }, { status: 500 });
+  }
 }
