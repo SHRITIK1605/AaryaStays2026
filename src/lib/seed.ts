@@ -11,58 +11,31 @@ const sharedRules = {
   hostImage: "/images/host-rohit.webp",
 };
 
-const nearby: Property["nearby"] = [
-  {
-    category: "Nature",
-    places: [
-      { name: "Upvan Lake", distance: "3.2 km" },
-      { name: "Yeoor Hills", distance: "7.4 km" },
-    ],
-  },
-  {
-    category: "Dining",
-    places: [
-      { name: "Kunj Vihar Restaurant", distance: "0.5 km" },
-      { name: "Mamledar Misal", distance: "1.4 km" },
-    ],
-  },
-  {
-    category: "Shopping",
-    places: [
-      { name: "Navarang Shopping Complex", distance: "0.2 km" },
-      { name: "Korum Mall", distance: "1.8 km" },
-    ],
-  },
-  {
-    category: "Transport",
-    places: [
-      { name: "Thane Railway Station", distance: "0.7 km" },
-      { name: "Auto Rickshaw Stand", distance: "0.2 km" },
-    ],
-  },
-];
-
+// bookedLabel is a fallback only: the site shows a monthly count from src/lib/bookings.ts.
+// lat/lng are the listing pins from Airbnb, which are approximate until a guest books.
 export const seedProperties: Property[] = [
   {
     slug: "central-located-3bhk",
     title: "Central Located 3BHK",
     city: "Thane",
-    region: "THANE, MAHARASHTRA",
-    blurb: "Stay near Thane’s shopping, entertainment and healthcare hubs",
+    region: "THANE WEST, MAHARASHTRA",
+    blurb: "A spacious 3BHK with parking, a short walk from Lakeshore (Viviana) Mall",
     description:
-      "Enjoy the best of city living with Ram Maruti Road and Gokhale Road nearby, while the apartment itself offers a quiet space to unwind.",
-    cardRating: 4.1,
-    rating: 4.9,
-    reviewCount: 12,
-    guestsLabel: "6-8 Guest",
-    bedroomsLabel: "Bedrooms",
+      "Big-group getaways, family visits and long work trips all fit comfortably in this centrally located 3BHK. Three bedrooms with a king bed and cosy singles, two bathrooms, a stylish living room with a TV, and a kitchen and washing machine make it feel like home from day one. Stroll 300 m to Lakeshore Mall (formerly Viviana) for shopping, dining and movies, or unwind at Irish House, just a short walk away. Jupiter Hospital is right beside the building, the Eastern Express Highway is minutes away, and there's free parking for one car on the premises.",
+    cardRating: 4.7,
+    rating: 4.7,
+    reviewCount: 7,
+    guestsLabel: "Up to 10 Guests",
+    bedroomsLabel: "3 Bedrooms",
     badge: "Prime Location",
-    bookedLabel: "Booked 34 times last month",
-    address: "Ram Maruti Road, Gokhale Road, Thane, Maharashtra",
-    walkNote: "4 min walk to Thane Station",
-    lat: 19.1863,
-    lng: 72.975,
-    cardImages: ["/images/stay-2.webp"],
+    bookedLabel: "Booked 25 times last month",
+    address: "Near Lakeshore Mall & Jupiter Hospital, Thane West, Maharashtra",
+    walkNote: "3 min walk to Lakeshore Mall",
+    lat: 19.21081,
+    lng: 72.97383,
+    cardImages: [
+      "/images/stay-2.webp",
+    ],
     gallery: [
       "/images/stay-2.webp",
       "/images/stays/central-3bhk/living-room.webp",
@@ -87,38 +60,67 @@ export const seedProperties: Property[] = [
     amenities: [
       "Safe & Secure",
       "Female-Friendly",
-      "Kitchen Space",
       "City-Centred",
-      "Private Parking",
-      "Comfortable Living",
+      "Kitchen Space",
       "Wi-Fi",
+      "TV",
       "Air Conditioning",
       "Washing Machine",
+      "Private Parking",
+      "Comfortable Living",
     ],
-    nearby,
-    maxGuests: "Up to 6 guests",
+    nearby: [
+      {
+        category: "Shopping",
+        places: [
+          { name: "Lakeshore Mall (Viviana)", distance: "300 m" },
+        ],
+      },
+      {
+        category: "Dining",
+        places: [
+          { name: "Irish House", distance: "300 m" },
+        ],
+      },
+      {
+        category: "Healthcare",
+        places: [
+          { name: "Jupiter Hospital", distance: "Next door" },
+        ],
+      },
+      {
+        category: "Attractions",
+        places: [
+          { name: "Our Lady of Mercy Church", distance: "1.5 km" },
+          { name: "St John the Baptist Church", distance: "1.8 km" },
+        ],
+      },
+    ],
+    maxGuests: "Up to 10 guests",
     ...sharedRules,
   },
   {
     slug: "boho-2-bhk",
     title: "Boho 2 BHK",
     city: "Thane",
-    region: "THANE, MAHARASHTRA",
+    region: "THANE WEST, MAHARASHTRA",
     blurb: "A colourful boho 2BHK steps from Thane Station and the city's best shopping streets",
     description:
-      "Step off the train and into a calm, colour-filled home. This boho 2BHK sits right by Thane Station, between Ram Maruti Road and Gokhale Road, the two best shopping streets in Thane, yet the flat itself stays quiet and serene. Two king-bed bedrooms with roomy wardrobes, a bright living room with a 43-inch HDTV, and a fully equipped kitchen with a fridge, microwave and water purifier make it easy to settle in, whether you're here for a family visit, a group getaway or a longer work stay. Masunda Lake and some of Thane's favourite cafes are a short stroll away.",
+      "Step off the train and into a calm, colour-filled home. This boho 2BHK sits right by Thane Station, between Ram Maruti Road and Gokhale Road, the two best shopping streets in Thane, yet the flat itself stays quiet and serene. Two king-bed bedrooms with roomy wardrobes, two bathrooms with hot water, a bright living room with a 43-inch HDTV and a fully equipped kitchen with a fridge, microwave and water purifier make it easy to settle in. Travelling as a big group? Extra floor mattresses let the whole gang stay together. Masunda Lake and some of Thane's favourite cafes are a short stroll away, and there's pay-and-park right across the road.",
     cardRating: 4.4,
     rating: 4.4,
     reviewCount: 12,
-    guestsLabel: "4 Guest",
+    guestsLabel: "Up to 15 Guests",
     bedroomsLabel: "2 Bedrooms",
     badge: "Guest's Favourite",
-    bookedLabel: "Booked 14 times last month",
-    address: "Near Thane Station, Ram Maruti Road & Gokhale Road, Thane, Maharashtra",
-    walkNote: "Right by Thane Station",
+    bookedLabel: "Booked 25 times last month",
+    address: "Ram Maruti Road & Gokhale Road, near Thane Station, Thane West, Maharashtra",
+    walkNote: "5 min walk to Thane Station",
     lat: 19.18794,
     lng: 72.97286,
-    cardImages: ["/images/stay-3.webp"],
+    cardImages: [
+      "/images/stay-3.webp",
+    ],
     gallery: [
       "/images/stay-3.webp",
       "/images/gallery-3.webp",
@@ -162,10 +164,16 @@ export const seedProperties: Property[] = [
     ],
     nearby: [
       {
-        category: "Nature",
+        category: "Transport",
         places: [
-          { name: "Masunda Lake", distance: "700 m" },
-          { name: "Lokmanya Tilak Udyan", distance: "Short walk" },
+          { name: "Thane Railway Station", distance: "5 min walk" },
+        ],
+      },
+      {
+        category: "Shopping",
+        places: [
+          { name: "Ram Maruti Road", distance: "Next door" },
+          { name: "Gokhale Road", distance: "Next door" },
         ],
       },
       {
@@ -176,18 +184,20 @@ export const seedProperties: Property[] = [
         ],
       },
       {
-        category: "Landmarks",
-        places: [{ name: "Chhatrapati Shivaji Maharaj Statue", distance: "600 m" }],
+        category: "Nature",
+        places: [
+          { name: "Masunda Lake", distance: "700 m" },
+          { name: "Lokmanya Tilak Udyan", distance: "Short walk" },
+        ],
       },
       {
-        category: "Shopping",
+        category: "Landmarks",
         places: [
-          { name: "Ram Maruti Road", distance: "Next door" },
-          { name: "Gokhale Road", distance: "Next door" },
+          { name: "Chhatrapati Shivaji Maharaj Statue", distance: "600 m" },
         ],
       },
     ],
-    maxGuests: "Up to 4 guests",
+    maxGuests: "Up to 15 guests (8 on floor mattresses)",
     ...sharedRules,
   },
   {
@@ -197,11 +207,11 @@ export const seedProperties: Property[] = [
     region: "MAJIWADA, THANE, MAHARASHTRA",
     blurb: "Your own private cinema: a stylish 1BHK with a big-screen projector in Majiwada",
     description:
-      "Turn any evening into a movie night. This stylish 1BHK comes with its own big-screen projector, plush recliner seating and warm, designer lighting, so the best seat in the house is always yours. Sleep well in the air-conditioned bedroom, then whip up snacks in a kitchen stocked with a microwave, fridge, induction cooktop and all the utensils you need for a get-together. You're on the service road towards Lodha in Majiwada, a minute from McDonald's and moments from Lake City Mall, with every food delivery app at your door. Please note: the flat is on the third floor with no lift.",
+      "Turn any evening into a movie night. This stylish 1BHK comes with its own big-screen projector, plush recliner seating and warm, designer lighting, so the best seat in the house is always yours. Sleep well in the air-conditioned bedroom, then whip up snacks in a kitchen stocked with a microwave, fridge, induction cooktop and all the utensils you need for a get-together. You're on the service road towards Lodha in Majiwada, a minute from McDonald's and moments from Lake City Mall and The Boulevard, with every food delivery app at your door and free parking on the premises. Please note: the flat is on the third floor with no lift.",
     cardRating: 5,
     rating: 5,
     reviewCount: 1,
-    guestsLabel: "4 Guest",
+    guestsLabel: "Up to 4 Guests",
     bedroomsLabel: "1 Bedroom",
     badge: "New",
     bookedLabel: "Booked 25 times last month",
@@ -209,7 +219,9 @@ export const seedProperties: Property[] = [
     walkNote: "1 min walk to McDonald's",
     lat: 19.2122,
     lng: 72.9797,
-    cardImages: ["/images/stays/moviemax-1bhk/projector.webp"],
+    cardImages: [
+      "/images/stays/moviemax-1bhk/projector.webp",
+    ],
     gallery: [
       "/images/stays/moviemax-1bhk/projector.webp",
       "/images/stays/moviemax-1bhk/living-room.webp",
@@ -235,16 +247,16 @@ export const seedProperties: Property[] = [
     ],
     nearby: [
       {
-        category: "Shopping",
+        category: "Dining",
         places: [
-          { name: "Lake City Mall", distance: "500 m" },
+          { name: "McDonald's", distance: "1 min walk" },
+          { name: "The Boulevard", distance: "400 m" },
         ],
       },
       {
-        category: "Dining",
+        category: "Shopping",
         places: [
-          { name: "McDonald's", distance: "100 m" },
-          { name: "Boulevard", distance: "400 m" },
+          { name: "Lake City Mall", distance: "500 m" },
         ],
       },
       {
