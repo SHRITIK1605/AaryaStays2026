@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Fraunces, Inter } from "next/font/google";
 import { EnquireProvider } from "@/components/EnquireOverlay";
+import { SiteEditor } from "@/components/SiteEditor";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${fraunces.variable} ${inter.variable} ${barlow.variable} font-sans antialiased`}>
         <EnquireProvider>{children}</EnquireProvider>
+        <SiteEditor />
       </body>
     </html>
   );
