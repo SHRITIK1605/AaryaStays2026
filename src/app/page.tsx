@@ -1,7 +1,47 @@
 import { HomePage } from "@/components/HomePage";
 import { loadProperties } from "@/lib/properties";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
+// Re-render hourly so monthly booking counts and stay data stay fresh.
+export const revalidate = 3600;
 
 export default async function Page() {
-  const { properties, setupRequired } = await loadProperties();
-  return <HomePage initialProperties={properties} setupRequired={setupRequired} />;
+  const { properties } = await loadProperties();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/apple-icon.png`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "ItemList",
+        name: "Stays in Thane",
+        itemListElement: properties.map((property, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${SITE_URL}/stay/${property.slug}`,
+          name: property.title,
+        })),
+      },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <HomePage initialProperties={properties} />
+    </>
+  );
 }

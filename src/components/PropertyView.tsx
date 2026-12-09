@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { saveStayQuery } from "@/lib/stay-query";
 import { useEnquire } from "./EnquireOverlay";
 import { Footer } from "./Footer";
@@ -31,18 +31,7 @@ export function PropertyView({
   checkOut?: string;
   guests?: string;
 }) {
-  const [live, setLive] = useState(property);
-  useEffect(() => {
-    const raw = localStorage.getItem("aarya-stays-local");
-    if (!raw) return;
-    try {
-      const local = JSON.parse(raw) as Property[];
-      const match = local.find((item) => item.slug === property.slug);
-      if (match) setLive(match);
-    } catch {
-      /* keep server property */
-    }
-  }, [property.slug]);
+  const live = property;
   const photos = live.gallery.length ? live.gallery : live.cardImages;
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
@@ -64,7 +53,7 @@ export function PropertyView({
       <main className="mx-auto max-w-[1240px] px-4 pt-3 md:px-0">
         <div className="flex flex-col gap-3">
           <div className="relative flex h-[calc((100svh-218px)*0.75)] items-center justify-center overflow-hidden rounded-[25px] bg-[#E6E6E6] lg:h-[calc((100svh-216px)*0.75)]">
-            <Photo src={photo} alt={stay.title} fill priority sizes="(max-width: 1280px) 100vw, 1240px" className="object-contain" />
+            <Photo src={photo} alt={`${stay.title} in ${stay.city}, photo ${(index % photos.length) + 1}`} fill priority sizes="(max-width: 1280px) 100vw, 1240px" className="object-contain" />
             <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:inset-x-6">
               <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
               <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
@@ -75,7 +64,7 @@ export function PropertyView({
           </div>
           <div className="flex shrink-0 gap-3 overflow-x-auto">
             {photos.map((src, photoIndex) => (
-              <button key={src + photoIndex} type="button" onClick={() => setIndex(photoIndex)} className={`relative h-[110px] w-[140px] shrink-0 overflow-hidden rounded-[15px] lg:h-[128px] lg:w-[180px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
+              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onClick={() => setIndex(photoIndex)} className={`relative h-[110px] w-[140px] shrink-0 overflow-hidden rounded-[15px] lg:h-[128px] lg:w-[180px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
                 <Photo src={src} alt="" fill sizes="180px" className="object-cover" />
               </button>
             ))}

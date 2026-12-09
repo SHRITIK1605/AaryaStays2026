@@ -204,7 +204,7 @@ export const seedProperties: Property[] = [
     guestsLabel: "4 Guest",
     bedroomsLabel: "1 Bedroom",
     badge: "New",
-    bookedLabel: "Newly listed",
+    bookedLabel: "Booked 25 times last month",
     address: "Service Road towards Lodha, Majiwada, Thane, Maharashtra",
     walkNote: "1 min walk to McDonald's",
     lat: 19.2122,

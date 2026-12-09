@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Barlow, Fraunces, Inter } from "next/font/google";
 import { EnquireProvider } from "@/components/EnquireOverlay";
 import "./globals.css";
@@ -20,13 +21,51 @@ const barlow = Barlow({
 });
 
 export const metadata: Metadata = {
-  title: "Aarya Stays",
-  description: "Thoughtfully designed stays with the perfect blend of comfort, style and convenience.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Aarya Stays · Homestays & Serviced Apartments in Thane",
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "homestay in Thane",
+    "serviced apartments Thane",
+    "2 BHK for rent per day Thane",
+    "3 BHK stay near Thane Station",
+    "Airbnb alternative Thane",
+    "short stay apartments Thane West",
+    "Aarya Stays",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    title: "Aarya Stays · Homestays & Serviced Apartments in Thane",
+    description: SITE_DESCRIPTION,
+    locale: "en_IN",
+    images: [{ url: "/images/hero/reading-landscape.webp", alt: "A cosy Aarya Stays living room" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aarya Stays · Homestays & Serviced Apartments in Thane",
+    description: SITE_DESCRIPTION,
+    images: ["/images/hero/reading-landscape.webp"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2E6A5F",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className={`${fraunces.variable} ${inter.variable} ${barlow.variable} font-sans antialiased`}>
         <EnquireProvider>{children}</EnquireProvider>
       </body>

@@ -4,6 +4,7 @@ import { GuestPortal } from "@/components/builder/GuestPortal";
 export const metadata: Metadata = {
   title: "Guest check-in",
   description: "Complete your stay check-in.",
+  robots: { index: false, follow: false },
 };
 
 export default async function CheckInPage({
