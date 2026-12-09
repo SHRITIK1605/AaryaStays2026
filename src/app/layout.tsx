@@ -4,6 +4,7 @@ import { Barlow, Fraunces, Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { EnquireProvider } from "@/components/EnquireOverlay";
 import { GA_ID } from "@/lib/analytics";
+import { SiteEditor } from "@/components/SiteEditor";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN">
       <body className={`${fraunces.variable} ${inter.variable} ${barlow.variable} font-sans antialiased`}>
         <EnquireProvider>{children}</EnquireProvider>
+        <SiteEditor />
       </body>
       {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
     </html>
