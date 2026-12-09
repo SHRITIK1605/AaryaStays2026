@@ -3,8 +3,6 @@
 import { useMemo, useState } from "react";
 import { CARD_RATIO, GALLERY_RATIO, type NearbyGroup, type Property } from "@/lib/types";
 
-const LOCAL_KEY = "aarya-stays-local";
-
 function linesToNearby(value: string): NearbyGroup[] {
   const groups = new Map<string, NearbyGroup>();
   value.split("\n").forEach((line) => {
@@ -35,10 +33,10 @@ async function cropImage(file: File, width: number, height: number) {
   return canvas.toDataURL("image/jpeg", 0.82);
 }
 
-export function AdminDashboard({ initialProperties, setupRequired }: { initialProperties: Property[]; setupRequired: boolean }) {
+export function AdminDashboard({ initialProperties, writesReady }: { initialProperties: Property[]; writesReady: boolean }) {
   const [properties, setProperties] = useState(initialProperties);
   const [slug, setSlug] = useState(initialProperties[0]?.slug || "");
-  const [status, setStatus] = useState(setupRequired ? "Supabase table is not ready yet. Saves stay in this browser until the SQL below is run." : "");
+  const [status, setStatus] = useState(writesReady ? "" : "The stays database isn't connected yet, so Save won't work.");
   const [saving, setSaving] = useState(false);
   const [lookup, setLookup] = useState("");
   const property = properties.find((item) => item.slug === slug) || properties[0];
@@ -59,8 +57,12 @@ export function AdminDashboard({ initialProperties, setupRequired }: { initialPr
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ filename: file.name, dataUrl }),
       });
-      const payload = await response.json();
-      next.push(payload.url || dataUrl);
+      const payload = await response.json().catch(() => ({}));
+      if (!payload.url) {
+        setStatus(payload.error || "Photo upload failed.");
+        continue;
+      }
+      next.push(payload.url);
     }
     update({ [field]: next });
   }
@@ -85,15 +87,8 @@ export function AdminDashboard({ initialProperties, setupRequired }: { initialPr
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(property),
     });
-    const payload = await response.json();
-    if (!payload.ok) {
-      const stored = properties.map((item) => (item.slug === property.slug ? property : item));
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(stored));
-      setStatus("Saved on this browser. Run the SQL in Supabase so every visitor sees the change.");
-    } else {
-      localStorage.removeItem(LOCAL_KEY);
-      setStatus("Saved. The public site is using this version.");
-    }
+    const payload = await response.json().catch(() => ({ ok: false }));
+    setStatus(payload.ok ? "Saved. The live website now shows this version." : payload.error || "Save failed. Please try again.");
     setSaving(false);
   }
 
@@ -106,9 +101,12 @@ export function AdminDashboard({ initialProperties, setupRequired }: { initialPr
       <header className="flex items-center justify-between bg-footer px-6 py-4 text-white">
         <div>
           <p className="font-display text-[24px]">Aarya Stays</p>
-          <p className="text-[13px] text-white/70">Property desk · no login</p>
+          <p className="text-[13px] text-white/70">Property desk</p>
         </div>
-        <a href="/" className="rounded-full bg-white/10 px-4 py-2 text-[14px]">View website</a>
+        <div className="flex gap-2">
+          <a href="/" className="rounded-full bg-white/10 px-4 py-2 text-[14px]">View website</a>
+          <button type="button" onClick={async () => { await fetch("/api/webcheckin/session", { method: "DELETE" }); window.location.reload(); }} className="rounded-full bg-white/10 px-4 py-2 text-[14px]">Log out</button>
+        </div>
       </header>
       <div className="mx-auto grid max-w-[1280px] gap-6 px-4 py-6 lg:grid-cols-[280px_1fr]">
         <aside className="rounded-[20px] bg-white p-4">
@@ -223,10 +221,6 @@ export function AdminDashboard({ initialProperties, setupRequired }: { initialPr
             {saving ? "Saving…" : "Save property"}
           </button>
 
-          <details className="rounded-[20px] bg-white p-5 text-[13px] text-mist">
-            <summary className="cursor-pointer font-medium text-ink">One-time Supabase setup</summary>
-            <p className="mt-3">Open the SQL editor in the Supabase project and run the script in <code>supabase/schema.sql</code>. That creates the properties table and the public image bucket. Until then, Save keeps the edit in this browser only.</p>
-          </details>
         </div>
       </div>
     </div>

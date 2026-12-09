@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { AdminDashboard } from "@/components/AdminDashboard";
+import { AdminLogin } from "@/components/AdminLogin";
+import { loadProperties } from "@/lib/properties";
+import { writesConfigured } from "@/lib/properties-admin";
+import { isWebcheckinAdmin } from "@/lib/webcheckin/auth";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
-import { loadProperties } from "@/lib/properties";
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const { properties, setupRequired } = await loadProperties();
-  return <AdminDashboard initialProperties={properties} setupRequired={setupRequired} />;
+  if (!(await isWebcheckinAdmin())) return <AdminLogin />;
+  const { properties } = await loadProperties();
+  return <AdminDashboard initialProperties={properties} writesReady={writesConfigured()} />;
 }
