@@ -34,6 +34,8 @@ export type Property = {
   maxGuests: string;
   pets: string;
   smoking: string;
+  tagline?: string;
+  highlights?: string[];
 };
 
 export const CARD_RATIO = { width: 400, height: 220, label: "20:11" };

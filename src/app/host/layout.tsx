@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { HostApp } from "@/components/builder/HostApp";
 
 export const metadata = {
-  title: "Host workspace · Aarya Stays",
+  title: { absolute: "Host workspace · Aarya Stays" },
+  robots: { index: false, follow: false },
   description: "Create properties, check-in forms, and review guest submissions.",
 };
 
