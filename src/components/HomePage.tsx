@@ -7,6 +7,7 @@ import { Footer } from "./Footer";
 import { Photo } from "./Photo";
 import { Slides } from "./Slides";
 import { Navbar } from "./Navbar";
+import { useEnquire } from "./EnquireOverlay";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
 import { bookedLabel } from "@/lib/bookings";
@@ -48,7 +49,7 @@ function HeroSlideshow() {
         const active = slideIndex === index;
         return (
           <div key={slide.landscape} className={`absolute inset-0 transition-opacity ease-in-out ${active ? "opacity-100" : "opacity-0"}`} style={{ transitionDuration: "2500ms" }} aria-hidden={!active}>
-            <Photo src={slide.square} alt={active ? slide.alt : ""} fill priority={slideIndex === 0} sizes="100vw" className="object-cover object-center lg:hidden" />
+            <Photo src={slide.square} alt={active ? slide.alt : ""} fill priority={slideIndex === 0} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-center lg:hidden" />
             <Photo src={slide.landscape} alt={active ? slide.alt : ""} fill priority={slideIndex === 0} sizes="(min-width: 1024px) 58vw, 100vw" className="hidden object-cover object-center lg:block" />
           </div>
         );
@@ -209,6 +210,8 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
     return list;
   }, [placeStart]);
 
+  const { openEnquire } = useEnquire();
+
   function search(stay: { checkIn: string; checkOut: string; guests: number }) {
     saveStayQuery(stay);
     document.getElementById("stays")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -218,16 +221,38 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
     <div className="bg-cream text-ink">
       <Navbar search={<StaySearch onSearch={search} />} desktopSearch={<StaySearch appearance="dock" onSearch={search} />} />
       <section className="relative bg-[#F4F0E6]">
-        <div className="lg:grid lg:min-h-[640px] lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)]">
-          <div className="flex flex-col justify-center px-5 py-8 lg:px-14 lg:py-16 xl:px-[88px]">
+        <div className="md:grid md:min-h-[clamp(480px,52vw,680px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)]">
+          <div className="flex flex-col justify-center px-5 py-8 md:py-12 md:pl-[clamp(24px,5vw,88px)] md:pr-[clamp(20px,3vw,48px)] lg:py-16">
             <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">HOMESTAYS IN THANE</p>
-            <h1 className="mt-5 font-display text-[36px] font-medium leading-[1.05] tracking-[-0.4px] text-[#1c1c1c] sm:text-[46px] lg:text-[68px] lg:tracking-[-0.8px]">
+            <h1 className="mt-5 font-display text-[36px] font-medium leading-[1.05] tracking-[-0.4px] text-[#1c1c1c] sm:text-[46px] md:text-[clamp(40px,5.2vw,68px)] lg:tracking-[-0.8px]">
               A Stay that
               <br />
               <span className="whitespace-nowrap">Feels <span className="italic text-pine">Home</span></span>
             </h1>
+            <div className="mt-7 flex flex-wrap items-start gap-x-3 gap-y-4 sm:gap-x-4 lg:mt-10">
+              <button
+                type="button"
+                onClick={() => openEnquire()}
+                className="group inline-flex h-[52px] items-center gap-2.5 rounded-full bg-pine pl-2 pr-6 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(46,106,95,0.35)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(46,106,95,0.45)] active:translate-y-0"
+              >
+                <span className="grid size-9 place-items-center rounded-full bg-white/15 transition group-hover:bg-white/25">
+                  <img src="/icons/phone.svg" alt="" width={18} height={18} />
+                </span>
+                Talk to us
+              </button>
+              <div className="flex flex-col items-center">
+                <a
+                  href="/mehmaaan"
+                  className="group inline-flex h-[52px] items-center gap-2 rounded-full border border-pine/25 bg-white px-6 text-[15px] font-semibold text-pine shadow-[0_6px_18px_rgba(28,28,28,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-pine hover:shadow-[0_10px_24px_rgba(28,28,28,0.12)] active:translate-y-0"
+                >
+                  Visit Mehmaaan
+                  <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                </a>
+                <span className="mt-2 rounded-full bg-[#E0E0C4] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#46433F]">for hosts</span>
+              </div>
+            </div>
           </div>
-          <div className="relative aspect-square overflow-hidden lg:aspect-auto lg:h-full lg:rounded-tl-[120px]">
+          <div className="relative aspect-square overflow-hidden md:aspect-auto md:h-full md:rounded-tl-[clamp(64px,9vw,120px)]">
             <HeroSlideshow />
           </div>
         </div>
@@ -368,7 +393,6 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
                 <FacilityIcon src={item.icon} className="size-5 md:size-7" />
               </span>
               <h3 className="mt-[clamp(6px,1vw,24px)] w-full truncate text-center font-sans text-[8px] font-normal leading-none tracking-tight text-[#46433F] sm:text-[11px] md:text-[clamp(13px,1.5vw,20px)] md:leading-[1.15] md:tracking-normal">{item.title}</h3>
-              <p className="mt-2 hidden max-w-[220px] text-[clamp(10px,1vw,13px)] leading-[1.25] text-[#A89C9C] md:block">{item.text}</p>
             </article>
           ))}
         </div>
