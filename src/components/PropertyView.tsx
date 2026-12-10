@@ -98,8 +98,9 @@ export function PropertyView({
           </div>
           <div className="flex shrink-0 gap-3 overflow-x-auto">
             {photos.map((src, photoIndex) => (
-              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onPointerEnter={() => setWarm(photoIndex)} onPointerDown={() => setWarm(photoIndex)} onFocus={() => setWarm(photoIndex)} onClick={() => setIndex(photoIndex)} className={`relative h-[88px] w-[112px] shrink-0 overflow-hidden rounded-[12px] lg:h-[102px] lg:w-[144px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
+              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onPointerEnter={() => setWarm(photoIndex)} onPointerDown={() => setWarm(photoIndex)} onFocus={() => setWarm(photoIndex)} onClick={() => setIndex(photoIndex)} className={`relative h-[88px] w-[112px] shrink-0 overflow-hidden rounded-[12px] lg:h-[102px] lg:w-[144px] `}>
                 <Photo src={src} alt="" fill sizes="144px" className="object-cover" />
+                {photoIndex === index && <span className="pointer-events-none absolute inset-0 rounded-[12px] border-[3px] border-[#D9C3A1]" aria-hidden />}
               </button>
             ))}
           </div>
