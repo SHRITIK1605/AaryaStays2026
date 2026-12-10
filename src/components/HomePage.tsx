@@ -5,10 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import { saveStayQuery } from "@/lib/stay-query";
 import { Footer } from "./Footer";
 import { Photo } from "./Photo";
+import { Slides } from "./Slides";
 import { Navbar } from "./Navbar";
 import { useEnquire } from "./EnquireOverlay";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
+import { bookedLabel } from "@/lib/bookings";
+import { track } from "@/lib/analytics";
 
 const heroSlides = [
   {
@@ -97,7 +100,7 @@ const stories = [
 ];
 
 function PerkIcon({ name }: { name: (typeof perks)[number]["icon"] }) {
-  const common = "h-[clamp(26px,8vw,42px)] w-[clamp(26px,8vw,42px)]";
+  const common = "h-6 w-6 md:h-8 md:w-8";
   if (name === "calendar") {
     return (
       <svg viewBox="0 0 32 32" fill="none" aria-hidden className={common}>
@@ -141,11 +144,11 @@ function locationLine(address: string) {
   if (/ram maruti/i.test(address) && /gokhale/i.test(address)) {
     return "Prime location near Ram Maruti Road and Gokhale Road shopping district";
   }
-  return `Prime location near ${address}`;
+  return `Prime location near ${address.replace(/^near\s+/i, "")}`;
 }
 
-function bookedPillLabel(label: string) {
-  return label.replace(/(\d+)/, (count) => String(Math.min(30, Number(count))));
+function bookedPillLabel(property: Property) {
+  return bookedLabel(property.slug);
 }
 
 function PinIcon() {
@@ -195,29 +198,11 @@ function BuildingIcon() {
   );
 }
 
-export function HomePage({
-  initialProperties,
-  setupRequired,
-}: {
-  initialProperties: Property[];
-  setupRequired: boolean;
-}) {
-  const [properties, setProperties] = useState(initialProperties);
+export function HomePage({ initialProperties }: { initialProperties: Property[] }) {
+  const properties = initialProperties;
   const [saved, setSaved] = useState<string[]>([]);
   const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
   const [placeStart, setPlaceStart] = useState(0);
-
-  useEffect(() => {
-    if (!setupRequired) return;
-    const raw = localStorage.getItem("aarya-stays-local");
-    if (!raw) return;
-    try {
-      const local = JSON.parse(raw) as Property[];
-      if (Array.isArray(local) && local.length) setProperties(local);
-    } catch {
-      /* keep server data */
-    }
-  }, [setupRequired]);
 
   const visiblePlaces = useMemo(() => {
     const list = [];
@@ -287,13 +272,12 @@ export function HomePage({
           {properties.map((property) => {
             const photos = [...new Set([...(property.cardImages || []), ...(property.gallery || [])])];
             const index = photoIndex[property.slug] || 0;
-            const photo = photos[index % photos.length];
             const liked = saved.includes(property.slug);
             return (
-              <article key={property.slug} className="flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
+              <article key={property.slug} onClickCapture={(event) => { if ((event.target as HTMLElement).closest("a")) track("select_item", { item_id: property.slug, item_name: property.title }); }} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
                 <div className="relative p-2.5 pb-0">
                   <Link href={`/stay/${property.slug}`} className="relative block h-[214px] overflow-hidden rounded-[16px]">
-                    <Photo src={photo} alt={property.title} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+                    <Slides photos={photos} index={index} alt={() => `${property.title} in ${property.city}`} sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                     {photos.length > 1 && (
                       <span className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
                         {photos.slice(0, 4).map((_, dot) => (
@@ -335,7 +319,7 @@ export function HomePage({
                   )}
                 </div>
                 <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
-                  <Link href={`/stay/${property.slug}`} className="block text-inherit">
+                  <Link href={`/stay/${property.slug}`} className="block text-inherit after:absolute after:inset-0 after:rounded-[22px] after:content-['']" aria-label={`View ${property.title}`}>
                     <div className="flex items-start justify-between gap-3">
                       <h4 className="font-display text-[16px] font-medium leading-[1.15] tracking-[-0.2px] text-[#1c1c1c] sm:text-[22px]">{property.title}</h4>
                       <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFF4C8] px-2 py-1 text-[12px] font-semibold text-[#1c1c1c]">
@@ -353,14 +337,14 @@ export function HomePage({
                     {property.walkNote}
                     <span className="text-[#c8c8c8]">|</span>
                     <MapIcon />
-                    <Link href={`/stay/${property.slug}#location`} className="underline decoration-[#4d4d4d]/40 underline-offset-2">
+                    <Link href={`/stay/${property.slug}#location`} className="relative z-10 underline decoration-[#4d4d4d]/40 underline-offset-2">
                       Map
                     </Link>
                   </p>
                   <Link href={`/stay/${property.slug}`} className="mt-auto block pt-3 text-inherit">
                     <p className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#146B3A] to-[#2E9A62] px-3 py-1.5 text-[12px] font-medium text-white">
                       <TrendIcon />
-                      {bookedPillLabel(property.bookedLabel)}
+                      <span suppressHydrationWarning>{bookedPillLabel(property)}</span>
                     </p>
                     <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-[#14958A]">
                       <BuildingIcon />
@@ -374,16 +358,23 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-3 py-8 sm:px-4 md:px-0 md:py-10">
-        <h2 className="text-center font-display text-[22px] font-medium leading-[1.15] text-ink sm:text-[28px] md:text-[36px]">With Every Stay</h2>
-        <div className="mt-8 flex items-start">
+      <section className="mx-auto max-w-[1240px] px-4 py-8 md:px-0 md:py-12">
+        <div className="text-center">
+          <p className="text-[13px] font-semibold tracking-[0.28px] text-pine">INCLUDED AT NO EXTRA COST</p>
+          <h2 className="mt-2 font-display text-[26px] font-normal leading-[1.15] text-ink sm:text-[32px] md:text-[40px]">
+            With every <span className="italic text-pine">stay.</span>
+          </h2>
+        </div>
+        <div className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
           {perks.map((perk) => (
-            <div key={perk.title} className="flex min-w-0 flex-1 flex-col items-center px-1 text-center">
-              <span className="grid size-[clamp(44px,14vw,76px)] shrink-0 place-items-center rounded-[clamp(14px,2.6vw,22px)] bg-[linear-gradient(180deg,#FFFBF6_0%,#F4F0E6_48%,#E6DCCB_100%)] text-pine shadow-[0_8px_14px_rgba(90,70,40,0.14),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-7px_10px_rgba(120,90,40,0.12)]">
+            <div key={perk.title} className="flex items-center gap-4 rounded-[18px] border border-[#E6DCCB] bg-[#FBF8F2] px-4 py-4 md:px-6 md:py-6">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E0E0C4] text-[#46433F] md:size-14">
                 <PerkIcon name={perk.icon} />
               </span>
-              <p className="mt-2 w-full font-display text-[11px] leading-[1.15] text-ink sm:text-[15px] md:text-[clamp(18px,1.6vw,26px)] md:leading-[1.15]">{perk.title}</p>
-              <p className="mt-1 line-clamp-2 w-full text-[10px] leading-[1.2] text-mist sm:text-[13px] md:text-[clamp(13px,1.15vw,16px)] md:leading-[1.35]">{perk.text}</p>
+              <div className="min-w-0">
+                <p className="font-display text-[18px] leading-[1.2] text-ink md:text-[21px]">{perk.title}</p>
+                <p className="mt-1 text-[13px] leading-[1.35] text-mist md:text-[14px]">{perk.text}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -398,8 +389,8 @@ export function HomePage({
         <div className="mt-8 flex gap-[clamp(6px,1.2vw,16px)]">
           {facilities.map((item) => (
             <article key={item.title} className="flex min-w-0 flex-1 flex-col items-center rounded-[clamp(12px,1.6vw,18px)] bg-[#F4F4EA] px-[clamp(4px,1vw,20px)] py-[clamp(10px,1.6vw,18px)] text-center md:aspect-[298/201] md:justify-center">
-              <span className="grid size-[clamp(34px,8vw,69px)] shrink-0 place-items-center rounded-full bg-[#E0E0C4]">
-                <FacilityIcon src={item.icon} className="size-[clamp(16px,3.6vw,32px)]" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E0E0C4] md:size-14">
+                <FacilityIcon src={item.icon} className="size-5 md:size-7" />
               </span>
               <h3 className="mt-[clamp(6px,1vw,24px)] w-full truncate text-center font-sans text-[8px] font-normal leading-none tracking-tight text-[#46433F] sm:text-[11px] md:text-[clamp(13px,1.5vw,20px)] md:leading-[1.15] md:tracking-normal">{item.title}</h3>
             </article>
@@ -408,12 +399,44 @@ export function HomePage({
         <div className="mt-4 flex items-start justify-between gap-0.5 rounded-[20px] bg-[#F4F4EA] px-0.5 py-[clamp(12px,2vw,28px)] sm:gap-[clamp(4px,1vw,12px)] sm:px-[clamp(8px,1.6vw,40px)] md:h-[clamp(118px,14vw,175px)] md:items-center md:py-0">
           {smallFacilities.map((item) => (
             <div key={item.title} className="flex min-w-0 flex-1 flex-col items-center text-center">
-              <span className="grid size-[clamp(26px,6.4vw,60px)] place-items-center rounded-full bg-[#E0E0C4]">
-                <FacilityIcon src={item.icon} className="size-[clamp(13px,3vw,28px)]" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E0E0C4] md:size-14">
+                <FacilityIcon src={item.icon} className="size-5 md:size-7" />
               </span>
               <h3 className="amenity-label mt-[clamp(6px,0.8vw,16px)] w-full whitespace-nowrap text-center font-sans text-[8px] font-normal leading-none text-[#46433F] sm:text-[10px] md:text-[clamp(12px,1.2vw,16px)] md:leading-[1.15]">{item.title}</h3>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="about" className="mx-auto max-w-[1240px] px-4 py-8 md:px-0 md:py-12">
+        <div className="grid gap-6 rounded-[22px] border border-[#E6DCCB] bg-[#FBF8F2] p-5 md:grid-cols-[1.3fr_1fr] md:gap-10 md:p-10">
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">WHY A HOMESTAY IN THANE</p>
+            <h2 className="mt-2 font-display text-[26px] leading-[1.15] text-ink md:text-[34px]">A whole home, not just a hotel room</h2>
+            <p className="mt-3 text-[15px] leading-[1.75] text-[#4a4a4a]">
+              Aarya Stays is a small, host-run collection of private homestays in Thane West and Majiwada. Each booking gets you an entire
+              furnished flat with bedrooms, a living room, a kitchen, AC, Wi-Fi and a washing machine, close to Thane Station, Lakeshore
+              (Viviana) Mall and Jupiter Hospital. It is the comfortable, better-value alternative to a hotel in Thane for families, groups
+              and longer stays.
+            </p>
+            <Link href="/homestay-in-thane" className="mt-4 inline-flex text-[15px] font-semibold text-pine underline-offset-4 hover:underline">
+              Read more about our homestays in Thane →
+            </Link>
+          </div>
+          <ul className="grid content-start gap-2 text-[15px]">
+            {[
+              ["/guides/best-areas-to-stay-in-thane", "Best areas to stay in Thane"],
+              ["/guides/homestay-vs-hotel-in-thane", "Homestay vs hotel in Thane"],
+              ["/guides/stay-near-thane-station", "Staying near Thane Station"],
+              ["/guides/stay-near-lakeshore-viviana-mall", "Near Lakeshore (Viviana) Mall"],
+              ["/guides/group-stay-in-thane", "Group stays for 10–15 guests"],
+              ["/guides/things-to-do-in-thane", "Things to do in Thane"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="block rounded-[12px] border border-[#E6DCCB] bg-white px-4 py-2.5 text-pine hover:bg-[#F4EEE3]">{label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

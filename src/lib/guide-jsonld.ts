@@ -1,0 +1,50 @@
+import type { Guide } from "./guides";
+import type { Property } from "./types";
+import { SITE_NAME, SITE_URL } from "./site";
+
+export function guideJsonLd(g: Guide, stays: Property[]) {
+  const url = `${SITE_URL}${g.path}`;
+  const crumbs = [{ name: "Home", url: `${SITE_URL}/` }];
+  if (g.path.startsWith("/guides/")) crumbs.push({ name: "Thane guides", url: `${SITE_URL}/guides` });
+  crumbs.push({ name: g.title, url });
+  const faq = g.blocks.flatMap((b) => (b.type === "faq" ? b.items : []));
+  const listed = g.blocks.flatMap((b) => (b.type === "stays" ? (b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays) : []));
+  const uniq = [...new Map(listed.map((s) => [s.slug, s])).values()];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: g.title,
+        description: g.description,
+        url,
+        mainEntityOfPage: url,
+        dateModified: g.updated,
+        datePublished: g.updated,
+        inLanguage: "en-IN",
+        author: { "@type": "Person", name: "Rohit Arya" },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        about: { "@type": "City", name: "Thane", containedInPlace: { "@type": "State", name: "Maharashtra" } },
+        image: uniq.length ? `${SITE_URL}${uniq[0].cardImages[0]}` : undefined,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+      },
+      ...(uniq.length
+        ? [{
+            "@type": "ItemList",
+            name: `${SITE_NAME} stays in Thane`,
+            itemListElement: uniq.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/stay/${s.slug}`, name: s.title })),
+          }]
+        : []),
+      ...(faq.length
+        ? [{
+            "@type": "FAQPage",
+            mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }]
+        : []),
+    ],
+  };
+}

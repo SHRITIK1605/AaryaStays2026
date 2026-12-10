@@ -6,11 +6,12 @@ import { Photo } from "./Photo";
 
 const columns = [
   {
-    title: "Company",
+    title: "Stay in Thane",
     items: [
-      ["House Rules", "/#about"],
-      ["Cancellation Policy", "/#stories"],
-      ["FAQ", "/#stories"],
+      ["Homestay in Thane", "/homestay-in-thane"],
+      ["Best areas to stay", "/guides/best-areas-to-stay-in-thane"],
+      ["Homestay vs hotel", "/guides/homestay-vs-hotel-in-thane"],
+      ["Thane guides", "/guides"],
     ],
   },
   {

@@ -30,7 +30,7 @@ export function Navbar({
 
   return (
     <header className={`${sticky ? "sticky top-0 z-40" : "relative"} overflow-visible bg-[#F4F0E6] lg:bg-white`}>
-      <div className={`mx-auto hidden w-full max-w-[1440px] items-center gap-6 px-8 lg:grid xl:px-10 ${desktopSearch ? "h-[88px] lg:grid-cols-[1fr_minmax(0,520px)_1fr]" : "h-[64px] lg:grid-cols-[1fr_auto]"}`}>
+      <div className={`mx-auto hidden w-full max-w-[1440px] items-center gap-6 px-8 lg:grid xl:px-10 ${desktopSearch ? "h-[68px] lg:grid-cols-[1fr_minmax(0,520px)_1fr]" : "h-[64px] lg:grid-cols-[1fr_auto]"}`}>
         <Link href="/" aria-label="Aarya Stays home" className="shrink-0 justify-self-start">
           <Logo green />
         </Link>
@@ -38,7 +38,7 @@ export function Navbar({
         <button
           type="button"
           onClick={() => openEnquire()}
-          className="inline-flex h-[46px] items-center justify-self-end gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white"
+          className="inline-flex h-[42px] items-center justify-self-end gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white"
         >
           <img src="/icons/phone.svg" alt="" width={18} height={18} />
           Enquire
