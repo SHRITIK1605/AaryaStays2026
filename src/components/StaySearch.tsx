@@ -146,16 +146,15 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
       }}
       className={dock
         ? "relative flex h-[54px] w-max max-w-full items-center rounded-full bg-white pl-3 pr-1.5 shadow-[0_4px_16px_rgba(28,28,28,0.08)] ring-1 ring-black/[0.06]"
-        : "relative flex h-11 w-full min-w-0 max-w-[340px] items-center overflow-hidden rounded-full border border-black/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]"}
+        : "relative flex h-11 w-full min-w-0 max-w-[340px] items-center overflow-hidden rounded-full border border-black/10 bg-white pl-4 pr-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"}
     >
-      {!dock && <span className="min-w-2 flex-1" aria-hidden />}
       <button
         type="button"
         onClick={() => {
           setCalendarOpen((open) => !open);
           setGuestOpen(false);
         }}
-        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1"}`}
+        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1.5"}`}
       >
         <CalendarIcon compact={!dock} />
         <span className="min-w-0">
@@ -166,9 +165,7 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
       {dock ? (
         <span className="mx-2 h-7 w-px shrink-0 bg-[#e4e4e4]" />
       ) : (
-        <span className="flex min-w-2 flex-1 justify-center" aria-hidden>
-          <span className="h-5 w-px bg-[#e4e4e4]" />
-        </span>
+        <span className="mx-3 h-6 w-px shrink-0 bg-[#e4e4e4]" aria-hidden />
       )}
       <button
         type="button"
@@ -176,7 +173,7 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
           setGuestOpen((open) => !open);
           setCalendarOpen(false);
         }}
-        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1"}`}
+        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1.5"}`}
       >
         <GuestsIcon compact={!dock} large={dock} />
         <span className="min-w-0">
@@ -184,16 +181,13 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
           <span className={`block leading-none ${dock ? "mt-1 truncate text-[12px]" : "mt-1 text-[10px] font-normal"} ${guests ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{guestLabel}</span>
         </span>
       </button>
-      {!dock && <span className="min-w-2 flex-1" aria-hidden />}
-      <button type="submit" className={dock ? "inline-flex h-[42px] shrink-0 items-center gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white" : "grid size-8 shrink-0 place-items-center rounded-full bg-pine text-white"} aria-label="Find a stay">
+      <button type="submit" className={dock ? "inline-flex h-[42px] shrink-0 items-center gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white" : "ml-auto grid size-9 shrink-0 place-items-center rounded-full bg-pine text-white"} aria-label="Find a stay">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
           <circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" strokeWidth="2.2" />
           <path d="M15.2 15.2 20.5 20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
         {dock && "Find a Stay"}
       </button>
-      {!dock && <span className="min-w-2 flex-1" aria-hidden />}
-
       {calendarOpen && (
         <div className="fixed inset-x-3 top-[78px] z-50 max-h-[calc(100vh-96px)] overflow-auto rounded-[16px] bg-white p-4 text-ink shadow-[0_12px_40px_rgba(0,0,0,0.16)] md:absolute md:inset-x-auto md:left-0 md:top-[calc(100%+10px)] md:max-h-none" onMouseLeave={() => setHover("")}>
           <div className="mb-2 flex items-center justify-between">
