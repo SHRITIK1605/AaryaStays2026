@@ -12,7 +12,7 @@ import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
 
 function stayDisplayTitle(title: string) {
-  return /^boho\s+2\s*bhk$/i.test(title.trim()) ? "Bohemian 2 BHK" : title;
+  return title;
 }
 
 function stayArea(address: string, city: string) {
@@ -81,7 +81,7 @@ export function PropertyView({
           </div>
           <div className="shrink-0 text-right">
             <p className="font-display text-[20px] font-semibold leading-none sm:text-[28px] md:text-[36px]">★ {stay.rating.toFixed(1)}</p>
-            <p className="mt-1 text-[12px] leading-tight text-[#687281] sm:text-[14px]">({stay.reviewCount} reviews)</p>
+            <p className="mt-1 text-[12px] leading-tight text-[#687281] sm:text-[14px]">({stay.reviewCount} {stay.reviewCount === 1 ? "review" : "reviews"})</p>
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2 rounded-[10px] border border-[#E1DCD4] px-2.5 py-2">
@@ -89,18 +89,15 @@ export function PropertyView({
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-none sm:text-[14px]">
               <span className="font-semibold">{stay.hostName}</span>
-              <span className="inline-flex items-center gap-0.5 font-semibold" aria-label="Rated 4.7">
-                <span aria-hidden="true">★</span>4.7
-              </span>
             </p>
-            <p className="mt-1 text-[11px] leading-none text-[#64748b] sm:text-[13px]">Typically responds in hours</p>
+            <p className="mt-1 text-[11px] leading-none text-[#64748b] sm:text-[13px]">{stay.hostNote}</p>
           </div>
           <button type="button" onClick={() => openEnquire({ stay: stay.title })} className="shrink-0 whitespace-nowrap rounded-[10px] border border-[#203321]/50 bg-sage/30 px-2.5 py-2 text-[12px] font-medium leading-none text-[#474732]">
             Contact Host
           </button>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          {[stay.guestsLabel, stay.bedroomsLabel, "Female Friendly", "Wi-Fi", "Safe & Secure", "Kitchen", "Parking"].map((chip) => (
+          {(stay.highlights?.length ? stay.highlights : [stay.guestsLabel, stay.bedroomsLabel, "Wi-Fi", "Kitchen"]).map((chip) => (
             <span key={chip} className="rounded-[7px] bg-sage/30 px-3 py-2 text-[13px] font-medium text-[#474732]">{chip}</span>
           ))}
         </div>
@@ -109,7 +106,7 @@ export function PropertyView({
           <div>
             <p className="text-[14px] italic text-pine">About the stay</p>
             <h2 className="font-display text-[32px]">Why You’ll Love This Stay</h2>
-            <p className="mt-3 text-[15px] font-semibold leading-[1.9]">A peaceful home in the heart of {stay.city}, made for comfort and connection.</p>
+            <p className="mt-3 text-[15px] font-semibold leading-[1.9]">{stay.tagline || `A comfortable home in ${stay.city}, made for easy stays.`}</p>
             <p className="text-[15px] leading-[1.9] text-mist">
               {more ? stay.description : stay.description.slice(0, 140)}
               {stay.description.length > 140 && (
