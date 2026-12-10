@@ -36,7 +36,7 @@ export function Footer() {
 
   return (
     <footer>
-      <section className="relative flex aspect-[819.2/352] items-center justify-center overflow-hidden px-4 py-3 text-center text-white sm:px-6 sm:py-6">
+      <section className="relative flex aspect-[819.2/264] items-center justify-center overflow-hidden px-4 py-3 text-center text-white sm:px-6 sm:py-6">
         <Photo src="/images/cta-bench.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 z-[1] bg-black/20" />
         <div className="relative z-10 max-w-[640px]">
