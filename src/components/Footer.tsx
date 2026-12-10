@@ -15,11 +15,11 @@ const columns = [
     ],
   },
   {
-    title: "Support",
+    title: "Our Stays",
     items: [
-      ["Terms and Conditions", "/#about"],
-      ["Customers", "/#stories"],
-      ["Privacy Statements", "/#about"],
+      ["Central Located 3BHK", "/stay/central-located-3bhk"],
+      ["Boho 2 BHK", "/stay/boho-2-bhk"],
+      ["MovieMax 1BHK", "/stay/moviemax-1bhk-majiwada"],
     ],
   },
   {
@@ -27,14 +27,6 @@ const columns = [
     items: [
       ["+91 7999913023", "tel:+917999913023"],
       ["info@aaryastays.com", "mailto:info@aaryastays.com"],
-    ],
-  },
-  {
-    title: "Social",
-    items: [
-      ["Twitter / X", "https://x.com"],
-      ["Instagram", "https://instagram.com"],
-      ["Facebook", "https://facebook.com"],
     ],
   },
 ];
@@ -69,7 +61,7 @@ export function Footer() {
               Female-Friendly Verified
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3">
             {columns.map((column) => (
               <div key={column.title}>
                 <p className="font-barlow text-[16px] font-medium">{column.title}</p>

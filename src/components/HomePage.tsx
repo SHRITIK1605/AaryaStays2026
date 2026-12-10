@@ -58,7 +58,7 @@ function HeroSlideshow() {
 }
 
 const perks = [
-  { title: "Free Cancellation", text: "24 hours before check-in", icon: "calendar" },
+  { title: "Free Cancellation", text: "up to 7 days before check-in", icon: "calendar" },
   { title: "Welcome Drinks", text: "on arrival", icon: "drink" },
   { title: "Festive OFF", text: "10% weekly & 20% on monthly stays", icon: "tag" },
 ] as const;
@@ -92,10 +92,14 @@ const places = [
   ["Talao Pali", "1.5 km", "/images/near-lake.webp"],
 ];
 
+// Real guest reviews, copied word for word from the Airbnb listings (December 2026).
 const stories = [
-  ["Priya Sharma", "Mumbai - Thane, Mumbai", "/images/guest-priya.webp", "As a solo female traveler, Aarya Stays gave me the confidence to explore completely worry-free. The host was incredibly warm and the property was exactly as described. My go to for every trip now."],
-  ["Ananya Krishnan", "Bangalore - Thane, Mumbai", "/images/guest-ananya.webp", "Traveled with three girlfriends to Coorg and the Forest Canopy Home was magical. Coffee estate views, home-cooked Kodava food, and the most welcoming female host truly a trip to remember."],
-  ["Meera Patel", "Delhi - Thane, Mumbai", "/images/guest-meera.webp", "I was nervous about my first solo trip to Kerala. Aarya Stays made it seamless and safe. The backwater cottage was a dream. Their 24/7 support answered every question. I felt genuinely cared for."],
+  ["Diksha", "Central Located 3BHK · June 2026", "it was a beautiful place, really loved it. didn't even felt like bnb it felt like home. rohit is an amazing host, kept checking if i need anything at all. amazing experience, thanks rohit."],
+  ["Bhushan", "MovieMax 1BHK · December 2026", "Very good Host. Rohit's places always been great for stay. Clear and crisp instructions, easy to get inside. And pure privacy. Thanks Rohit. Loved to stay here. Great projector and sitting. Movie lovers must come."],
+  ["Sharvil", "Boho 2 BHK · June 2026", "Rohit went above and beyond to make us feel at home. Since we were traveling with children, he thoughtfully made all the necessary arrangements to ensure the apartment was baby-friendly."],
+  ["Nikhil", "Central Located 3BHK · November 2026", "It was a wonderful stay. The host was very polite, welcoming, and always available whenever needed. Had a comfortable and pleasant experience. Highly recommended!"],
+  ["Arunkumar", "Boho 2 BHK · May 2026", "Good place to stay right next to Thane station. For me the place was walkable close to all home needs."],
+  ["Bhavesh", "Central Located 3BHK · September 2026", "Good place to stay with family"],
 ];
 
 function PerkIcon({ name }: { name: (typeof perks)[number]["icon"] }) {
@@ -126,10 +130,6 @@ function PerkIcon({ name }: { name: (typeof perks)[number]["icon"] }) {
       <circle cx="15.4" cy="16" r="1.45" fill="currentColor" />
     </svg>
   );
-}
-
-function Stars() {
-  return <span className="tracking-[2px] text-[#F5BE2E]">★★★★★</span>;
 }
 
 function badgeTone(badge: string) {
@@ -456,22 +456,22 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
       <section id="stories" className="mx-auto max-w-[1240px] px-4 py-8 md:px-0 md:py-10">
         <div className="text-center">
           <h2 className="font-display text-[24px] font-semibold sm:text-[32px] md:text-[40px]">
-            Hear From Our <span className="italic text-clay">Guest</span>
+            Hear From Our <span className="italic text-clay">Guests</span>
           </h2>
+          <p className="mt-2 text-[14px] text-mist">Reviews from guests who booked our stays on Airbnb</p>
         </div>
         <div className="mt-8 overflow-hidden">
           <div className="review-marquee flex w-max gap-6">
             {[0, 1].flatMap((copy) =>
-              stories.map(([name, trip, photo, quote]) => (
+              stories.map(([name, trip, quote]) => (
               <article key={`${name}-${copy}`} aria-hidden={copy === 1 || undefined} className="w-[min(82vw,360px)] shrink-0 rounded-[15px] border border-mist/50 bg-white p-5 shadow-[0_1px_0.5px_rgba(0,0,0,0.1)]">
                 <div className="flex items-center gap-3">
-                  <Photo src={photo} alt="" width={88} height={88} sizes="44px" className="size-11 rounded-full object-cover" />
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#E0E0C4] font-display text-[18px] text-[#46433F]" aria-hidden>{name[0]}</span>
                   <div>
                     <p className="font-semibold text-[#191d23]">{name}</p>
                     <p className="text-[14px] text-mist">{trip}</p>
                   </div>
                 </div>
-                <div className="mt-5"><Stars /></div>
               <p className="mt-4 text-[16px] italic leading-[1.3] text-[#191d23]">“{quote}”</p>
             </article>
               )),
