@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { saveStayQuery } from "@/lib/stay-query";
 import { useEnquire } from "./EnquireOverlay";
@@ -24,6 +24,23 @@ function stayArea(address: string, city: string) {
     .join(" / ");
 }
 
+function HostCard({ stay, onContact }: { stay: Property; onContact: () => void }) {
+  return (
+    <div className="flex items-center gap-2 rounded-[10px] border border-[#E1DCD4] bg-white px-2.5 py-2">
+      <Photo src={stay.hostImage} alt="" width={36} height={36} sizes="36px" className="size-9 shrink-0 rounded-full object-cover" />
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-none sm:text-[14px]">
+          <span className="font-semibold">{stay.hostName}</span>
+        </p>
+        <p className="mt-1 text-[11px] leading-none text-[#64748b] sm:text-[13px]">{stay.hostNote}</p>
+      </div>
+      <button type="button" onClick={onContact} className="shrink-0 whitespace-nowrap rounded-[10px] border border-[#203321]/50 bg-sage/30 px-2.5 py-2 text-[12px] font-medium leading-none text-[#474732]">
+        Contact Host
+      </button>
+    </div>
+  );
+}
+
 export function PropertyView({
   property,
 }: {
@@ -37,6 +54,18 @@ export function PropertyView({
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
   const { openEnquire } = useEnquire();
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [showDock, setShowDock] = useState(false);
+  const contactHost = () => openEnquire({ stay: stay.title });
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowDock(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     track("view_item", { item_id: property.slug, item_name: property.title, item_category: property.bedroomsLabel });
   }, [property.slug, property.title, property.bedroomsLabel]);
@@ -84,17 +113,8 @@ export function PropertyView({
             <p className="mt-1 text-[12px] leading-tight text-[#687281] sm:text-[14px]">({stay.reviewCount} {stay.reviewCount === 1 ? "review" : "reviews"})</p>
           </div>
         </div>
-        <div className="mt-4 flex items-center gap-2 rounded-[10px] border border-[#E1DCD4] px-2.5 py-2">
-          <Photo src={stay.hostImage} alt="" width={36} height={36} sizes="36px" className="size-9 shrink-0 rounded-full object-cover" />
-          <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-none sm:text-[14px]">
-              <span className="font-semibold">{stay.hostName}</span>
-            </p>
-            <p className="mt-1 text-[11px] leading-none text-[#64748b] sm:text-[13px]">{stay.hostNote}</p>
-          </div>
-          <button type="button" onClick={() => openEnquire({ stay: stay.title })} className="shrink-0 whitespace-nowrap rounded-[10px] border border-[#203321]/50 bg-sage/30 px-2.5 py-2 text-[12px] font-medium leading-none text-[#474732]">
-            Contact Host
-          </button>
+        <div ref={hostRef} className="mt-4 lg:hidden">
+          <HostCard stay={stay} onContact={contactHost} />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {(stay.highlights?.length ? stay.highlights : [stay.guestsLabel, stay.bedroomsLabel, "Wi-Fi", "Kitchen"]).map((chip) => (
@@ -159,7 +179,10 @@ export function PropertyView({
             </div>
           </div>
 
-          <aside id="location" className="lg:sticky lg:top-6">
+          <aside id="location" className="lg:sticky lg:top-[88px]">
+            <div className="mb-6 hidden lg:block">
+              <HostCard stay={stay} onContact={contactHost} />
+            </div>
             <h2 className="font-display text-[24px]">Location</h2>
             <iframe
               title={`Map of ${stay.title}`}
@@ -171,6 +194,13 @@ export function PropertyView({
         </div>
       </main>
       <Footer />
+      <div className="h-[76px] lg:hidden" aria-hidden />
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E1DCD4] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] backdrop-blur transition-transform duration-300 lg:hidden ${showDock ? "translate-y-0" : "translate-y-full"}`}
+        aria-hidden={!showDock}
+      >
+        <HostCard stay={stay} onContact={contactHost} />
+      </div>
     </div>
   );
 }
