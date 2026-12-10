@@ -99,7 +99,7 @@ const stories = [
 ];
 
 function PerkIcon({ name }: { name: (typeof perks)[number]["icon"] }) {
-  const common = "h-6 w-6 md:h-7 md:w-7";
+  const common = "h-6 w-6 md:h-8 md:w-8";
   if (name === "calendar") {
     return (
       <svg viewBox="0 0 32 32" fill="none" aria-hidden className={common}>
@@ -343,7 +343,7 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         <div className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
           {perks.map((perk) => (
             <div key={perk.title} className="flex items-center gap-4 rounded-[18px] border border-[#E6DCCB] bg-[#FBF8F2] px-4 py-4 md:px-6 md:py-6">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-pine text-white md:size-14">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E0E0C4] text-[#46433F] md:size-14">
                 <PerkIcon name={perk.icon} />
               </span>
               <div className="min-w-0">
@@ -364,8 +364,8 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         <div className="mt-8 flex gap-[clamp(6px,1.2vw,16px)]">
           {facilities.map((item) => (
             <article key={item.title} className="flex min-w-0 flex-1 flex-col items-center rounded-[clamp(12px,1.6vw,18px)] bg-[#F4F4EA] px-[clamp(4px,1vw,20px)] py-[clamp(10px,1.6vw,18px)] text-center md:aspect-[298/201] md:justify-center">
-              <span className="grid size-[clamp(34px,8vw,69px)] shrink-0 place-items-center rounded-full bg-[#E0E0C4]">
-                <FacilityIcon src={item.icon} className="size-[clamp(16px,3.6vw,32px)]" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E0E0C4] md:size-14">
+                <FacilityIcon src={item.icon} className="size-5 md:size-7" />
               </span>
               <h3 className="mt-[clamp(6px,1vw,24px)] w-full truncate text-center font-sans text-[8px] font-normal leading-none tracking-tight text-[#46433F] sm:text-[11px] md:text-[clamp(13px,1.5vw,20px)] md:leading-[1.15] md:tracking-normal">{item.title}</h3>
               <p className="mt-2 hidden max-w-[220px] text-[clamp(10px,1vw,13px)] leading-[1.25] text-[#A89C9C] md:block">{item.text}</p>
@@ -375,8 +375,8 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         <div className="mt-4 flex items-start justify-between gap-0.5 rounded-[20px] bg-[#F4F4EA] px-0.5 py-[clamp(12px,2vw,28px)] sm:gap-[clamp(4px,1vw,12px)] sm:px-[clamp(8px,1.6vw,40px)] md:h-[clamp(118px,14vw,175px)] md:items-center md:py-0">
           {smallFacilities.map((item) => (
             <div key={item.title} className="flex min-w-0 flex-1 flex-col items-center text-center">
-              <span className="grid size-[clamp(26px,6.4vw,60px)] place-items-center rounded-full bg-[#E0E0C4]">
-                <FacilityIcon src={item.icon} className="size-[clamp(13px,3vw,28px)]" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#E0E0C4] md:size-14">
+                <FacilityIcon src={item.icon} className="size-5 md:size-7" />
               </span>
               <h3 className="amenity-label mt-[clamp(6px,0.8vw,16px)] w-full whitespace-nowrap text-center font-sans text-[8px] font-normal leading-none text-[#46433F] sm:text-[10px] md:text-[clamp(12px,1.2vw,16px)] md:leading-[1.15]">{item.title}</h3>
             </div>
