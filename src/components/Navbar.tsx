@@ -9,7 +9,7 @@ const links = [
   { href: "/#stays", label: "Our Stay" },
   { href: "/#explore", label: "Experiences" },
   { href: "/#stories", label: "Testimonials" },
-  { href: "/#about", label: "About us" },
+  { href: "/homestay-in-thane", label: "About us" },
 ];
 
 export function Navbar({
