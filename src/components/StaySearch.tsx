@@ -146,7 +146,7 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
       }}
       className={dock
         ? "relative flex h-[54px] w-max max-w-full items-center rounded-full bg-white pl-3 pr-1.5 shadow-[0_4px_16px_rgba(28,28,28,0.08)] ring-1 ring-black/[0.06]"
-        : "relative flex h-11 w-full min-w-0 max-w-[340px] items-center overflow-hidden rounded-full border border-black/10 bg-white pl-4 pr-1 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"}
+        : "relative flex h-11 w-auto min-w-0 max-w-[340px] items-center overflow-hidden rounded-full border border-black/10 bg-white pl-3.5 pr-1 max-[379px]:pl-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"}
     >
       <button
         type="button"
@@ -154,18 +154,18 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
           setCalendarOpen((open) => !open);
           setGuestOpen(false);
         }}
-        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1.5"}`}
+        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-2 max-[379px]:gap-1.5"}`}
       >
         <CalendarIcon compact={!dock} />
         <span className="min-w-0">
-          <span className={`block font-semibold leading-none text-ink ${dock ? "text-[14px]" : "text-[9px]"}`}>When</span>
-          <span className={`block leading-none ${dock ? "mt-1 truncate text-[12px]" : "mt-1 text-[10px] font-normal"} ${checkIn ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{whenLabel}</span>
+          <span className={`block font-semibold leading-none text-ink ${dock ? "text-[14px]" : "text-[10px] max-[379px]:text-[9px]"}`}>When</span>
+          <span className={`block leading-none ${dock ? "mt-1 truncate text-[12px]" : "mt-[3px] text-[11px] font-normal max-[379px]:text-[10px]"} ${checkIn ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{whenLabel}</span>
         </span>
       </button>
       {dock ? (
         <span className="mx-2 h-7 w-px shrink-0 bg-[#e4e4e4]" />
       ) : (
-        <span className="mx-3 h-6 w-px shrink-0 bg-[#e4e4e4]" aria-hidden />
+        <span className="mx-2.5 max-[379px]:mx-2 h-6 w-px shrink-0 bg-[#e4e4e4]" aria-hidden />
       )}
       <button
         type="button"
@@ -173,15 +173,15 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
           setGuestOpen((open) => !open);
           setCalendarOpen(false);
         }}
-        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-1.5"}`}
+        className={`flex shrink-0 items-center whitespace-nowrap text-left ${dock ? "gap-3 px-3" : "gap-2 max-[379px]:gap-1.5"}`}
       >
         <GuestsIcon compact={!dock} large={dock} />
         <span className="min-w-0">
-          <span className={`block font-semibold leading-none text-ink ${dock ? "text-[14px]" : "text-[9px]"}`}>Who</span>
-          <span className={`block leading-none ${dock ? "mt-1 truncate text-[12px]" : "mt-1 text-[10px] font-normal"} ${guests ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{guestLabel}</span>
+          <span className={`block font-semibold leading-none text-ink ${dock ? "text-[14px]" : "text-[10px] max-[379px]:text-[9px]"}`}>Who</span>
+          <span className={`block leading-none ${dock ? "mt-1 truncate text-[12px]" : "mt-[3px] text-[11px] font-normal max-[379px]:text-[10px]"} ${guests ? (dock ? "text-ink" : "text-[#5f5f5f]") : "text-[#8d8d8d]"}`}>{guestLabel}</span>
         </span>
       </button>
-      <button type="submit" className={dock ? "inline-flex h-[42px] shrink-0 items-center gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white" : "ml-auto grid size-9 shrink-0 place-items-center rounded-full bg-pine text-white"} aria-label="Find a stay">
+      <button type="submit" className={dock ? "inline-flex h-[42px] shrink-0 items-center gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white" : "ml-3 max-[379px]:ml-2 grid size-9 shrink-0 place-items-center rounded-full bg-pine text-white"} aria-label="Find a stay">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
           <circle cx="10.5" cy="10.5" r="6.25" stroke="currentColor" strokeWidth="2.2" />
           <path d="M15.2 15.2 20.5 20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
@@ -229,7 +229,7 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
 }
 
 function CalendarIcon({ compact = false }: { compact?: boolean }) {
-  const size = compact ? 14 : 18;
+  const size = compact ? 17 : 18;
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-pine">
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
@@ -239,7 +239,7 @@ function CalendarIcon({ compact = false }: { compact?: boolean }) {
 }
 
 function GuestsIcon({ large = false, compact = false }: { large?: boolean; compact?: boolean }) {
-  const size = large ? 23 : compact ? 15 : 18;
+  const size = large ? 23 : compact ? 19 : 18;
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0 text-pine">
       <circle cx="9" cy="8" r="2.4" stroke="currentColor" strokeWidth="1.7" />
