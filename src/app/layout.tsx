@@ -25,13 +25,15 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aarya Stays · Homestays & Serviced Apartments in Thane",
+    default: "Homestay in Thane | Private 1, 2 & 3 BHK Stays · Aarya Stays",
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
     "homestay in Thane",
+    "best stay in Thane",
+    "hotel in Thane",
     "serviced apartments Thane",
     "2 BHK for rent per day Thane",
     "3 BHK stay near Thane Station",
@@ -44,14 +46,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: SITE_NAME,
-    title: "Aarya Stays · Homestays & Serviced Apartments in Thane",
+    title: "Homestay in Thane | Private 1, 2 & 3 BHK Stays · Aarya Stays",
     description: SITE_DESCRIPTION,
     locale: "en_IN",
     images: [{ url: "/images/hero/reading-landscape.webp", alt: "A cosy Aarya Stays living room" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aarya Stays · Homestays & Serviced Apartments in Thane",
+    title: "Homestay in Thane | Private 1, 2 & 3 BHK Stays · Aarya Stays",
     description: SITE_DESCRIPTION,
     images: ["/images/hero/reading-landscape.webp"],
   },

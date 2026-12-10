@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { loadProperties } from "@/lib/properties";
 import { SITE_URL } from "@/lib/site";
+import { GUIDES, HUB } from "@/lib/guides";
 
 export const revalidate = 3600;
 
@@ -8,7 +9,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { properties } = await loadProperties();
   const now = new Date();
   return [
-    { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    // Markdown versions of these pages: ${SITE_URL}/sitemap.md
+    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}${HUB.path}`, lastModified: new Date(HUB.updated), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/guides`, lastModified: new Date(HUB.updated), changeFrequency: "monthly", priority: 0.6 },
+    ...GUIDES.map((g) => ({ url: `${SITE_URL}${g.path}`, lastModified: new Date(g.updated), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...properties.map((property) => ({
       url: `${SITE_URL}/stay/${property.slug}`,
       lastModified: now,

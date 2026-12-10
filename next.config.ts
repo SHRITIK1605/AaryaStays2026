@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
   // Mehmaaan landing page lives in its own Vercel project; show it at aaryastays.com/mehmaaan
   async rewrites() {
     return [
+      // Markdown mirrors of public pages (see src/app/md).
+      { source: "/index.md", destination: "/md/index" },
+      { source: "/sitemap.md", destination: "/md/sitemap" },
+      { source: "/homestay-in-thane.md", destination: "/md/homestay-in-thane" },
+      { source: "/guides/:slug.md", destination: "/md/guides/:slug" },
+      { source: "/stay/:slug.md", destination: "/md/stay/:slug" },
       { source: "/mehmaaan", destination: "https://mehmaaan.vercel.app/mehmaaan" },
       { source: "/mehmaaan/:path*", destination: "https://mehmaaan.vercel.app/mehmaaan/:path*" },
     ];

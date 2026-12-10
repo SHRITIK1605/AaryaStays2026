@@ -11,11 +11,21 @@ export default async function Page() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "LodgingBusiness"],
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         logo: `${SITE_URL}/apple-icon.png`,
+        image: `${SITE_URL}/images/stay-2.webp`,
+        description: SITE_DESCRIPTION,
+        telephone: "+917999913023",
+        email: "info@aaryastays.com",
+        priceRange: "₹₹",
+        address: { "@type": "PostalAddress", addressLocality: "Thane", addressRegion: "Maharashtra", addressCountry: "IN" },
+        areaServed: { "@type": "City", name: "Thane" },
+        checkinTime: "12:00",
+        checkoutTime: "10:00",
+        sameAs: ["https://www.airbnb.co.in/users/show/539096208"],
       },
       {
         "@type": "WebSite",
