@@ -1,0 +1,376 @@
+// Public guide content for Aarya Stays. Each guide is rendered as an HTML page
+// (/guides/<slug>, /homestay-in-thane) and as a Markdown mirror (<url>.md) from
+// these same blocks, so the two never drift apart.
+
+export type Block =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "ul"; items: string[] }
+  | { type: "stays"; slugs?: string[] }
+  | { type: "faq"; items: { q: string; a: string }[] }
+  | { type: "links"; items: { href: string; label: string }[] };
+
+export type Guide = {
+  slug: string;
+  path: string;
+  title: string;
+  metaTitle: string;
+  description: string;
+  eyebrow: string;
+  updated: string;
+  keywords: string[];
+  blocks: Block[];
+};
+
+const UPDATED = "2026-12-10";
+
+export const HUB: Guide = {
+  slug: "homestay-in-thane",
+  path: "/homestay-in-thane",
+  title: "Homestays in Thane",
+  metaTitle: "Homestay in Thane: Private 1, 2 & 3 BHK Flats · Aarya Stays",
+  description:
+    "Looking for a homestay in Thane? Book a whole private 1, 2 or 3 BHK flat in Thane West with AC, Wi-Fi, a full kitchen and a Superhost who replies within an hour.",
+  eyebrow: "HOMESTAY IN THANE",
+  updated: UPDATED,
+  keywords: ["homestay in Thane", "best stay in Thane", "hotel in Thane", "serviced apartment Thane", "Thane West homestay"],
+  blocks: [
+    {
+      type: "p",
+      text: "Aarya Stays is a small, host-run collection of private homestays in Thane, Maharashtra. Instead of a hotel room you get a whole furnished flat to yourself: bedrooms, a living room, a working kitchen and a washing machine, in neighbourhoods close to Thane Station, Lakeshore (Viviana) Mall and Majiwada.",
+    },
+    {
+      type: "p",
+      text: "Families visiting relatives, groups travelling for weddings, patients and their families near Jupiter Hospital, and professionals on longer work trips all choose a homestay because it gives them space, privacy and a kitchen at a price that works out lower per person than booking several hotel rooms.",
+    },
+    { type: "h2", text: "Our homestays in Thane" },
+    { type: "stays" },
+    { type: "h2", text: "Why book a homestay instead of a hotel in Thane?" },
+    {
+      type: "ul",
+      items: [
+        "A whole flat, not a room: separate bedrooms and a living room, so groups and families can stay together.",
+        "A full kitchen with fridge and microwave, handy for long stays, kids, elders and special diets.",
+        "Better value per person: one 2 or 3 BHK often costs less than two or three hotel rooms.",
+        "Local locations: walk to Thane Station, Lakeshore Mall, Ram Maruti Road, Masunda Lake or Majiwada.",
+        "A real host: Rohit, a Superhost who typically responds within an hour, helps with check-in and local tips.",
+      ],
+    },
+    { type: "h2", text: "Which Thane neighbourhood suits you?" },
+    {
+      type: "ul",
+      items: [
+        "Near Thane Station (Thane West): best if you are arriving by train, shopping on Ram Maruti Road and Gokhale Road, or visiting Masunda Lake. Stay: Boho 2 BHK.",
+        "Near Lakeshore (Viviana) Mall and Jupiter Hospital: best for families, hospital visits and quick access to the Eastern Express Highway. Stay: Central Located 3BHK.",
+        "Majiwada: best for couples and small groups who want a movie-night flat close to Lake City Mall and Ghodbunder Road. Stay: MovieMax 1BHK.",
+      ],
+    },
+    {
+      type: "links",
+      items: [
+        { href: "/guides/best-areas-to-stay-in-thane", label: "Best areas to stay in Thane" },
+        { href: "/guides/homestay-vs-hotel-in-thane", label: "Homestay vs hotel in Thane" },
+        { href: "/guides/stay-near-thane-station", label: "Staying near Thane Station" },
+        { href: "/guides/stay-near-lakeshore-viviana-mall", label: "Staying near Lakeshore (Viviana) Mall" },
+        { href: "/guides/group-stay-in-thane", label: "Group and family stays in Thane" },
+        { href: "/guides/things-to-do-in-thane", label: "Things to do in Thane" },
+      ],
+    },
+    {
+      type: "faq",
+      items: [
+        {
+          q: "What is the best homestay in Thane for a family?",
+          a: "For families of up to 10 guests, the Central Located 3BHK near Lakeshore Mall has three bedrooms, four beds, two bathrooms and free parking for one car. For bigger groups of up to 15, the Boho 2 BHK near Thane Station adds floor mattresses.",
+        },
+        {
+          q: "Are Aarya Stays homestays private?",
+          a: "Yes. You book the entire flat. Nobody else stays in the apartment during your booking.",
+        },
+        {
+          q: "Do your Thane homestays have a kitchen and Wi-Fi?",
+          a: "Every Aarya Stays flat has Wi-Fi, air conditioning, a kitchen and a washing machine.",
+        },
+        {
+          q: "What are the check-in and check-out times?",
+          a: "Check-in is from 12:00 PM and check-out is by 10:00 AM. Contact the host if you need an early check-in or late check-out.",
+        },
+        {
+          q: "How do I book a homestay in Thane with Aarya Stays?",
+          a: "Choose a stay on this site and tap Enquire or Contact Host, or call +91 79999 13023. You can also book the same flats on Airbnb.",
+        },
+      ],
+    },
+  ],
+};
+
+export const GUIDES: Guide[] = [
+  {
+    slug: "best-areas-to-stay-in-thane",
+    path: "/guides/best-areas-to-stay-in-thane",
+    title: "Best areas to stay in Thane",
+    metaTitle: "Best Areas to Stay in Thane (Local Guide)",
+    description:
+      "A local's guide to the best areas to stay in Thane, from Thane Station and Masunda Lake to Lakeshore (Viviana) Mall, Majiwada and Ghodbunder Road, and who each area suits.",
+    eyebrow: "THANE AREA GUIDE",
+    updated: UPDATED,
+    keywords: ["best area to stay in Thane", "where to stay in Thane", "best stay in Thane"],
+    blocks: [
+      {
+        type: "p",
+        text: "Thane is a large city, and where you stay changes your trip more than which bed you sleep in. Traffic on the Eastern Express Highway and Ghodbunder Road can be heavy at peak hours, so it pays to stay close to where you will spend your time. Here is how the main areas compare.",
+      },
+      { type: "h2", text: "Thane West near Thane Station" },
+      {
+        type: "p",
+        text: "The old heart of the city. Thane Station is on Mumbai's Central line and the Trans-Harbour line, so it is the easiest base if you are travelling by local train. Ram Maruti Road and Gokhale Road are lined with shops, sweet marts and cafés, and Masunda Lake (Talao Pali) is a short walk away for evening strolls. Expect busy streets by day but plenty of food options at night.",
+      },
+      { type: "p", text: "Best for: train travellers, shoppers, large groups and anyone who wants to walk everywhere." },
+      { type: "stays", slugs: ["boho-2-bhk"] },
+      { type: "h2", text: "Near Lakeshore (Viviana) Mall and Jupiter Hospital" },
+      {
+        type: "p",
+        text: "Lakeshore Mall, still widely known by its old name Viviana Mall, sits on the Eastern Express Highway in Thane West with Jupiter Hospital right beside it. This area is newer and calmer, with wide roads, big residential towers and easy access to the highway towards Mumbai and Ghodbunder Road. It is popular with families, people visiting patients at Jupiter Hospital and business travellers.",
+      },
+      { type: "p", text: "Best for: families, hospital visits, car travellers and mall lovers." },
+      { type: "stays", slugs: ["central-located-3bhk"] },
+      { type: "h2", text: "Majiwada and the start of Ghodbunder Road" },
+      {
+        type: "p",
+        text: "Majiwada is where the Eastern Express Highway meets Ghodbunder Road, which makes it a good base for exploring both central Thane and the newer townships further up Ghodbunder Road. Lake City Mall, restaurants and every major food delivery app are close by.",
+      },
+      { type: "p", text: "Best for: couples, small groups and anyone heading towards Ghodbunder Road or Bhiwandi." },
+      { type: "stays", slugs: ["moviemax-1bhk-majiwada"] },
+      { type: "h2", text: "Quick comparison" },
+      {
+        type: "ul",
+        items: [
+          "Arriving by train: stay near Thane Station.",
+          "Visiting Jupiter Hospital or shopping at Lakeshore Mall: stay near Lakeshore Mall.",
+          "Driving towards Ghodbunder Road or Bhiwandi: stay in Majiwada.",
+          "Travelling as a group of 10 or more: the Central Located 3BHK (up to 10) or the Boho 2 BHK (up to 15 with floor mattresses).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "homestay-vs-hotel-in-thane",
+    path: "/guides/homestay-vs-hotel-in-thane",
+    title: "Homestay vs hotel in Thane: which should you book?",
+    metaTitle: "Hotel in Thane or Homestay? Space & Price Compared",
+    description:
+      "Comparing a hotel in Thane with a private homestay or serviced apartment: space, kitchen, price per person, privacy and when each one makes sense.",
+    eyebrow: "HOTEL OR HOMESTAY?",
+    updated: UPDATED,
+    keywords: ["hotel in Thane", "homestay vs hotel", "serviced apartment Thane", "budget stay in Thane"],
+    blocks: [
+      {
+        type: "p",
+        text: "Searching for a hotel in Thane usually brings up rooms on the Eastern Express Highway and around Thane Station. Hotels are great for a single night alone. But if you are travelling with family or friends, or staying more than a couple of nights, a private homestay often gives you more for less.",
+      },
+      { type: "h2", text: "Space" },
+      {
+        type: "p",
+        text: "A hotel room is one room. A homestay is a whole apartment, with separate bedrooms, a living room and a dining space. Parents can put the kids to bed and still talk in the living room; a group can stay under one roof instead of spreading across a corridor.",
+      },
+      { type: "h2", text: "Kitchen and laundry" },
+      {
+        type: "p",
+        text: "Every Aarya Stays flat has a kitchen with a fridge and microwave and a washing machine. That matters on longer trips, with babies or elders, or when someone needs home-style food.",
+      },
+      { type: "h2", text: "Price per person" },
+      {
+        type: "p",
+        text: "Hotels price per room. A 2 or 3 BHK homestay is priced per flat, so the cost per person usually drops as your group grows. For four or more people, one flat is often cheaper than two or three hotel rooms.",
+      },
+      { type: "h2", text: "When a hotel is the better choice" },
+      {
+        type: "ul",
+        items: [
+          "You need daily housekeeping, room service or a 24-hour front desk.",
+          "You are travelling alone for a single night.",
+          "You need a banquet hall or conference room on site.",
+        ],
+      },
+      { type: "h2", text: "When a homestay is the better choice" },
+      {
+        type: "ul",
+        items: [
+          "Families, friends or colleagues who want to stay together.",
+          "Stays of several nights or weeks, where a kitchen and washing machine save money.",
+          "Hospital visits near Jupiter Hospital, where relatives need a calm place to rest close by.",
+          "Weddings and functions in Thane, where a group needs space to get ready.",
+        ],
+      },
+      { type: "stays" },
+    ],
+  },
+  {
+    slug: "stay-near-thane-station",
+    path: "/guides/stay-near-thane-station",
+    title: "Staying near Thane Station",
+    metaTitle: "Stay near Thane Station: 5-Minute-Walk Homestay",
+    description:
+      "Where to stay near Thane railway station: a private 2 BHK homestay between Ram Maruti Road and Gokhale Road, a short walk from the station and Masunda Lake.",
+    eyebrow: "NEAR THANE STATION",
+    updated: UPDATED,
+    keywords: ["stay near Thane station", "homestay near Thane station", "hotel near Thane station"],
+    blocks: [
+      {
+        type: "p",
+        text: "Thane Station is one of the busiest stations on Mumbai's suburban network, served by the Central line and the Trans-Harbour line. Staying within walking distance means no autos or cabs for your daily commute, and you are close to the city's best shopping streets.",
+      },
+      { type: "h2", text: "Our stay near Thane Station" },
+      { type: "stays", slugs: ["boho-2-bhk"] },
+      { type: "h2", text: "What is close by" },
+      {
+        type: "ul",
+        items: [
+          "Thane Station: about a 5-minute walk.",
+          "Ram Maruti Road and Gokhale Road: shops, sweets, street food and cafés right next door.",
+          "Masunda Lake (Talao Pali): about 700 m, with a lakeside promenade and the Kopineshwar Temple nearby.",
+          "Pay-and-park across the road if you come by car.",
+        ],
+      },
+      { type: "h2", text: "Tips for arriving by train" },
+      {
+        type: "ul",
+        items: [
+          "Avoid peak office hours (roughly 8–11 AM towards Mumbai and 6–9 PM back) if you have heavy luggage.",
+          "Use the Thane West exit for Ram Maruti Road and Gokhale Road.",
+          "Message the host before you arrive for walking directions from the station.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "stay-near-lakeshore-viviana-mall",
+    path: "/guides/stay-near-lakeshore-viviana-mall",
+    title: "Staying near Lakeshore (Viviana) Mall and Jupiter Hospital",
+    metaTitle: "Stay near Viviana Mall & Jupiter Hospital, Thane",
+    description:
+      "A private 3 BHK homestay about 300 m from Lakeshore (Viviana) Mall and next to Jupiter Hospital in Thane West, with parking, Wi-Fi, AC and a kitchen.",
+    eyebrow: "NEAR LAKESHORE MALL",
+    updated: UPDATED,
+    keywords: ["stay near Viviana Mall", "hotel near Jupiter Hospital Thane", "stay near Lakeshore Mall Thane"],
+    blocks: [
+      {
+        type: "p",
+        text: "Lakeshore Mall (formerly Viviana Mall) on the Eastern Express Highway is one of Thane's biggest malls, and Jupiter Hospital stands right beside it. If your trip revolves around either, staying within walking distance saves a lot of time in traffic.",
+      },
+      { type: "h2", text: "Our stay near Lakeshore Mall" },
+      { type: "stays", slugs: ["central-located-3bhk"] },
+      { type: "h2", text: "Why families choose this area" },
+      {
+        type: "ul",
+        items: [
+          "Jupiter Hospital is next door, so relatives can take turns resting at the flat.",
+          "Lakeshore Mall is about 300 m away for groceries, food courts, shopping and movies.",
+          "Irish House and other restaurants are a short walk away.",
+          "Free parking for one car, with quick access to the Eastern Express Highway.",
+        ],
+      },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "How far is the 3BHK from Jupiter Hospital?",
+            a: "The flat is right beside Jupiter Hospital, a few minutes' walk away.",
+          },
+          {
+            q: "How many people can stay?",
+            a: "Up to 10 guests, in three bedrooms with four beds and two bathrooms.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "group-stay-in-thane",
+    path: "/guides/group-stay-in-thane",
+    title: "Group and family stays in Thane",
+    metaTitle: "Group Stay in Thane for 10–15 Guests",
+    description:
+      "Planning a stay in Thane for a big family, a wedding party or a team? Book a whole 2 or 3 BHK flat that sleeps up to 10 or 15 guests, with a kitchen and Wi-Fi.",
+    eyebrow: "GROUPS & FAMILIES",
+    updated: UPDATED,
+    keywords: ["group stay in Thane", "family stay in Thane", "stay for 10 people in Thane", "wedding guest stay Thane"],
+    blocks: [
+      {
+        type: "p",
+        text: "Finding a place in Thane where a big group can stay together is harder than it sounds. Most hotels cap rooms at two or three guests, so a family of ten ends up split across four rooms and two floors. A whole-flat homestay keeps everyone together, with a living room to gather in and a kitchen for chai at midnight.",
+      },
+      { type: "h2", text: "Stays that fit a big group" },
+      {
+        type: "ul",
+        items: [
+          "Central Located 3BHK: up to 10 guests, three bedrooms, four beds, two bathrooms, free parking for one car.",
+          "Boho 2 BHK: up to 15 guests, two king-bed bedrooms plus floor mattresses for 8, two bathrooms, next to Thane Station.",
+        ],
+      },
+      { type: "stays", slugs: ["central-located-3bhk", "boho-2-bhk"] },
+      { type: "h2", text: "Good to know for group bookings" },
+      {
+        type: "ul",
+        items: [
+          "Parties and events are not allowed in the flats; they are homes in residential buildings.",
+          "Share your guest count when you enquire so the host can prepare enough linen and mattresses.",
+          "For weddings, book early: wedding season dates in Thane fill up fast.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "things-to-do-in-thane",
+    path: "/guides/things-to-do-in-thane",
+    title: "Things to do in Thane",
+    metaTitle: "Things to Do in Thane: Lakes, Hills & Malls",
+    description:
+      "Plan your days in Thane: Masunda and Upvan lakes, Yeoor Hills, the Thane Creek flamingos, Lakeshore Mall, Tikuji-ni-Wadi and the best food streets near Thane Station.",
+    eyebrow: "EXPLORE THANE",
+    updated: UPDATED,
+    keywords: ["things to do in Thane", "places to visit in Thane", "Thane tourism"],
+    blocks: [
+      {
+        type: "p",
+        text: "Thane is called the city of lakes for good reason, and it sits between the hills of Sanjay Gandhi National Park and Thane Creek. Here are local favourites to fill a day or a weekend.",
+      },
+      { type: "h2", text: "Lakes and nature" },
+      {
+        type: "ul",
+        items: [
+          "Masunda Lake (Talao Pali): the city's central lake with a promenade, boating and the Kopineshwar Temple. Walking distance from the Boho 2 BHK.",
+          "Upvan Lake: a calmer lake at the foot of the Yeoor Hills, lovely at sunrise and sunset.",
+          "Yeoor Hills: green trails on the edge of Sanjay Gandhi National Park, popular for morning walks and monsoon drives.",
+          "Thane Creek Flamingo Sanctuary: flamingos gather on the creek in the cooler months; boat rides run seasonally.",
+        ],
+      },
+      { type: "h2", text: "Shopping and food" },
+      {
+        type: "ul",
+        items: [
+          "Lakeshore (Viviana) Mall and Korum Mall on the Eastern Express Highway.",
+          "Ram Maruti Road and Gokhale Road near Thane Station for street shopping, sweets and snacks.",
+          "Lake City Mall and The Boulevard near Majiwada.",
+        ],
+      },
+      { type: "h2", text: "With kids" },
+      {
+        type: "ul",
+        items: [
+          "Tikuji-ni-Wadi amusement and water park off Ghodbunder Road.",
+          "Evening boating and snacks at Masunda Lake.",
+        ],
+      },
+      { type: "h2", text: "Where to stay" },
+      { type: "stays" },
+    ],
+  },
+];
+
+export const ALL_GUIDES: Guide[] = [HUB, ...GUIDES];
+
+export function guideBySlug(slug: string) {
+  return GUIDES.find((guide) => guide.slug === slug);
+}

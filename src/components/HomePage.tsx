@@ -220,7 +220,7 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
       <section className="relative bg-[#F4F0E6]">
         <div className="lg:grid lg:min-h-[640px] lg:grid-cols-[minmax(420px,0.92fr)_minmax(0,1.08fr)]">
           <div className="flex flex-col justify-center px-5 py-8 lg:px-14 lg:py-16 xl:px-[88px]">
-            <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">HOME-STAYS IN THANE</p>
+            <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">HOMESTAYS IN THANE</p>
             <h1 className="mt-5 font-display text-[36px] font-medium leading-[1.05] tracking-[-0.4px] text-[#1c1c1c] sm:text-[46px] lg:text-[68px] lg:tracking-[-0.8px]">
               A Stay that
               <br />
@@ -381,6 +381,38 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
               <h3 className="amenity-label mt-[clamp(6px,0.8vw,16px)] w-full whitespace-nowrap text-center font-sans text-[8px] font-normal leading-none text-[#46433F] sm:text-[10px] md:text-[clamp(12px,1.2vw,16px)] md:leading-[1.15]">{item.title}</h3>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="about" className="mx-auto max-w-[1240px] px-4 py-8 md:px-0 md:py-12">
+        <div className="grid gap-6 rounded-[22px] border border-[#E6DCCB] bg-[#FBF8F2] p-5 md:grid-cols-[1.3fr_1fr] md:gap-10 md:p-10">
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">WHY A HOMESTAY IN THANE</p>
+            <h2 className="mt-2 font-display text-[26px] leading-[1.15] text-ink md:text-[34px]">A whole home, not just a hotel room</h2>
+            <p className="mt-3 text-[15px] leading-[1.75] text-[#4a4a4a]">
+              Aarya Stays is a small, host-run collection of private homestays in Thane West and Majiwada. Each booking gets you an entire
+              furnished flat with bedrooms, a living room, a kitchen, AC, Wi-Fi and a washing machine, close to Thane Station, Lakeshore
+              (Viviana) Mall and Jupiter Hospital. It is the comfortable, better-value alternative to a hotel in Thane for families, groups
+              and longer stays.
+            </p>
+            <Link href="/homestay-in-thane" className="mt-4 inline-flex text-[15px] font-semibold text-pine underline-offset-4 hover:underline">
+              Read more about our homestays in Thane →
+            </Link>
+          </div>
+          <ul className="grid content-start gap-2 text-[15px]">
+            {[
+              ["/guides/best-areas-to-stay-in-thane", "Best areas to stay in Thane"],
+              ["/guides/homestay-vs-hotel-in-thane", "Homestay vs hotel in Thane"],
+              ["/guides/stay-near-thane-station", "Staying near Thane Station"],
+              ["/guides/stay-near-lakeshore-viviana-mall", "Near Lakeshore (Viviana) Mall"],
+              ["/guides/group-stay-in-thane", "Group stays for 10–15 guests"],
+              ["/guides/things-to-do-in-thane", "Things to do in Thane"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="block rounded-[12px] border border-[#E6DCCB] bg-white px-4 py-2.5 text-pine hover:bg-[#F4EEE3]">{label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
