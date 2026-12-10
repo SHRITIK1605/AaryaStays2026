@@ -8,6 +8,7 @@ import { useEnquire } from "./EnquireOverlay";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { Photo } from "./Photo";
+import { Slides } from "./Slides";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
 
@@ -53,6 +54,7 @@ export function PropertyView({
   const photos = live.gallery.length ? live.gallery : live.cardImages;
   const [index, setIndex] = useState(0);
   const [more, setMore] = useState(false);
+  const [warm, setWarm] = useState<number | null>(null);
   const { openEnquire } = useEnquire();
   const hostRef = useRef<HTMLDivElement>(null);
   const [showDock, setShowDock] = useState(false);
@@ -73,7 +75,6 @@ export function PropertyView({
   const stay = live;
   const title = stayDisplayTitle(stay.title);
   const area = stayArea(stay.address, stay.city);
-  const photo = photos[index % photos.length];
 
   function search(query: { checkIn: string; checkOut: string; guests: number }) {
     saveStayQuery(query);
@@ -86,7 +87,7 @@ export function PropertyView({
       <main className="mx-auto max-w-[1240px] px-4 pt-3 md:px-0">
         <div className="flex flex-col gap-3">
           <div className="relative flex h-[calc((100svh-218px)*0.75)] items-center justify-center overflow-hidden rounded-[25px] bg-[#E6E6E6] lg:h-[calc((100svh-216px)*0.75)]">
-            <Photo src={photo} alt={`${stay.title} in ${stay.city}, photo ${(index % photos.length) + 1}`} fill priority sizes="(max-width: 1280px) 100vw, 1240px" className="object-contain" />
+            <Slides photos={photos} index={index} warm={warm} alt={(i) => `${stay.title} in ${stay.city}, photo ${i + 1}`} priority sizes="(max-width: 1280px) 100vw, 1240px" className="object-contain" />
             <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:inset-x-6">
               <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
               <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
@@ -97,8 +98,8 @@ export function PropertyView({
           </div>
           <div className="flex shrink-0 gap-3 overflow-x-auto">
             {photos.map((src, photoIndex) => (
-              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onClick={() => setIndex(photoIndex)} className={`relative h-[110px] w-[140px] shrink-0 overflow-hidden rounded-[15px] lg:h-[128px] lg:w-[180px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
-                <Photo src={src} alt="" fill sizes="180px" className="object-cover" />
+              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onPointerEnter={() => setWarm(photoIndex)} onPointerDown={() => setWarm(photoIndex)} onFocus={() => setWarm(photoIndex)} onClick={() => setIndex(photoIndex)} className={`relative h-[88px] w-[112px] shrink-0 overflow-hidden rounded-[12px] lg:h-[102px] lg:w-[144px] ${photoIndex === index ? "ring-2 ring-clay" : ""}`}>
+                <Photo src={src} alt="" fill sizes="144px" className="object-cover" />
               </button>
             ))}
           </div>

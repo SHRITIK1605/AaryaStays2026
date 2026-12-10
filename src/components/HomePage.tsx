@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { saveStayQuery } from "@/lib/stay-query";
 import { Footer } from "./Footer";
 import { Photo } from "./Photo";
+import { Slides } from "./Slides";
 import { Navbar } from "./Navbar";
 import { StaySearch } from "./StaySearch";
 import type { Property } from "@/lib/types";
@@ -246,13 +247,12 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
           {properties.map((property) => {
             const photos = [...new Set([...(property.cardImages || []), ...(property.gallery || [])])];
             const index = photoIndex[property.slug] || 0;
-            const photo = photos[index % photos.length];
             const liked = saved.includes(property.slug);
             return (
               <article key={property.slug} onClickCapture={(event) => { if ((event.target as HTMLElement).closest("a")) track("select_item", { item_id: property.slug, item_name: property.title }); }} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
                 <div className="relative p-2.5 pb-0">
                   <Link href={`/stay/${property.slug}`} className="relative block h-[214px] overflow-hidden rounded-[16px]">
-                    <Photo src={photo} alt={`${property.title} in ${property.city}`} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+                    <Slides photos={photos} index={index} alt={() => `${property.title} in ${property.city}`} sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                     {photos.length > 1 && (
                       <span className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
                         {photos.slice(0, 4).map((_, dot) => (
