@@ -8,7 +8,7 @@ export const PHONE_E164 = "+917999913023";
 export const EMAIL = "info@aaryastays.com";
 
 function stayLine(p: Property) {
-  return `- [${p.title}](${SITE_URL}/stay/${p.slug}) — ${p.blurb}. ${p.guestsLabel}, ${p.bedroomsLabel}. ${p.address}. Rated ${p.rating.toFixed(1)} (${p.reviewCount} reviews). Markdown: ${SITE_URL}/stay/${p.slug}.md`;
+  return `- [${p.title}](${SITE_URL}/stay/${p.slug}) — ${p.blurb}. ${p.guestsLabel}, ${p.bedroomsLabel}. ${p.address}. Rated ${p.rating.toFixed(1)} (${p.reviewCount} ${p.reviewCount === 1 ? "review" : "reviews"}). Markdown: ${SITE_URL}/stay/${p.slug}.md`;
 }
 
 function blocksToMd(blocks: Block[], stays: Property[]) {

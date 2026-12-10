@@ -97,6 +97,10 @@ export const HUB: Guide = {
           a: "Check-in is from 12:00 PM and check-out is by 10:00 AM. Contact the host if you need an early check-in or late check-out.",
         },
         {
+          q: "What is the cancellation policy?",
+          a: "Cancellation is free up to 7 days before check-in.",
+        },
+        {
           q: "How do I book a homestay in Thane with Aarya Stays?",
           a: "Choose a stay on this site and tap Enquire or Contact Host, or call +91 79999 13023. You can also book the same flats on Airbnb.",
         },

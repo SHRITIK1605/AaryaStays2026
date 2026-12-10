@@ -3,7 +3,7 @@ import type { Property } from "./types";
 const sharedRules = {
   checkIn: "12:00 PM",
   checkOut: "10:00 AM",
-  cancellation: "Free untill 7 days prior",
+  cancellation: "Free up to 7 days before check-in",
   pets: "Not permitted",
   smoking: "Outdoors only",
   hostName: "Rohit Arya",
