@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { GUIDES, HUB } from "@/lib/guides";
+import { BEST, GUIDES, HUB } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const items = [HUB, ...GUIDES];
+  const items = [HUB, BEST, ...GUIDES];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

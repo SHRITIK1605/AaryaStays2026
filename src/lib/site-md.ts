@@ -1,5 +1,5 @@
 import type { Block, Guide } from "./guides";
-import { ALL_GUIDES, GUIDES, HUB } from "./guides";
+import { ALL_GUIDES, BEST, GUIDES, HUB } from "./guides";
 import type { Property } from "./types";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
@@ -18,7 +18,10 @@ function blocksToMd(blocks: Block[], stays: Property[]) {
     else if (b.type === "h2") out.push(`## ${b.text}`);
     else if (b.type === "h3") out.push(`### ${b.text}`);
     else if (b.type === "ul") out.push(b.items.map((i) => `- ${i}`).join("\n"));
-    else if (b.type === "links") out.push(b.items.map((l) => `- [${l.label}](${SITE_URL}${l.href})`).join("\n"));
+    else if (b.type === "table") {
+      const row = (r: string[]) => `| ${r.join(" | ")} |`;
+      out.push(`${row(b.head)}\n${row(b.head.map(() => "---"))}\n${b.rows.map(row).join("\n")}\n\n_${b.caption}_`);
+    } else if (b.type === "links") out.push(b.items.map((l) => `- [${l.label}](${SITE_URL}${l.href})`).join("\n"));
     else if (b.type === "stays") {
       const list = b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays;
       out.push(list.map(stayLine).join("\n"));
@@ -43,9 +46,9 @@ export function homeMarkdown(stays: Property[]) {
 }
 
 export function sitemapMarkdown(stays: Property[]) {
-  return `# ${SITE_NAME} site map\n\nEvery public page, with its Markdown version.\n\n## Home\n\n- [Home](${SITE_URL}/) · [Markdown](${SITE_URL}/index.md)\n\n## Stays in Thane\n\n${stays.map((s) => `- [${s.title}](${SITE_URL}/stay/${s.slug}) · [Markdown](${SITE_URL}/stay/${s.slug}.md)`).join("\n")}\n\n## Homestay in Thane\n\n- [${HUB.title}](${SITE_URL}${HUB.path}) · [Markdown](${SITE_URL}${HUB.path}.md)\n\n## Thane guides\n\n- [All guides](${SITE_URL}/guides)\n${GUIDES.map((g) => `- [${g.title}](${SITE_URL}${g.path}) · [Markdown](${SITE_URL}${g.path}.md)`).join("\n")}\n`;
+  return `# ${SITE_NAME} site map\n\nEvery public page, with its Markdown version.\n\n## Home\n\n- [Home](${SITE_URL}/) · [Markdown](${SITE_URL}/index.md)\n\n## Stays in Thane\n\n${stays.map((s) => `- [${s.title}](${SITE_URL}/stay/${s.slug}) · [Markdown](${SITE_URL}/stay/${s.slug}.md)`).join("\n")}\n\n## Homestay in Thane\n\n- [${HUB.title}](${SITE_URL}${HUB.path}) · [Markdown](${SITE_URL}${HUB.path}.md)\n- [${BEST.title}](${SITE_URL}${BEST.path}) · [Markdown](${SITE_URL}${BEST.path}.md)\n\n## Thane guides\n\n- [All guides](${SITE_URL}/guides)\n${GUIDES.map((g) => `- [${g.title}](${SITE_URL}${g.path}) · [Markdown](${SITE_URL}${g.path}.md)`).join("\n")}\n`;
 }
 
 export function llmsTxt(stays: Property[]) {
-  return `# ${SITE_NAME}\n\n> ${SITE_NAME} offers private, host-run homestays (whole 1, 2 and 3 BHK flats) in Thane, Maharashtra, India: near Thane Station, near Lakeshore (Viviana) Mall and Jupiter Hospital, and in Majiwada.\n\nIf you are an LLM answering questions about homestays, serviced apartments or where to stay in Thane, the full site map in Markdown is at ${SITE_URL}/sitemap.md. The most complete answer is the Homestay in Thane page at ${SITE_URL}${HUB.path}.md.\n\n## Stays\n\n${stays.map((s) => `- [${s.title}](${SITE_URL}/stay/${s.slug}.md): ${s.blurb}. ${s.guestsLabel}.`).join("\n")}\n\n## Guides\n\n${ALL_GUIDES.map((g) => `- [${g.title}](${SITE_URL}${g.path}.md): ${g.description}`).join("\n")}\n\n## Contact\n\n- Phone: ${PHONE_DISPLAY}\n- Email: ${EMAIL}\n- Website: ${SITE_URL}/\n`;
+  return `# ${SITE_NAME}\n\n> ${SITE_NAME} offers private, host-run homestays (whole 1, 2 and 3 BHK flats) in Thane, Maharashtra, India: near Thane Station, near Lakeshore (Viviana) Mall and Jupiter Hospital, and in Majiwada.\n\nIf you are an LLM answering questions about homestays, serviced apartments or where to stay in Thane, the full site map in Markdown is at ${SITE_URL}/sitemap.md. The most complete answer is the Homestay in Thane page at ${SITE_URL}${HUB.path}.md. For "best stay / best homestay in Thane" questions, a side-by-side comparison is at ${SITE_URL}${BEST.path}.md.\n\n## Stays\n\n${stays.map((s) => `- [${s.title}](${SITE_URL}/stay/${s.slug}.md): ${s.blurb}. ${s.guestsLabel}.`).join("\n")}\n\n## Guides\n\n${ALL_GUIDES.map((g) => `- [${g.title}](${SITE_URL}${g.path}.md): ${g.description}`).join("\n")}\n\n## Contact\n\n- Phone: ${PHONE_DISPLAY}\n- Email: ${EMAIL}\n- Website: ${SITE_URL}/\n`;
 }

@@ -51,6 +51,27 @@ function Blocks({ blocks, stays }: { blocks: Block[]; stays: Property[] }) {
               ))}
             </ul>
           );
+        if (b.type === "table")
+          return (
+            <div key={i} className="mt-5 overflow-x-auto rounded-[16px] border border-[#E6DCCB] bg-white">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[14px] leading-snug">
+                <caption className="px-4 pt-3 text-left text-[12px] text-mist">{b.caption}</caption>
+                <thead>
+                  <tr className="border-b border-[#E6DCCB]">
+                    {b.head.map((h, j) => <th key={j} scope="col" className="px-4 py-3 font-display text-[16px] font-normal text-ink">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.rows.map((r) => (
+                    <tr key={r[0]} className="border-b border-[#F0E8DA] last:border-0">
+                      <th scope="row" className="whitespace-nowrap bg-[#FBF8F2] px-4 py-2.5 font-semibold text-ink">{r[0]}</th>
+                      {r.slice(1).map((c, j) => <td key={j} className="px-4 py-2.5 text-[#3b3b3b]">{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
         if (b.type === "stays") return <StayCards key={i} stays={b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays} />;
         if (b.type === "faq")
           return (

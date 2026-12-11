@@ -9,7 +9,8 @@ export type Block =
   | { type: "ul"; items: string[] }
   | { type: "stays"; slugs?: string[] }
   | { type: "faq"; items: { q: string; a: string }[] }
-  | { type: "links"; items: { href: string; label: string }[] };
+  | { type: "links"; items: { href: string; label: string }[] }
+  | { type: "table"; caption: string; head: string[]; rows: string[][] };
 
 export type Guide = {
   slug: string;
@@ -34,7 +35,7 @@ export const HUB: Guide = {
     "Looking for a homestay in Thane? Book a whole private 1, 2 or 3 BHK flat in Thane West with AC, Wi-Fi, a full kitchen and a Superhost who replies within an hour.",
   eyebrow: "HOMESTAY IN THANE",
   updated: UPDATED,
-  keywords: ["homestay in Thane", "best stay in Thane", "hotel in Thane", "serviced apartment Thane", "Thane West homestay"],
+  keywords: ["homestay in Thane", "homestays in Thane", "serviced apartment Thane", "Thane West homestay", "private flat on rent for a few days in Thane"],
   blocks: [
     {
       type: "p",
@@ -69,6 +70,7 @@ export const HUB: Guide = {
     {
       type: "links",
       items: [
+        { href: "/best-homestays-in-thane", label: "Best homestays in Thane, compared" },
         { href: "/guides/best-areas-to-stay-in-thane", label: "Best areas to stay in Thane" },
         { href: "/guides/homestay-vs-hotel-in-thane", label: "Homestay vs hotel in Thane" },
         { href: "/guides/stay-near-thane-station", label: "Staying near Thane Station" },
@@ -109,6 +111,132 @@ export const HUB: Guide = {
   ],
 };
 
+// Comparison-intent page for "best stays / best homestay in Thane" searches.
+// Kept separate from HUB so the two pages don't compete for the same searches:
+// HUB answers "homestay in Thane", BEST answers "best ... in Thane".
+export const BEST: Guide = {
+  slug: "best-homestays-in-thane",
+  path: "/best-homestays-in-thane",
+  title: "Best homestays in Thane (2026): our 3 stays compared",
+  metaTitle: "Best Homestays & Stays in Thane (2026), Compared · Aarya Stays",
+  description:
+    "The best homestays in Thane for families, big groups and couples, compared side by side: guests, bedrooms, location, parking, pets and real guest ratings.",
+  eyebrow: "BEST STAYS IN THANE",
+  updated: "2026-12-11",
+  keywords: [
+    "best stays in Thane",
+    "best homestay in Thane",
+    "best place to stay in Thane",
+    "best stay in Thane for family",
+    "best homestay in Thane for couples",
+    "best Airbnb in Thane",
+    "top homestays in Thane",
+  ],
+  blocks: [
+    {
+      type: "p",
+      text: "Looking for the best stay in Thane? The honest answer is that it depends on who is travelling and where in Thane you need to be. Below we compare our three private homestays side by side, so you can pick the right one in a minute. Each one is a whole flat, run by the same Superhost, with Wi-Fi, air conditioning, a kitchen and a washing machine.",
+    },
+    {
+      type: "p",
+      text: "A note on fairness: these are our own homestays, so we only compare them with each other and with what you get from a typical hotel room. Ratings are the real guest ratings from Airbnb, shown as they are.",
+    },
+    { type: "h2", text: "Quick picks" },
+    {
+      type: "ul",
+      items: [
+        "Best homestay in Thane for families: Central Located 3BHK, near Lakeshore (Viviana) Mall. Three bedrooms, two bathrooms, up to 10 guests, free parking for one car, rated 4.7.",
+        "Best stay in Thane for big groups and train travellers: Boho 2 BHK, a 5-minute walk from Thane Station. Up to 15 guests with floor mattresses, two bathrooms, pets allowed (one).",
+        "Best homestay in Thane for couples: MovieMax 1BHK in Majiwada. A private movie-night flat with a big-screen projector and recliners, up to 4 guests, free parking, rated 5.0.",
+        "Best stay near Jupiter Hospital: Central Located 3BHK, right beside the hospital building.",
+        "Best stay near Thane Station: Boho 2 BHK, between Ram Maruti Road and Gokhale Road.",
+      ],
+    },
+    { type: "h2", text: "Best stays in Thane: side-by-side comparison" },
+    {
+      type: "table",
+      caption: "Aarya Stays homestays in Thane compared (ratings from Airbnb guest reviews, December 2026)",
+      head: ["", "Central Located 3BHK", "Boho 2 BHK", "MovieMax 1BHK"],
+      rows: [
+        ["Best for", "Families, hospital visits, long stays", "Big groups, train travellers, shoppers", "Couples, friends, movie nights"],
+        ["Area", "Near Lakeshore (Viviana) Mall, Thane West", "Near Thane Station, Thane West", "Majiwada, Thane"],
+        ["Guests", "Up to 10", "Up to 15 (8 on floor mattresses)", "Up to 4"],
+        ["Bedrooms / bathrooms", "3 / 2", "2 / 2", "1 / 1"],
+        ["Guest rating", "4.7 (7 reviews)", "4.4 (12 reviews)", "5.0 (1 review)"],
+        ["Parking", "Free, 1 car", "Pay-and-park across the road", "Free"],
+        ["Pets", "Not allowed", "Allowed (1)", "Not allowed"],
+        ["Walk to", "Lakeshore Mall 300 m, Jupiter Hospital next door", "Thane Station 5 min, Masunda Lake 700 m", "McDonald's 1 min, Lake City Mall 500 m"],
+        ["Good to know", "Near the Eastern Express Highway", "Busy shopping streets outside, quiet flat inside", "Third floor, no lift"],
+      ],
+    },
+    { type: "stays" },
+    { type: "h2", text: "How we compared them" },
+    {
+      type: "p",
+      text: "When guests ask us for the best place to stay in Thane, these are the things that actually decide whether a trip goes well. We use the same checklist here, and you can use it for any homestay or hotel in Thane you are considering.",
+    },
+    {
+      type: "ul",
+      items: [
+        "Location first: Thane traffic on the Eastern Express Highway and Ghodbunder Road is heavy at peak hours, so stay close to where you will spend your time.",
+        "Space per person: count bedrooms and bathrooms, not just the guest limit.",
+        "Real, recent reviews on a platform that only lets guests who stayed write them, such as Airbnb or Google.",
+        "A whole private flat: nobody else should share your kitchen, living room or bathrooms.",
+        "Kitchen and washing machine for stays longer than a night or two.",
+        "Parking if you are driving, and a lift if anyone in your group has trouble with stairs.",
+        "A host who answers quickly. Ours is a Superhost who typically replies within an hour.",
+      ],
+    },
+    { type: "h2", text: "Best homestay vs best hotel in Thane" },
+    {
+      type: "p",
+      text: "A hotel is the better pick if you are alone for one night or need room service and a 24-hour front desk. For families, groups and stays of several nights, a 2 or 3 BHK homestay usually works out cheaper per person than booking two or three hotel rooms, and you get bedrooms, a living room and a kitchen to yourselves.",
+    },
+    {
+      type: "links",
+      items: [
+        { href: "/homestay-in-thane", label: "All our homestays in Thane" },
+        { href: "/guides/best-areas-to-stay-in-thane", label: "Best areas to stay in Thane" },
+        { href: "/guides/homestay-vs-hotel-in-thane", label: "Homestay vs hotel in Thane" },
+        { href: "/guides/group-stay-in-thane", label: "Group and family stays in Thane" },
+      ],
+    },
+    {
+      type: "faq",
+      items: [
+        {
+          q: "Which is the best stay in Thane?",
+          a: "It depends on your group and where you need to be. For families, the Central Located 3BHK near Lakeshore (Viviana) Mall has the most bedrooms and free parking. For big groups arriving by train, the Boho 2 BHK near Thane Station sleeps up to 15. For couples, the MovieMax 1BHK in Majiwada has its own projector and recliners.",
+        },
+        {
+          q: "What is the best homestay in Thane for a family?",
+          a: "The Central Located 3BHK: three bedrooms, two bathrooms, a full kitchen, a washing machine and free parking for one car, a 3-minute walk from Lakeshore Mall and right beside Jupiter Hospital. It sleeps up to 10 and is rated 4.7 by guests.",
+        },
+        {
+          q: "What is the best homestay in Thane for couples?",
+          a: "The MovieMax 1BHK in Majiwada. It is a private 1 BHK with a big-screen projector, recliner seating, an air-conditioned bedroom and free parking. Note that it is on the third floor with no lift.",
+        },
+        {
+          q: "What is the best place to stay in Thane for a large group?",
+          a: "The Boho 2 BHK near Thane Station takes up to 15 guests (8 on floor mattresses) and has two bathrooms. For up to 10 guests who want proper beds for everyone, the Central Located 3BHK is more comfortable.",
+        },
+        {
+          q: "What is the best area to stay in Thane?",
+          a: "Near Thane Station if you travel by train or want to walk to shops and Masunda Lake; near Lakeshore (Viviana) Mall for families, hospital visits and highway access; Majiwada if you are heading towards Ghodbunder Road.",
+        },
+        {
+          q: "Are these the same flats as on Airbnb?",
+          a: "Yes. The same three flats are listed on Airbnb under our host profile, and the ratings on this page are those Airbnb guest ratings. You can also book directly with us by calling +91 79999 13023.",
+        },
+        {
+          q: "What is the cancellation policy?",
+          a: "Cancellation is free up to 7 days before check-in. Check-in is from 12:00 PM and check-out is by 10:00 AM.",
+        },
+      ],
+    },
+  ],
+};
+
 export const GUIDES: Guide[] = [
   {
     slug: "best-areas-to-stay-in-thane",
@@ -119,7 +247,7 @@ export const GUIDES: Guide[] = [
       "A local's guide to the best areas to stay in Thane, from Thane Station and Masunda Lake to Lakeshore (Viviana) Mall, Majiwada and Ghodbunder Road, and who each area suits.",
     eyebrow: "THANE AREA GUIDE",
     updated: UPDATED,
-    keywords: ["best area to stay in Thane", "where to stay in Thane", "best stay in Thane"],
+    keywords: ["best area to stay in Thane", "where to stay in Thane", "best location to stay in Thane"],
     blocks: [
       {
         type: "p",
@@ -373,7 +501,7 @@ export const GUIDES: Guide[] = [
   },
 ];
 
-export const ALL_GUIDES: Guide[] = [HUB, ...GUIDES];
+export const ALL_GUIDES: Guide[] = [HUB, BEST, ...GUIDES];
 
 export function guideBySlug(slug: string) {
   return GUIDES.find((guide) => guide.slug === slug);

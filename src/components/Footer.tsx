@@ -9,6 +9,7 @@ const columns = [
     title: "Stay in Thane",
     items: [
       ["Homestay in Thane", "/homestay-in-thane"],
+      ["Best homestays in Thane", "/best-homestays-in-thane"],
       ["Best areas to stay", "/guides/best-areas-to-stay-in-thane"],
       ["Homestay vs hotel", "/guides/homestay-vs-hotel-in-thane"],
       ["Thane guides", "/guides"],
