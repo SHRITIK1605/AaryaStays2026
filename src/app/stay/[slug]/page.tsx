@@ -60,12 +60,16 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   const photos = [...new Set([...(property.cardImages || []), ...(property.gallery || [])])];
   const guests = Number(property.maxGuests.match(/\d+/)?.[0]) || undefined;
   const bedrooms = Number(property.bedroomsLabel.match(/\d+/)?.[0]) || undefined;
+  const fromHighlights = (re: RegExp) => Number((property.highlights || []).join(" ").match(re)?.[1]) || undefined;
+  const bathrooms = fromHighlights(/(\d+)\s+Bathrooms?/i);
+  const beds = fromHighlights(/(\d+)\s+Beds?\b/i);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "VacationRental",
         "@id": `${SITE_URL}/stay/${property.slug}#rental`,
+        identifier: property.slug,
         name: property.title,
         description: property.description,
         url: `${SITE_URL}/stay/${property.slug}`,
@@ -77,7 +81,10 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           addressRegion: "Maharashtra",
           addressCountry: "IN",
         },
-        geo: { "@type": "GeoCoordinates", latitude: property.lat, longitude: property.lng },
+        ...(property.lat && property.lng ? { latitude: property.lat, longitude: property.lng } : {}),
+        ...(property.reviewCount > 0
+          ? { aggregateRating: { "@type": "AggregateRating", ratingValue: property.rating, ratingCount: property.reviewCount, bestRating: 5 } }
+          : {}),
         checkinTime: property.checkIn,
         checkoutTime: property.checkOut,
         containsPlace: {
@@ -85,6 +92,8 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
           additionalType: "EntirePlace",
           ...(guests ? { occupancy: { "@type": "QuantitativeValue", value: guests } } : {}),
           ...(bedrooms ? { numberOfBedrooms: bedrooms } : {}),
+          ...(bathrooms ? { numberOfBathroomsTotal: bathrooms } : {}),
+          ...(beds ? { bed: { "@type": "BedDetails", numberOfBeds: beds } } : {}),
           amenityFeature: property.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
         },
         brand: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
