@@ -84,12 +84,18 @@ function FacilityIcon({ src, className }: { src: string; className: string }) {
   return <span aria-hidden className={`inline-block shrink-0 bg-[#5A5844] ${className}`} style={{ mask, WebkitMask: mask }} />;
 }
 
+// Places to see in Thane. No distances: they differ for each of our stays.
+// Every card opens the full "Things to do in Thane" guide.
 const places = [
-  ["Thane Railway Station", "1.2 km", "/images/near-station.webp"],
-  ["LakeShore Mall", "1.1 km", "/images/near-mall.webp"],
-  ["Tikuji Ni Wadi Waterpark", "2.7 km", "/images/near-waterpark.webp"],
-  ["Jupiter Hospital", "1.0 km", "/images/near-hospital.webp"],
-  ["Talao Pali", "1.5 km", "/images/near-lake.webp"],
+  ["Masunda Lake (Talao Pali)", "Lake", "/images/near-lake.webp"],
+  ["Upvan Lake", "Lake", "/images/places/upvan-lake.webp"],
+  ["Yeoor Hills", "Hills & trails", "/images/places/yeoor-hills.webp"],
+  ["Thane Creek Flamingos", "Birdwatching", "/images/places/flamingos.webp"],
+  ["Kopineshwar Temple", "Temple", "/images/places/kopineshwar-temple.webp"],
+  ["Lakeshore (Viviana) Mall", "Shopping", "/images/near-mall.webp"],
+  ["Tikuji-ni-Wadi", "Water park", "/images/near-waterpark.webp"],
+  ["Ram Maruti Road", "Street food & shopping", "/images/near-station.webp"],
+  ["Ghodbunder Fort", "Fort", "/images/places/ghodbunder-fort.webp"],
 ];
 
 // Real guest reviews, copied word for word from the Airbnb listings (December 2026).
@@ -205,7 +211,7 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
 
   const visiblePlaces = useMemo(() => {
     const list = [];
-    for (let i = 0; i < 4; i += 1) list.push(places[(placeStart + i) % places.length]);
+    for (let i = 0; i < places.length; i += 1) list.push(places[(placeStart + i) % places.length]);
     return list;
   }, [placeStart]);
 
@@ -388,11 +394,11 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         <div className="mx-auto max-w-[1240px] px-4 md:px-0">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">EXPLORE AROUND AARYA STAYS</p>
+              <p className="text-[14px] font-semibold tracking-[0.28px] text-pine">THINGS TO DO IN THANE</p>
               <h2 className="mt-3 font-display text-[24px] font-semibold leading-[1.15] sm:text-[32px] md:text-[40px] md:leading-[1.2]">
-                Everything you need,
+                Lakes, hills and good food,
                 <br />
-                <span className="italic text-clay">just a minutes away.</span>
+                <span className="italic text-clay">all around your stay.</span>
               </h2>
             </div>
             <div className="hidden gap-4 md:flex">
@@ -401,23 +407,21 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
             </div>
           </div>
           <div className="mt-8 flex gap-5 overflow-x-auto pb-2">
-            {visiblePlaces.map(([name, distance, image]) => (
-              <article key={name} className="relative h-[220px] w-[260px] shrink-0 overflow-hidden rounded-[20px] md:w-[295px]">
+            {visiblePlaces.map(([name, tag, image]) => (
+              <Link key={name} href="/guides/things-to-do-in-thane" className="relative block h-[220px] w-[260px] shrink-0 overflow-hidden rounded-[20px] md:w-[295px]">
                 <Photo src={image} alt={name} fill sizes="295px" className="object-cover" />
                 <div className="absolute inset-0 bg-black/25" />
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-white">
-                  <p className="text-[15px] font-semibold">{name}</p>
-                  <p className="flex shrink-0 items-center gap-1 text-[13px] leading-none">
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
-                      <path d="M8 14.2s4.3-3.6 4.3-6.7A4.3 4.3 0 0 0 8 3.2a4.3 4.3 0 0 0-4.3 4.3c0 3.1 4.3 6.7 4.3 6.7Z" stroke="white" strokeWidth="1.3" />
-                      <circle cx="8" cy="7.4" r="1.2" fill="white" />
-                    </svg>
-                    {distance}
-                  </p>
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
+                <div className="absolute inset-x-4 bottom-4 text-white">
+                  <p className="text-[11px] font-semibold tracking-[0.14em] text-white/85">{tag.toUpperCase()}</p>
+                  <p className="mt-0.5 text-[15px] font-semibold">{name}</p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
+          <Link href="/guides/things-to-do-in-thane" className="mt-5 inline-block text-[15px] font-semibold text-pine underline-offset-4 hover:underline">
+            See all things to do in Thane →
+          </Link>
         </div>
       </section>
 

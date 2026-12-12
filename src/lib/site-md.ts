@@ -18,6 +18,7 @@ function blocksToMd(blocks: Block[], stays: Property[]) {
     else if (b.type === "h2") out.push(`## ${b.text}`);
     else if (b.type === "h3") out.push(`### ${b.text}`);
     else if (b.type === "ul") out.push(b.items.map((i) => `- ${i}`).join("\n"));
+    else if (b.type === "places") out.push(b.items.map((pl) => `### ${pl.name}${pl.tag ? ` (${pl.tag})` : ""}\n\n${pl.text}`).join("\n\n"));
     else if (b.type === "table") {
       const row = (r: string[]) => `| ${r.join(" | ")} |`;
       out.push(`${row(b.head)}\n${row(b.head.map(() => "---"))}\n${b.rows.map(row).join("\n")}\n\n_${b.caption}_`);

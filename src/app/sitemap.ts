@@ -14,7 +14,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}${HUB.path}`, lastModified: new Date(HUB.updated), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}${BEST.path}`, lastModified: new Date(BEST.updated), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/guides`, lastModified: new Date(HUB.updated), changeFrequency: "monthly", priority: 0.6 },
-    ...GUIDES.map((g) => ({ url: `${SITE_URL}${g.path}`, lastModified: new Date(g.updated), changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}${g.path}`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      images: g.blocks.flatMap((b) => (b.type === "places" ? b.items.flatMap((p) => (p.image ? [`${SITE_URL}${p.image}`] : [])) : [])),
+    })),
     ...properties.map((property) => ({
       url: `${SITE_URL}/stay/${property.slug}`,
       lastModified: now,

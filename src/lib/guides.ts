@@ -10,7 +10,10 @@ export type Block =
   | { type: "stays"; slugs?: string[] }
   | { type: "faq"; items: { q: string; a: string }[] }
   | { type: "links"; items: { href: string; label: string }[] }
-  | { type: "table"; caption: string; head: string[]; rows: string[][] };
+  | { type: "table"; caption: string; head: string[]; rows: string[][] }
+  | { type: "places"; items: Place[] };
+
+export type Place = { name: string; image?: string; tag?: string; text: string };
 
 export type Guide = {
   slug: string;
@@ -19,10 +22,14 @@ export type Guide = {
   metaTitle: string;
   description: string;
   eyebrow: string;
+  /** Footer / index grouping: "stay" = finding a place to stay, "explore" = tourist guides. */
+  group?: "stay" | "explore";
   updated: string;
   keywords: string[];
   blocks: Block[];
 };
+
+import { EXPLORE_GUIDES, STAY_GUIDES } from "./guides-more";
 
 const UPDATED = "2026-12-10";
 
@@ -77,6 +84,13 @@ export const HUB: Guide = {
         { href: "/guides/stay-near-lakeshore-viviana-mall", label: "Staying near Lakeshore (Viviana) Mall" },
         { href: "/guides/group-stay-in-thane", label: "Group and family stays in Thane" },
         { href: "/guides/things-to-do-in-thane", label: "Things to do in Thane" },
+        { href: "/guides/serviced-apartment-in-thane", label: "Serviced apartments in Thane" },
+        { href: "/guides/stay-in-thane-for-mumbai-trip", label: "Staying in Thane for a Mumbai trip" },
+        { href: "/guides/couple-friendly-stay-in-thane", label: "Couple-friendly stay in Thane" },
+        { href: "/guides/pet-friendly-stay-in-thane", label: "Pet-friendly stay in Thane" },
+        { href: "/guides/staycation-in-thane", label: "Staycation in Thane" },
+        { href: "/guides/mumbai-sightseeing-from-thane", label: "Mumbai sightseeing from Thane" },
+        { href: "/guides/day-trips-from-thane", label: "Day trips from Thane" },
       ],
     },
     {
@@ -457,51 +471,158 @@ export const GUIDES: Guide[] = [
     slug: "things-to-do-in-thane",
     path: "/guides/things-to-do-in-thane",
     title: "Things to do in Thane",
-    metaTitle: "Things to Do in Thane: Lakes, Hills & Malls",
+    metaTitle: "Things to Do in Thane: 15 Lakes, Hills, Temples & Fun Places",
     description:
-      "Plan your days in Thane: Masunda and Upvan lakes, Yeoor Hills, the Thane Creek flamingos, Lakeshore Mall, Tikuji-ni-Wadi and the best food streets near Thane Station.",
+      "The best things to do in Thane, with photos: Masunda and Upvan lakes, Yeoor Hills, the Thane Creek flamingos, Kopineshwar Temple, water parks, malls, theatre and food streets.",
     eyebrow: "EXPLORE THANE",
-    updated: UPDATED,
-    keywords: ["things to do in Thane", "places to visit in Thane", "Thane tourism"],
+    group: "explore",
+    updated: "2026-12-11",
+    keywords: ["things to do in Thane", "places to visit in Thane", "Thane tourism", "Thane tourist places", "picnic spots in Thane", "fun places in Thane"],
     blocks: [
       {
         type: "p",
-        text: "Thane is called the city of lakes for good reason, and it sits between the hills of Sanjay Gandhi National Park and Thane Creek. Here are local favourites to fill a day or a weekend.",
+        text: "Thane is called the city of lakes, and it sits between the forested hills of Sanjay Gandhi National Park and the mangroves of Thane Creek. Here are the local favourites we recommend to our guests, from sunrise walks to water parks and late-night snacks.",
       },
       { type: "h2", text: "Lakes and nature" },
       {
-        type: "ul",
+        type: "places",
         items: [
-          "Masunda Lake (Talao Pali): the city's central lake with a promenade, boating and the Kopineshwar Temple. Walking distance from the Boho 2 BHK.",
-          "Upvan Lake: a calmer lake at the foot of the Yeoor Hills, lovely at sunrise and sunset.",
-          "Yeoor Hills: green trails on the edge of Sanjay Gandhi National Park, popular for morning walks and monsoon drives.",
-          "Thane Creek Flamingo Sanctuary: flamingos gather on the creek in the cooler months; boat rides run seasonally.",
+          {
+            name: "Masunda Lake (Talao Pali)",
+            image: "/images/places/masunda-lake.webp",
+            tag: "Lake",
+            text: "The city's central lake, with a promenade, boating, street food and evening lights. The heart of old Thane, close to Thane Station.",
+          },
+          {
+            name: "Upvan Lake",
+            image: "/images/places/upvan-lake.webp",
+            tag: "Lake",
+            text: "A calm lake at the foot of Yeoor Hills with a long lakeside walk. Lovely at sunrise and sunset.",
+          },
+          {
+            name: "Yeoor Hills",
+            image: "/images/places/yeoor-hills.webp",
+            tag: "Hills & trails",
+            text: "Forest roads and trails on the Thane edge of Sanjay Gandhi National Park. Popular for morning walks, cycling and monsoon drives.",
+          },
+          {
+            name: "Thane Creek Flamingo Sanctuary",
+            image: "/images/places/flamingos.webp",
+            tag: "Birdwatching",
+            text: "Thousands of lesser and greater flamingos feed on the creek in the cooler months, roughly November to May. Seasonal boat rides run from the Airoli side.",
+          },
+          {
+            name: "Ghodbunder Fort",
+            image: "/images/places/ghodbunder-fort.webp",
+            tag: "Fort",
+            text: "A small hilltop fort above Ghodbunder village with views over the Ulhas river creek. A short climb, best in the evening.",
+          },
+        ],
+      },
+      { type: "h2", text: "Temples and culture" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Kopineshwar Temple",
+            image: "/images/places/kopineshwar-temple.webp",
+            tag: "Temple",
+            text: "One of Thane's oldest Shiva temples, beside Masunda Lake. Busy and colourful on Mahashivratri.",
+          },
+          {
+            name: "Gadkari Rangayatan",
+            tag: "Theatre",
+            text: "Thane's much-loved auditorium on the banks of Masunda Lake, staging Marathi plays, concerts and comedy.",
+          },
+        ],
+      },
+      { type: "h2", text: "Fun with family and kids" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Tikuji-ni-Wadi",
+            image: "/images/near-waterpark.webp",
+            tag: "Water & amusement park",
+            text: "A long-running amusement and water park off Ghodbunder Road, with rides, wave pools and a dinosaur park.",
+          },
+          {
+            name: "Suraj Water Park",
+            tag: "Water park",
+            text: "A big water park on Ghodbunder Road with slides and pools for all ages. Best on a hot day.",
+          },
         ],
       },
       { type: "h2", text: "Shopping and food" },
       {
-        type: "ul",
+        type: "places",
         items: [
-          "Lakeshore (Viviana) Mall and Korum Mall on the Eastern Express Highway.",
-          "Ram Maruti Road and Gokhale Road near Thane Station for street shopping, sweets and snacks.",
-          "Lake City Mall and The Boulevard near Majiwada.",
+          {
+            name: "Lakeshore (Viviana) Mall",
+            image: "/images/near-mall.webp",
+            tag: "Mall",
+            text: "Thane's biggest mall on the Eastern Express Highway: brands, food court, restaurants and a multiplex. Still widely called Viviana Mall.",
+          },
+          {
+            name: "Korum Mall",
+            tag: "Mall",
+            text: "A family mall on the Eastern Express Highway near Cadbury Junction, with a hypermarket and cinema.",
+          },
+          {
+            name: "Ram Maruti Road and Gokhale Road",
+            image: "/images/near-station.webp",
+            tag: "Street shopping & food",
+            text: "Thane's busiest shopping streets near the station: clothes, sweets, chaat, vada pav and cafés, busy late into the evening.",
+          },
         ],
       },
-      { type: "h2", text: "With kids" },
+      { type: "h2", text: "Local food to try" },
       {
         type: "ul",
         items: [
-          "Tikuji-ni-Wadi amusement and water park off Ghodbunder Road.",
-          "Evening boating and snacks at Masunda Lake.",
+          "Misal pav: Thane is famous for spicy misal, and locals queue for it at breakfast.",
+          "Vada pav and chaat around Thane Station and Masunda Lake.",
+          "Seafood thalis and Malvani food in Thane West and on Ghodbunder Road.",
+          "Cafés and pubs near Lakeshore Mall and on Ghodbunder Road.",
+        ],
+      },
+      { type: "h2", text: "Further afield" },
+      {
+        type: "links",
+        items: [
+          { href: "/guides/mumbai-sightseeing-from-thane", label: "Mumbai sightseeing from Thane" },
+          { href: "/guides/day-trips-from-thane", label: "Day trips from Thane" },
+          { href: "/guides/staycation-in-thane", label: "Staycation in Thane" },
         ],
       },
       { type: "h2", text: "Where to stay" },
       { type: "stays" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "What is Thane famous for?",
+            a: "Its many lakes (including Masunda and Upvan), Yeoor Hills on the edge of Sanjay Gandhi National Park, the flamingos of Thane Creek, and its misal pav.",
+          },
+          {
+            q: "When is the best time to see flamingos in Thane?",
+            a: "Roughly November to May, when large flocks feed on the mudflats of Thane Creek.",
+          },
+          {
+            q: "What are the best places to visit in Thane with kids?",
+            a: "Tikuji-ni-Wadi and Suraj Water Park on Ghodbunder Road, boating at Masunda Lake, and the flamingo boat rides in season.",
+          },
+        ],
+      },
     ],
   },
 ];
 
+GUIDES.push(...STAY_GUIDES, ...EXPLORE_GUIDES);
+
 export const ALL_GUIDES: Guide[] = [HUB, BEST, ...GUIDES];
+export const STAY_GROUP: Guide[] = ALL_GUIDES.filter((g) => g.group !== "explore");
+export const EXPLORE_GROUP: Guide[] = ALL_GUIDES.filter((g) => g.group === "explore");
 
 export function guideBySlug(slug: string) {
   return GUIDES.find((guide) => guide.slug === slug);

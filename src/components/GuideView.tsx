@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Block, Guide } from "@/lib/guides";
 import { ALL_GUIDES } from "@/lib/guides";
 import type { Property } from "@/lib/types";
+import { PHOTO_CREDITS } from "@/lib/photo-credits";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { Photo } from "./Photo";
@@ -50,6 +51,33 @@ function Blocks({ blocks, stays }: { blocks: Block[]; stays: Property[] }) {
                 </li>
               ))}
             </ul>
+          );
+        if (b.type === "places")
+          return (
+            <div key={i} className="mt-5 grid gap-5 sm:grid-cols-2">
+              {b.items.map((pl) => {
+                const credit = pl.image ? PHOTO_CREDITS[pl.image] : undefined;
+                return (
+                  <article key={pl.name} className="overflow-hidden rounded-[18px] border border-[#E6DCCB] bg-white">
+                    {pl.image && <figure>
+                      <div className="relative h-[200px]">
+                        <Photo src={pl.image} alt={pl.name} fill sizes="(min-width: 640px) 440px, 100vw" className="object-cover" />
+                      </div>
+                      {credit && (
+                        <figcaption className="px-4 pt-2 text-[10.5px] leading-tight text-mist">
+                          Photo: <a href={credit.source} rel="nofollow noopener" target="_blank" className="underline">{credit.author}</a>, {credit.license}
+                        </figcaption>
+                      )}
+                    </figure>}
+                    <div className={pl.image ? "p-4 pt-2" : "p-4"}>
+                      {pl.tag && <p className="text-[11px] font-semibold tracking-[0.14em] text-pine">{pl.tag.toUpperCase()}</p>}
+                      <h3 className="mt-1 font-display text-[20px] leading-snug text-ink">{pl.name}</h3>
+                      <p className="mt-1.5 text-[15px] leading-[1.65] text-[#3b3b3b]">{pl.text}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           );
         if (b.type === "table")
           return (

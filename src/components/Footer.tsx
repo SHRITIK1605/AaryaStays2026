@@ -4,15 +4,33 @@ import { useEnquire } from "./EnquireOverlay";
 import { Logo } from "./Logo";
 import { Photo } from "./Photo";
 
+// Every guide is linked here so each one is a click from any page.
+// Plain list (not imported from lib/guides) to keep guide text out of the client bundle.
 const columns = [
   {
     title: "Stay in Thane",
     items: [
       ["Homestay in Thane", "/homestay-in-thane"],
       ["Best homestays in Thane", "/best-homestays-in-thane"],
-      ["Best areas to stay", "/guides/best-areas-to-stay-in-thane"],
+      ["Serviced apartments", "/guides/serviced-apartment-in-thane"],
+      ["Stay near Mumbai", "/guides/stay-in-thane-for-mumbai-trip"],
+      ["Group & family stays", "/guides/group-stay-in-thane"],
+      ["Couple-friendly stay", "/guides/couple-friendly-stay-in-thane"],
+      ["Pet-friendly stay", "/guides/pet-friendly-stay-in-thane"],
+      ["Staycation in Thane", "/guides/staycation-in-thane"],
       ["Homestay vs hotel", "/guides/homestay-vs-hotel-in-thane"],
-      ["Thane guides", "/guides"],
+    ],
+  },
+  {
+    title: "Thane & Mumbai guides",
+    items: [
+      ["Best areas to stay", "/guides/best-areas-to-stay-in-thane"],
+      ["Stay near Thane Station", "/guides/stay-near-thane-station"],
+      ["Stay near Lakeshore Mall", "/guides/stay-near-lakeshore-viviana-mall"],
+      ["Things to do in Thane", "/guides/things-to-do-in-thane"],
+      ["Mumbai sightseeing", "/guides/mumbai-sightseeing-from-thane"],
+      ["Day trips from Thane", "/guides/day-trips-from-thane"],
+      ["All guides", "/guides"],
     ],
   },
   {
@@ -62,11 +80,11 @@ export function Footer() {
               Female-Friendly Verified
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {columns.map((column) => (
               <div key={column.title}>
                 <p className="font-barlow text-[16px] font-medium">{column.title}</p>
-                <ul className="mt-6 space-y-5 text-[13px] text-white/70">
+                <ul className="mt-6 space-y-3.5 text-[13px] text-white/70">
                   {column.items.map(([label, href]) => (
                     <li key={label}>
                       <a href={href}>{label}</a>
