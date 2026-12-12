@@ -36,6 +36,8 @@ export type Property = {
   smoking: string;
   tagline?: string;
   highlights?: string[];
+  /** Photos on the homepage card, in order; the first is the cover. Set from the admin. */
+  homePhotos?: string[];
 };
 
 export const CARD_RATIO = { width: 400, height: 220, label: "20:11" };

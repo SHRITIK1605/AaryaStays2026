@@ -251,7 +251,7 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {properties.map((property) => {
-            const photos = [...new Set([...(property.cardImages || []), ...(property.gallery || [])])];
+            const photos = property.homePhotos?.length ? property.homePhotos : [...new Set([...(property.cardImages || []), ...(property.gallery || [])])];
             const index = photoIndex[property.slug] || 0;
             const liked = saved.includes(property.slug);
             return (
