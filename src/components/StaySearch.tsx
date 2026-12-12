@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { defaultStayQuery, formatStayDay, isoDate, parseIsoDate } from "@/lib/stay-query";
 
 type StaySearchProps = {
@@ -142,6 +143,8 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
       ref={root}
       onSubmit={(event) => {
         event.preventDefault();
+        const nights = checkIn && checkOut ? Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86_400_000) : 0;
+        track("stay_search", { has_dates: Boolean(checkIn), nights, guests });
         onSearch({ checkIn, checkOut, guests });
       }}
       className={dock

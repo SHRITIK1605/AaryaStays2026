@@ -255,7 +255,7 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
             const index = photoIndex[property.slug] || 0;
             const liked = saved.includes(property.slug);
             return (
-              <article key={property.slug} onClickCapture={(event) => { if ((event.target as HTMLElement).closest("a")) track("select_item", { item_id: property.slug, item_name: property.title }); }} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
+              <article key={property.slug} onClickCapture={(event) => { if ((event.target as HTMLElement).closest("a")) track("select_item", { item_id: property.slug, item_name: property.title, item_list_name: "homepage_stays" }); }} className="relative flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_rgba(28,28,28,0.08)]">
                 <div className="relative p-2.5 pb-0">
                   <Link href={`/stay/${property.slug}`} className="relative block h-[214px] overflow-hidden rounded-[16px]">
                     <Slides photos={photos} index={index} alt={() => `${property.title} in ${property.city}`} sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
@@ -276,11 +276,12 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
                     type="button"
                     aria-label="Save stay"
                     aria-pressed={liked}
-                    onClick={() =>
+                    onClick={() => {
+                      if (!liked) track("add_to_wishlist", { item_id: property.slug, item_name: property.title });
                       setSaved((current) =>
                         current.includes(property.slug) ? current.filter((slug) => slug !== property.slug) : [...current, property.slug],
-                      )
-                    }
+                      );
+                    }}
                     className="absolute right-5 top-5 z-20 grid size-9 place-items-center rounded-full bg-white/90 shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
                   >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill={liked ? "#2E6A5F" : "none"} aria-hidden>

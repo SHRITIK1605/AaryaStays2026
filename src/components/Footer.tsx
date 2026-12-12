@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import { useEnquire } from "./EnquireOverlay";
 import { Logo } from "./Logo";
 import { Photo } from "./Photo";
@@ -62,7 +63,7 @@ export function Footer() {
           <h2 className="font-display text-[15px] font-semibold leading-tight tracking-[0.2px] sm:text-[26px] md:text-[36px] md:tracking-[0.6px]">Your ideal stay is just one click away.</h2>
           <button
             type="button"
-            onClick={() => openEnquire()}
+            onClick={() => openEnquire({ source: "footer_banner" })}
             className="mt-2 inline-flex h-9 w-[168px] items-center justify-center rounded-[10px] border border-white text-[12px] font-semibold sm:mt-4 sm:h-12 sm:w-[200px] sm:text-[14px] md:mt-6 md:h-[52px] md:w-[220px] md:text-[15px]"
           >
             Speak to Our Team
@@ -87,7 +88,15 @@ export function Footer() {
                 <ul className="mt-6 space-y-3.5 text-[13px] text-white/70">
                   {column.items.map(([label, href]) => (
                     <li key={label}>
-                      <a href={href}>{label}</a>
+                      <a
+                        href={href}
+                        onClick={() => {
+                          if (href.startsWith("tel:")) track("generate_lead", { method: "call", enquire_source: "footer_contact" });
+                          else if (href.startsWith("mailto:")) track("generate_lead", { method: "email", enquire_source: "footer_contact" });
+                        }}
+                      >
+                        {label}
+                      </a>
                     </li>
                   ))}
                 </ul>

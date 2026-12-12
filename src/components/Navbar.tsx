@@ -37,7 +37,7 @@ export function Navbar({
         {desktopSearch && <div className="flex min-w-0 justify-center justify-self-center">{desktopSearch}</div>}
         <button
           type="button"
-          onClick={() => openEnquire()}
+          onClick={() => openEnquire({ source: "header" })}
           className="inline-flex h-[42px] items-center justify-self-end gap-2 rounded-full bg-pine px-5 text-[15px] font-medium text-white"
         >
           <img src="/icons/phone.svg" alt="" width={18} height={18} />
@@ -85,7 +85,7 @@ export function Navbar({
             className="h-11 rounded-full bg-pine text-[15px] font-medium text-white"
             onClick={() => {
               setOpen(false);
-              openEnquire();
+              openEnquire({ source: "mobile_menu" });
             }}
           >
             Enquire

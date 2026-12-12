@@ -58,7 +58,15 @@ export function PropertyView({
   const { openEnquire } = useEnquire();
   const hostRef = useRef<HTMLDivElement>(null);
   const [showDock, setShowDock] = useState(false);
-  const contactHost = () => openEnquire({ stay: stay.title });
+  const contactHost = (source: string) => () => openEnquire({ stay: stay.title, source });
+  const photoBrowsed = useRef(false);
+  function showPhoto(next: number | ((value: number) => number)) {
+    if (!photoBrowsed.current) {
+      photoBrowsed.current = true;
+      track("photo_browse", { item_id: property.slug, item_name: property.title });
+    }
+    setIndex(next);
+  }
   useEffect(() => {
     const el = hostRef.current;
     if (!el) return;
@@ -89,8 +97,8 @@ export function PropertyView({
           <div className="relative flex h-[calc((100svh-218px)*0.75)] items-center justify-center overflow-hidden rounded-[25px] bg-[#E6E6E6] lg:h-[calc((100svh-216px)*0.75)]">
             <Slides photos={photos} index={index} warm={warm} alt={(i) => `${stay.title} in ${stay.city}, photo ${i + 1}`} priority sizes="(max-width: 1280px) 100vw, 1240px" className="object-contain" />
             <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 justify-between md:inset-x-6">
-              <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
-              <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => setIndex((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
+              <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => showPhoto((value) => (value + photos.length - 1) % photos.length)} aria-label="Previous photo">‹</button>
+              <button type="button" className="grid size-8 place-items-center rounded-full bg-white/85 text-[16px] leading-none" onClick={() => showPhoto((value) => (value + 1) % photos.length)} aria-label="Next photo">›</button>
             </div>
             <span className="absolute bottom-3 right-3 rounded-md bg-black/50 px-1.5 py-0.5 text-[11px] font-medium text-white">
               {index + 1}/{photos.length}
@@ -98,7 +106,7 @@ export function PropertyView({
           </div>
           <div className="flex shrink-0 gap-3 overflow-x-auto">
             {photos.map((src, photoIndex) => (
-              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onPointerEnter={() => setWarm(photoIndex)} onPointerDown={() => setWarm(photoIndex)} onFocus={() => setWarm(photoIndex)} onClick={() => setIndex(photoIndex)} className={`relative h-[88px] w-[112px] shrink-0 overflow-hidden rounded-[12px] lg:h-[102px] lg:w-[144px] `}>
+              <button key={src + photoIndex} type="button" aria-label={`Show photo ${photoIndex + 1} of ${photos.length}`} onPointerEnter={() => setWarm(photoIndex)} onPointerDown={() => setWarm(photoIndex)} onFocus={() => setWarm(photoIndex)} onClick={() => showPhoto(photoIndex)} className={`relative h-[88px] w-[112px] shrink-0 overflow-hidden rounded-[12px] lg:h-[102px] lg:w-[144px] `}>
                 <Photo src={src} alt="" fill sizes="144px" className="object-cover" />
                 {photoIndex === index && <span className="pointer-events-none absolute inset-0 rounded-[12px] border-[3px] border-pine" aria-hidden />}
               </button>
@@ -116,7 +124,7 @@ export function PropertyView({
           </div>
         </div>
         <div ref={hostRef} className="mt-4 lg:hidden">
-          <HostCard stay={stay} onContact={contactHost} />
+          <HostCard stay={stay} onContact={contactHost("host_card_top")} />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {(stay.highlights?.length ? stay.highlights : [stay.guestsLabel, stay.bedroomsLabel, "Wi-Fi", "Kitchen"]).map((chip) => (
@@ -183,7 +191,7 @@ export function PropertyView({
 
           <aside id="location" className="lg:sticky lg:top-[88px]">
             <div className="mb-6 hidden lg:block">
-              <HostCard stay={stay} onContact={contactHost} />
+              <HostCard stay={stay} onContact={contactHost("host_card_sidebar")} />
             </div>
             <h2 className="font-display text-[24px]">Location</h2>
             <iframe
@@ -201,7 +209,7 @@ export function PropertyView({
         className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E1DCD4] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] backdrop-blur transition-transform duration-300 lg:hidden ${showDock ? "translate-y-0" : "translate-y-full"}`}
         aria-hidden={!showDock}
       >
-        <HostCard stay={stay} onContact={contactHost} />
+        <HostCard stay={stay} onContact={contactHost("host_card_sticky_bar")} />
       </div>
     </div>
   );
