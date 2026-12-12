@@ -1,5 +1,5 @@
 import { loadProperties } from "@/lib/properties";
-import { GUIDES, HUB } from "@/lib/guides";
+import { BEST, GUIDES, HUB } from "@/lib/guides";
 import { guideMarkdown, homeMarkdown, sitemapMarkdown, stayMarkdown } from "@/lib/site-md";
 
 export const revalidate = 3600;
@@ -14,6 +14,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path: s
   if (key === "index") body = homeMarkdown(properties);
   else if (key === "sitemap") body = sitemapMarkdown(properties);
   else if (key === HUB.slug) body = guideMarkdown(HUB, properties);
+  else if (key === BEST.slug) body = guideMarkdown(BEST, properties);
   else if (path[0] === "guides" && path.length === 2) {
     const g = GUIDES.find((x) => x.slug === path[1]);
     if (g) body = guideMarkdown(g, properties);

@@ -8,6 +8,7 @@ export function guideJsonLd(g: Guide, stays: Property[]) {
   if (g.path.startsWith("/guides/")) crumbs.push({ name: "Thane guides", url: `${SITE_URL}/guides` });
   crumbs.push({ name: g.title, url });
   const faq = g.blocks.flatMap((b) => (b.type === "faq" ? b.items : []));
+  const places = g.blocks.flatMap((b) => (b.type === "places" ? b.items : []));
   const listed = g.blocks.flatMap((b) => (b.type === "stays" ? (b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays) : []));
   const uniq = [...new Map(listed.map((s) => [s.slug, s])).values()];
   return {
@@ -37,6 +38,17 @@ export function guideJsonLd(g: Guide, stays: Property[]) {
             "@type": "ItemList",
             name: `${SITE_NAME} stays in Thane`,
             itemListElement: uniq.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/stay/${s.slug}`, name: s.title })),
+          }]
+        : []),
+      ...(places.length
+        ? [{
+            "@type": "ItemList",
+            name: g.title,
+            itemListElement: places.map((p, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: { "@type": "TouristAttraction", name: p.name, description: p.text, image: p.image ? `${SITE_URL}${p.image}` : undefined },
+            })),
           }]
         : []),
       ...(faq.length

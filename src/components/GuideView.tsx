@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Block, Guide } from "@/lib/guides";
 import { ALL_GUIDES } from "@/lib/guides";
 import type { Property } from "@/lib/types";
+import { PHOTO_CREDITS } from "@/lib/photo-credits";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { Photo } from "./Photo";
@@ -50,6 +51,54 @@ function Blocks({ blocks, stays }: { blocks: Block[]; stays: Property[] }) {
                 </li>
               ))}
             </ul>
+          );
+        if (b.type === "places")
+          return (
+            <div key={i} className="mt-5 grid gap-5 sm:grid-cols-2">
+              {b.items.map((pl) => {
+                const credit = pl.image ? PHOTO_CREDITS[pl.image] : undefined;
+                return (
+                  <article key={pl.name} className="overflow-hidden rounded-[18px] border border-[#E6DCCB] bg-white">
+                    {pl.image && <figure>
+                      <div className="relative h-[200px]">
+                        <Photo src={pl.image} alt={pl.name} fill sizes="(min-width: 640px) 440px, 100vw" className="object-cover" />
+                      </div>
+                      {credit && (
+                        <figcaption className="px-4 pt-2 text-[10.5px] leading-tight text-mist">
+                          Photo: <a href={credit.source} rel="nofollow noopener" target="_blank" className="underline">{credit.author}</a>, {credit.license}
+                        </figcaption>
+                      )}
+                    </figure>}
+                    <div className={pl.image ? "p-4 pt-2" : "p-4"}>
+                      {pl.tag && <p className="text-[11px] font-semibold tracking-[0.14em] text-pine">{pl.tag.toUpperCase()}</p>}
+                      <h3 className="mt-1 font-display text-[20px] leading-snug text-ink">{pl.name}</h3>
+                      <p className="mt-1.5 text-[15px] leading-[1.65] text-[#3b3b3b]">{pl.text}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          );
+        if (b.type === "table")
+          return (
+            <div key={i} className="mt-5 overflow-x-auto rounded-[16px] border border-[#E6DCCB] bg-white">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[14px] leading-snug">
+                <caption className="px-4 pt-3 text-left text-[12px] text-mist">{b.caption}</caption>
+                <thead>
+                  <tr className="border-b border-[#E6DCCB]">
+                    {b.head.map((h, j) => <th key={j} scope="col" className="px-4 py-3 font-display text-[16px] font-normal text-ink">{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.rows.map((r) => (
+                    <tr key={r[0]} className="border-b border-[#F0E8DA] last:border-0">
+                      <th scope="row" className="whitespace-nowrap bg-[#FBF8F2] px-4 py-2.5 font-semibold text-ink">{r[0]}</th>
+                      {r.slice(1).map((c, j) => <td key={j} className="px-4 py-2.5 text-[#3b3b3b]">{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
         if (b.type === "stays") return <StayCards key={i} stays={b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays} />;
         if (b.type === "faq")

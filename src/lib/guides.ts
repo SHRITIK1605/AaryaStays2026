@@ -9,7 +9,11 @@ export type Block =
   | { type: "ul"; items: string[] }
   | { type: "stays"; slugs?: string[] }
   | { type: "faq"; items: { q: string; a: string }[] }
-  | { type: "links"; items: { href: string; label: string }[] };
+  | { type: "links"; items: { href: string; label: string }[] }
+  | { type: "table"; caption: string; head: string[]; rows: string[][] }
+  | { type: "places"; items: Place[] };
+
+export type Place = { name: string; image?: string; tag?: string; text: string };
 
 export type Guide = {
   slug: string;
@@ -18,10 +22,14 @@ export type Guide = {
   metaTitle: string;
   description: string;
   eyebrow: string;
+  /** Footer / index grouping: "stay" = finding a place to stay, "explore" = tourist guides. */
+  group?: "stay" | "explore";
   updated: string;
   keywords: string[];
   blocks: Block[];
 };
+
+import { EXPLORE_GUIDES, STAY_GUIDES } from "./guides-more";
 
 const UPDATED = "2026-12-10";
 
@@ -34,7 +42,7 @@ export const HUB: Guide = {
     "Looking for a homestay in Thane? Book a whole private 1, 2 or 3 BHK flat in Thane West with AC, Wi-Fi, a full kitchen and a Superhost who replies within an hour.",
   eyebrow: "HOMESTAY IN THANE",
   updated: UPDATED,
-  keywords: ["homestay in Thane", "best stay in Thane", "hotel in Thane", "serviced apartment Thane", "Thane West homestay"],
+  keywords: ["homestay in Thane", "homestays in Thane", "serviced apartment Thane", "Thane West homestay", "private flat on rent for a few days in Thane"],
   blocks: [
     {
       type: "p",
@@ -69,12 +77,20 @@ export const HUB: Guide = {
     {
       type: "links",
       items: [
+        { href: "/best-homestays-in-thane", label: "Best homestays in Thane, compared" },
         { href: "/guides/best-areas-to-stay-in-thane", label: "Best areas to stay in Thane" },
         { href: "/guides/homestay-vs-hotel-in-thane", label: "Homestay vs hotel in Thane" },
         { href: "/guides/stay-near-thane-station", label: "Staying near Thane Station" },
         { href: "/guides/stay-near-lakeshore-viviana-mall", label: "Staying near Lakeshore (Viviana) Mall" },
         { href: "/guides/group-stay-in-thane", label: "Group and family stays in Thane" },
         { href: "/guides/things-to-do-in-thane", label: "Things to do in Thane" },
+        { href: "/guides/serviced-apartment-in-thane", label: "Serviced apartments in Thane" },
+        { href: "/guides/stay-in-thane-for-mumbai-trip", label: "Staying in Thane for a Mumbai trip" },
+        { href: "/guides/couple-friendly-stay-in-thane", label: "Couple-friendly stay in Thane" },
+        { href: "/guides/pet-friendly-stay-in-thane", label: "Pet-friendly stay in Thane" },
+        { href: "/guides/staycation-in-thane", label: "Staycation in Thane" },
+        { href: "/guides/mumbai-sightseeing-from-thane", label: "Mumbai sightseeing from Thane" },
+        { href: "/guides/day-trips-from-thane", label: "Day trips from Thane" },
       ],
     },
     {
@@ -109,6 +125,132 @@ export const HUB: Guide = {
   ],
 };
 
+// Comparison-intent page for "best stays / best homestay in Thane" searches.
+// Kept separate from HUB so the two pages don't compete for the same searches:
+// HUB answers "homestay in Thane", BEST answers "best ... in Thane".
+export const BEST: Guide = {
+  slug: "best-homestays-in-thane",
+  path: "/best-homestays-in-thane",
+  title: "Best homestays in Thane (2026): our 3 stays compared",
+  metaTitle: "Best Homestays & Stays in Thane (2026), Compared · Aarya Stays",
+  description:
+    "The best homestays in Thane for families, big groups and couples, compared side by side: guests, bedrooms, location, parking, pets and real guest ratings.",
+  eyebrow: "BEST STAYS IN THANE",
+  updated: "2026-12-11",
+  keywords: [
+    "best stays in Thane",
+    "best homestay in Thane",
+    "best place to stay in Thane",
+    "best stay in Thane for family",
+    "best homestay in Thane for couples",
+    "best Airbnb in Thane",
+    "top homestays in Thane",
+  ],
+  blocks: [
+    {
+      type: "p",
+      text: "Looking for the best stay in Thane? The honest answer is that it depends on who is travelling and where in Thane you need to be. Below we compare our three private homestays side by side, so you can pick the right one in a minute. Each one is a whole flat, run by the same Superhost, with Wi-Fi, air conditioning, a kitchen and a washing machine.",
+    },
+    {
+      type: "p",
+      text: "A note on fairness: these are our own homestays, so we only compare them with each other and with what you get from a typical hotel room. Ratings are the real guest ratings from Airbnb, shown as they are.",
+    },
+    { type: "h2", text: "Quick picks" },
+    {
+      type: "ul",
+      items: [
+        "Best homestay in Thane for families: Central Located 3BHK, near Lakeshore (Viviana) Mall. Three bedrooms, two bathrooms, up to 10 guests, free parking for one car, rated 4.7.",
+        "Best stay in Thane for big groups and train travellers: Boho 2 BHK, a 5-minute walk from Thane Station. Up to 15 guests with floor mattresses, two bathrooms, pets allowed (one).",
+        "Best homestay in Thane for couples: MovieMax 1BHK in Majiwada. A private movie-night flat with a big-screen projector and recliners, up to 4 guests, free parking, rated 5.0.",
+        "Best stay near Jupiter Hospital: Central Located 3BHK, right beside the hospital building.",
+        "Best stay near Thane Station: Boho 2 BHK, between Ram Maruti Road and Gokhale Road.",
+      ],
+    },
+    { type: "h2", text: "Best stays in Thane: side-by-side comparison" },
+    {
+      type: "table",
+      caption: "Aarya Stays homestays in Thane compared (ratings from Airbnb guest reviews, December 2026)",
+      head: ["", "Central Located 3BHK", "Boho 2 BHK", "MovieMax 1BHK"],
+      rows: [
+        ["Best for", "Families, hospital visits, long stays", "Big groups, train travellers, shoppers", "Couples, friends, movie nights"],
+        ["Area", "Near Lakeshore (Viviana) Mall, Thane West", "Near Thane Station, Thane West", "Majiwada, Thane"],
+        ["Guests", "Up to 10", "Up to 15 (8 on floor mattresses)", "Up to 4"],
+        ["Bedrooms / bathrooms", "3 / 2", "2 / 2", "1 / 1"],
+        ["Guest rating", "4.7 (7 reviews)", "4.4 (12 reviews)", "5.0 (1 review)"],
+        ["Parking", "Free, 1 car", "Pay-and-park across the road", "Free"],
+        ["Pets", "Not allowed", "Allowed (1)", "Not allowed"],
+        ["Walk to", "Lakeshore Mall 300 m, Jupiter Hospital next door", "Thane Station 5 min, Masunda Lake 700 m", "McDonald's 1 min, Lake City Mall 500 m"],
+        ["Good to know", "Near the Eastern Express Highway", "Busy shopping streets outside, quiet flat inside", "Third floor, no lift"],
+      ],
+    },
+    { type: "stays" },
+    { type: "h2", text: "How we compared them" },
+    {
+      type: "p",
+      text: "When guests ask us for the best place to stay in Thane, these are the things that actually decide whether a trip goes well. We use the same checklist here, and you can use it for any homestay or hotel in Thane you are considering.",
+    },
+    {
+      type: "ul",
+      items: [
+        "Location first: Thane traffic on the Eastern Express Highway and Ghodbunder Road is heavy at peak hours, so stay close to where you will spend your time.",
+        "Space per person: count bedrooms and bathrooms, not just the guest limit.",
+        "Real, recent reviews on a platform that only lets guests who stayed write them, such as Airbnb or Google.",
+        "A whole private flat: nobody else should share your kitchen, living room or bathrooms.",
+        "Kitchen and washing machine for stays longer than a night or two.",
+        "Parking if you are driving, and a lift if anyone in your group has trouble with stairs.",
+        "A host who answers quickly. Ours is a Superhost who typically replies within an hour.",
+      ],
+    },
+    { type: "h2", text: "Best homestay vs best hotel in Thane" },
+    {
+      type: "p",
+      text: "A hotel is the better pick if you are alone for one night or need room service and a 24-hour front desk. For families, groups and stays of several nights, a 2 or 3 BHK homestay usually works out cheaper per person than booking two or three hotel rooms, and you get bedrooms, a living room and a kitchen to yourselves.",
+    },
+    {
+      type: "links",
+      items: [
+        { href: "/homestay-in-thane", label: "All our homestays in Thane" },
+        { href: "/guides/best-areas-to-stay-in-thane", label: "Best areas to stay in Thane" },
+        { href: "/guides/homestay-vs-hotel-in-thane", label: "Homestay vs hotel in Thane" },
+        { href: "/guides/group-stay-in-thane", label: "Group and family stays in Thane" },
+      ],
+    },
+    {
+      type: "faq",
+      items: [
+        {
+          q: "Which is the best stay in Thane?",
+          a: "It depends on your group and where you need to be. For families, the Central Located 3BHK near Lakeshore (Viviana) Mall has the most bedrooms and free parking. For big groups arriving by train, the Boho 2 BHK near Thane Station sleeps up to 15. For couples, the MovieMax 1BHK in Majiwada has its own projector and recliners.",
+        },
+        {
+          q: "What is the best homestay in Thane for a family?",
+          a: "The Central Located 3BHK: three bedrooms, two bathrooms, a full kitchen, a washing machine and free parking for one car, a 3-minute walk from Lakeshore Mall and right beside Jupiter Hospital. It sleeps up to 10 and is rated 4.7 by guests.",
+        },
+        {
+          q: "What is the best homestay in Thane for couples?",
+          a: "The MovieMax 1BHK in Majiwada. It is a private 1 BHK with a big-screen projector, recliner seating, an air-conditioned bedroom and free parking. Note that it is on the third floor with no lift.",
+        },
+        {
+          q: "What is the best place to stay in Thane for a large group?",
+          a: "The Boho 2 BHK near Thane Station takes up to 15 guests (8 on floor mattresses) and has two bathrooms. For up to 10 guests who want proper beds for everyone, the Central Located 3BHK is more comfortable.",
+        },
+        {
+          q: "What is the best area to stay in Thane?",
+          a: "Near Thane Station if you travel by train or want to walk to shops and Masunda Lake; near Lakeshore (Viviana) Mall for families, hospital visits and highway access; Majiwada if you are heading towards Ghodbunder Road.",
+        },
+        {
+          q: "Are these the same flats as on Airbnb?",
+          a: "Yes. The same three flats are listed on Airbnb under our host profile, and the ratings on this page are those Airbnb guest ratings. You can also book directly with us by calling +91 79999 13023.",
+        },
+        {
+          q: "What is the cancellation policy?",
+          a: "Cancellation is free up to 7 days before check-in. Check-in is from 12:00 PM and check-out is by 10:00 AM.",
+        },
+      ],
+    },
+  ],
+};
+
 export const GUIDES: Guide[] = [
   {
     slug: "best-areas-to-stay-in-thane",
@@ -119,7 +261,7 @@ export const GUIDES: Guide[] = [
       "A local's guide to the best areas to stay in Thane, from Thane Station and Masunda Lake to Lakeshore (Viviana) Mall, Majiwada and Ghodbunder Road, and who each area suits.",
     eyebrow: "THANE AREA GUIDE",
     updated: UPDATED,
-    keywords: ["best area to stay in Thane", "where to stay in Thane", "best stay in Thane"],
+    keywords: ["best area to stay in Thane", "where to stay in Thane", "best location to stay in Thane"],
     blocks: [
       {
         type: "p",
@@ -329,51 +471,158 @@ export const GUIDES: Guide[] = [
     slug: "things-to-do-in-thane",
     path: "/guides/things-to-do-in-thane",
     title: "Things to do in Thane",
-    metaTitle: "Things to Do in Thane: Lakes, Hills & Malls",
+    metaTitle: "Things to Do in Thane: 15 Lakes, Hills, Temples & Fun Places",
     description:
-      "Plan your days in Thane: Masunda and Upvan lakes, Yeoor Hills, the Thane Creek flamingos, Lakeshore Mall, Tikuji-ni-Wadi and the best food streets near Thane Station.",
+      "The best things to do in Thane, with photos: Masunda and Upvan lakes, Yeoor Hills, the Thane Creek flamingos, Kopineshwar Temple, water parks, malls, theatre and food streets.",
     eyebrow: "EXPLORE THANE",
-    updated: UPDATED,
-    keywords: ["things to do in Thane", "places to visit in Thane", "Thane tourism"],
+    group: "explore",
+    updated: "2026-12-11",
+    keywords: ["things to do in Thane", "places to visit in Thane", "Thane tourism", "Thane tourist places", "picnic spots in Thane", "fun places in Thane"],
     blocks: [
       {
         type: "p",
-        text: "Thane is called the city of lakes for good reason, and it sits between the hills of Sanjay Gandhi National Park and Thane Creek. Here are local favourites to fill a day or a weekend.",
+        text: "Thane is called the city of lakes, and it sits between the forested hills of Sanjay Gandhi National Park and the mangroves of Thane Creek. Here are the local favourites we recommend to our guests, from sunrise walks to water parks and late-night snacks.",
       },
       { type: "h2", text: "Lakes and nature" },
       {
-        type: "ul",
+        type: "places",
         items: [
-          "Masunda Lake (Talao Pali): the city's central lake with a promenade, boating and the Kopineshwar Temple. Walking distance from the Boho 2 BHK.",
-          "Upvan Lake: a calmer lake at the foot of the Yeoor Hills, lovely at sunrise and sunset.",
-          "Yeoor Hills: green trails on the edge of Sanjay Gandhi National Park, popular for morning walks and monsoon drives.",
-          "Thane Creek Flamingo Sanctuary: flamingos gather on the creek in the cooler months; boat rides run seasonally.",
+          {
+            name: "Masunda Lake (Talao Pali)",
+            image: "/images/places/masunda-lake.webp",
+            tag: "Lake",
+            text: "The city's central lake, with a promenade, boating, street food and evening lights. The heart of old Thane, close to Thane Station.",
+          },
+          {
+            name: "Upvan Lake",
+            image: "/images/places/upvan-lake.webp",
+            tag: "Lake",
+            text: "A calm lake at the foot of Yeoor Hills with a long lakeside walk. Lovely at sunrise and sunset.",
+          },
+          {
+            name: "Yeoor Hills",
+            image: "/images/places/yeoor-hills.webp",
+            tag: "Hills & trails",
+            text: "Forest roads and trails on the Thane edge of Sanjay Gandhi National Park. Popular for morning walks, cycling and monsoon drives.",
+          },
+          {
+            name: "Thane Creek Flamingo Sanctuary",
+            image: "/images/places/flamingos.webp",
+            tag: "Birdwatching",
+            text: "Thousands of lesser and greater flamingos feed on the creek in the cooler months, roughly November to May. Seasonal boat rides run from the Airoli side.",
+          },
+          {
+            name: "Ghodbunder Fort",
+            image: "/images/places/ghodbunder-fort.webp",
+            tag: "Fort",
+            text: "A small hilltop fort above Ghodbunder village with views over the Ulhas river creek. A short climb, best in the evening.",
+          },
+        ],
+      },
+      { type: "h2", text: "Temples and culture" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Kopineshwar Temple",
+            image: "/images/places/kopineshwar-temple.webp",
+            tag: "Temple",
+            text: "One of Thane's oldest Shiva temples, beside Masunda Lake. Busy and colourful on Mahashivratri.",
+          },
+          {
+            name: "Gadkari Rangayatan",
+            tag: "Theatre",
+            text: "Thane's much-loved auditorium on the banks of Masunda Lake, staging Marathi plays, concerts and comedy.",
+          },
+        ],
+      },
+      { type: "h2", text: "Fun with family and kids" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Tikuji-ni-Wadi",
+            image: "/images/near-waterpark.webp",
+            tag: "Water & amusement park",
+            text: "A long-running amusement and water park off Ghodbunder Road, with rides, wave pools and a dinosaur park.",
+          },
+          {
+            name: "Suraj Water Park",
+            tag: "Water park",
+            text: "A big water park on Ghodbunder Road with slides and pools for all ages. Best on a hot day.",
+          },
         ],
       },
       { type: "h2", text: "Shopping and food" },
       {
-        type: "ul",
+        type: "places",
         items: [
-          "Lakeshore (Viviana) Mall and Korum Mall on the Eastern Express Highway.",
-          "Ram Maruti Road and Gokhale Road near Thane Station for street shopping, sweets and snacks.",
-          "Lake City Mall and The Boulevard near Majiwada.",
+          {
+            name: "Lakeshore (Viviana) Mall",
+            image: "/images/near-mall.webp",
+            tag: "Mall",
+            text: "Thane's biggest mall on the Eastern Express Highway: brands, food court, restaurants and a multiplex. Still widely called Viviana Mall.",
+          },
+          {
+            name: "Korum Mall",
+            tag: "Mall",
+            text: "A family mall on the Eastern Express Highway near Cadbury Junction, with a hypermarket and cinema.",
+          },
+          {
+            name: "Ram Maruti Road and Gokhale Road",
+            image: "/images/near-station.webp",
+            tag: "Street shopping & food",
+            text: "Thane's busiest shopping streets near the station: clothes, sweets, chaat, vada pav and cafés, busy late into the evening.",
+          },
         ],
       },
-      { type: "h2", text: "With kids" },
+      { type: "h2", text: "Local food to try" },
       {
         type: "ul",
         items: [
-          "Tikuji-ni-Wadi amusement and water park off Ghodbunder Road.",
-          "Evening boating and snacks at Masunda Lake.",
+          "Misal pav: Thane is famous for spicy misal, and locals queue for it at breakfast.",
+          "Vada pav and chaat around Thane Station and Masunda Lake.",
+          "Seafood thalis and Malvani food in Thane West and on Ghodbunder Road.",
+          "Cafés and pubs near Lakeshore Mall and on Ghodbunder Road.",
+        ],
+      },
+      { type: "h2", text: "Further afield" },
+      {
+        type: "links",
+        items: [
+          { href: "/guides/mumbai-sightseeing-from-thane", label: "Mumbai sightseeing from Thane" },
+          { href: "/guides/day-trips-from-thane", label: "Day trips from Thane" },
+          { href: "/guides/staycation-in-thane", label: "Staycation in Thane" },
         ],
       },
       { type: "h2", text: "Where to stay" },
       { type: "stays" },
+      {
+        type: "faq",
+        items: [
+          {
+            q: "What is Thane famous for?",
+            a: "Its many lakes (including Masunda and Upvan), Yeoor Hills on the edge of Sanjay Gandhi National Park, the flamingos of Thane Creek, and its misal pav.",
+          },
+          {
+            q: "When is the best time to see flamingos in Thane?",
+            a: "Roughly November to May, when large flocks feed on the mudflats of Thane Creek.",
+          },
+          {
+            q: "What are the best places to visit in Thane with kids?",
+            a: "Tikuji-ni-Wadi and Suraj Water Park on Ghodbunder Road, boating at Masunda Lake, and the flamingo boat rides in season.",
+          },
+        ],
+      },
     ],
   },
 ];
 
-export const ALL_GUIDES: Guide[] = [HUB, ...GUIDES];
+GUIDES.push(...STAY_GUIDES, ...EXPLORE_GUIDES);
+
+export const ALL_GUIDES: Guide[] = [HUB, BEST, ...GUIDES];
+export const STAY_GROUP: Guide[] = ALL_GUIDES.filter((g) => g.group !== "explore");
+export const EXPLORE_GROUP: Guide[] = ALL_GUIDES.filter((g) => g.group === "explore");
 
 export function guideBySlug(slug: string) {
   return GUIDES.find((guide) => guide.slug === slug);
