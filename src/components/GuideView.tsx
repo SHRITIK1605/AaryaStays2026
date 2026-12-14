@@ -1,35 +1,14 @@
 import Link from "next/link";
 import type { Block, Guide } from "@/lib/guides";
-import { ALL_GUIDES } from "@/lib/guides";
+import { ALL_GUIDES, featuredSlugs, orderedStays } from "@/lib/guides";
 import type { Property } from "@/lib/types";
 import { PHOTO_CREDITS } from "@/lib/photo-credits";
 import { Footer } from "./Footer";
-import { Navbar } from "./Navbar";
 import { Photo } from "./Photo";
+import { GuideNavbar } from "./GuideNavbar";
+import { BackToStaysBar, StayListing, StayMiniCards } from "./StayListing";
 
-function StayCards({ stays }: { stays: Property[] }) {
-  return (
-    <div className="my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {stays.map((s) => (
-        <Link key={s.slug} href={`/stay/${s.slug}`} className="group overflow-hidden rounded-[18px] border border-[#E6DCCB] bg-white">
-          <div className="relative h-[170px]">
-            <Photo src={s.cardImages[0] || s.gallery[0]} alt={`${s.title}, homestay in ${s.city}`} fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
-          </div>
-          <div className="p-4">
-            <p className="flex items-center justify-between gap-2 font-display text-[19px] text-ink">
-              <span>{s.title}</span>
-              <span className="text-[14px] font-sans font-semibold">★ {s.rating.toFixed(1)}</span>
-            </p>
-            <p className="mt-1 text-[13px] leading-snug text-mist">{s.blurb}</p>
-            <p className="mt-2 text-[12px] font-medium text-pine">{s.guestsLabel} · {s.bedroomsLabel}</p>
-          </div>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-function Blocks({ blocks, stays }: { blocks: Block[]; stays: Property[] }) {
+function Blocks({ blocks, stays, listName }: { blocks: Block[]; stays: Property[]; listName: string }) {
   return (
     <>
       {blocks.map((b, i) => {
@@ -100,7 +79,7 @@ function Blocks({ blocks, stays }: { blocks: Block[]; stays: Property[] }) {
               </table>
             </div>
           );
-        if (b.type === "stays") return <StayCards key={i} stays={b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays} />;
+        if (b.type === "stays") return <StayMiniCards key={i} listName={listName} stays={b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays} />;
         if (b.type === "faq")
           return (
             <section key={i} className="mt-10">
@@ -121,12 +100,45 @@ function Blocks({ blocks, stays }: { blocks: Block[]; stays: Property[] }) {
   );
 }
 
+/** Heading over the stay list, worded for each page's search. */
+const LIST_HEADINGS: Record<string, string> = {
+  "homestay-in-thane": "Homestays in Thane",
+  "best-homestays-in-thane": "Best homestays in Thane",
+  "best-areas-to-stay-in-thane": "Stays in Thane's best areas",
+  "homestay-vs-hotel-in-thane": "Homestays in Thane instead of a hotel",
+  "stay-near-thane-station": "Stays near Thane Station",
+  "stay-near-lakeshore-viviana-mall": "Stays near Lakeshore (Viviana) Mall",
+  "group-stay-in-thane": "Group stays in Thane",
+  "things-to-do-in-thane": "Stays close to things to do in Thane",
+  "serviced-apartment-in-thane": "Serviced apartments in Thane",
+  "stay-in-thane-for-mumbai-trip": "Stays in Thane for your Mumbai trip",
+  "couple-friendly-stay-in-thane": "Couple-friendly stays in Thane",
+  "pet-friendly-stay-in-thane": "Pet-friendly stays in Thane",
+  "staycation-in-thane": "Staycation homes in Thane",
+  "mumbai-sightseeing-from-thane": "Stays in Thane for Mumbai sightseeing",
+  "day-trips-from-thane": "Stays in Thane for day trips",
+};
+
+function TrustIcon({ d }: { d: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0">
+      <path d={d} stroke="#2E6A5F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function GuideView({ guide, stays }: { guide: Guide; stays: Property[] }) {
   const more = ALL_GUIDES.filter((g) => g.slug !== guide.slug);
+  const listName = `guide_${guide.slug}`;
+  const ordered = orderedStays(guide, stays);
+  const ratings = ordered.map((s) => s.rating);
+  const low = ratings.length ? Math.min(...ratings).toFixed(1) : "";
+  const high = ratings.length ? Math.max(...ratings).toFixed(1) : "";
+  const updated = new Date(guide.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return (
     <div className="bg-cream text-ink">
-      <Navbar />
-      <main className="mx-auto max-w-[920px] px-4 pb-16 pt-6 md:pt-10">
+      <GuideNavbar />
+      <main className="mx-auto max-w-[1120px] px-4 pb-24 pt-4 md:pb-16 md:pt-6">
         <nav aria-label="Breadcrumb" className="text-[13px] text-mist">
           <Link href="/" className="hover:text-pine">Home</Link>
           {guide.path.startsWith("/guides/") && (
@@ -138,12 +150,36 @@ export function GuideView({ guide, stays }: { guide: Guide; stays: Property[] })
           <span className="mx-1.5">/</span>
           <span className="text-ink">{guide.title}</span>
         </nav>
-        <p className="mt-6 text-[13px] font-semibold tracking-[0.18em] text-pine">{guide.eyebrow}</p>
-        <h1 className="mt-2 font-display text-[34px] leading-[1.1] text-ink md:text-[48px]">{guide.title}</h1>
-        <p className="mt-3 text-[17px] leading-[1.6] text-mist">{guide.description}</p>
-        <p className="mt-2 text-[12px] text-mist">Updated <time dateTime={guide.updated}>{new Date(guide.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> by Rohit Arya, host at Aarya Stays</p>
-        <Blocks blocks={guide.blocks} stays={stays} />
-        <section className="mt-14 border-t border-[#E6DCCB] pt-8">
+
+        <header className="mt-3 md:mt-4">
+          <h1 className="font-display text-[24px] leading-[1.15] text-ink md:text-[40px]">{guide.title}</h1>
+          <p className="mt-1.5 line-clamp-2 max-w-[760px] text-[14px] leading-[1.5] text-mist md:mt-2 md:line-clamp-none md:text-[16px] md:leading-[1.55]">{guide.description}</p>
+          <ul className="-mx-4 mt-3 flex gap-x-4 overflow-x-auto whitespace-nowrap px-4 text-[12.5px] text-ink [scrollbar-width:none] md:mx-0 md:flex-wrap md:gap-x-5 md:gap-y-1.5 md:px-0 md:text-[13px]">
+            <li className="flex shrink-0 items-center gap-1.5"><TrustIcon d="M8 1.8 9.9 5.7l4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.8Z" />Rated {low === high ? low : `${low}–${high}`} by Airbnb guests</li>
+            <li className="flex shrink-0 items-center gap-1.5"><TrustIcon d="m3 8.3 3 3 7-7" />Free cancellation up to 7 days before</li>
+            <li className="flex shrink-0 items-center gap-1.5"><TrustIcon d="M2.5 13.5h11M3.4 13.5V6.2L8 3.2l4.6 3v7.3" />Whole private flats, not rooms</li>
+            <li className="flex shrink-0 items-center gap-1.5"><TrustIcon d="M8 4.5V8l2.3 1.5M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z" />Superhost replies within an hour</li>
+          </ul>
+        </header>
+
+        <div className="mt-4 md:mt-6">
+          <StayListing stays={ordered} featured={featuredSlugs(guide)} heading={LIST_HEADINGS[guide.slug] ?? "Homestays in Thane"} listName={listName} />
+        </div>
+
+        <article className="mx-auto mt-12 max-w-[820px] border-t border-[#E6DCCB] pt-8 md:mt-14">
+          <p className="text-[13px] font-semibold tracking-[0.18em] text-pine">{guide.eyebrow} · GUIDE</p>
+          <p className="mt-2 text-[12px] text-mist">Updated <time dateTime={guide.updated}>{updated}</time> by Rohit Arya, host at Aarya Stays</p>
+          <Blocks blocks={guide.blocks} stays={stays} listName={listName} />
+          <aside className="mt-12 rounded-[20px] bg-footer px-5 py-6 text-white md:flex md:items-center md:justify-between md:gap-6 md:px-8">
+            <div>
+              <p className="font-display text-[22px] leading-tight md:text-[26px]">Found the right stay?</p>
+              <p className="mt-1 text-[14px] text-white/80">Check dates and book a whole flat in Thane. Free cancellation up to 7 days before check-in.</p>
+            </div>
+            <a href="#stays" className="mt-4 inline-flex shrink-0 items-center rounded-[12px] bg-white px-5 py-3 text-[15px] font-semibold text-footer md:mt-0">See the stays ›</a>
+          </aside>
+        </article>
+
+        <section className="mx-auto mt-14 max-w-[820px] border-t border-[#E6DCCB] pt-8">
           <h2 className="font-display text-[22px] text-ink">More about staying in Thane</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {more.map((g) => (
@@ -152,6 +188,7 @@ export function GuideView({ guide, stays }: { guide: Guide; stays: Property[] })
           </ul>
         </section>
       </main>
+      <BackToStaysBar count={ordered.length} listName={listName} />
       <Footer />
     </div>
   );

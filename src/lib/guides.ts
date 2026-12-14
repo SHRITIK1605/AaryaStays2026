@@ -30,6 +30,7 @@ export type Guide = {
 };
 
 import { EXPLORE_GUIDES, STAY_GUIDES } from "./guides-more";
+import type { Property } from "./types";
 
 const UPDATED = "2026-12-10";
 
@@ -623,6 +624,18 @@ GUIDES.push(...STAY_GUIDES, ...EXPLORE_GUIDES);
 export const ALL_GUIDES: Guide[] = [HUB, BEST, ...GUIDES];
 export const STAY_GROUP: Guide[] = ALL_GUIDES.filter((g) => g.group !== "explore");
 export const EXPLORE_GROUP: Guide[] = ALL_GUIDES.filter((g) => g.group === "explore");
+
+/** Stays a guide points to specifically (its "stays" blocks with slugs), in order. */
+export function featuredSlugs(guide: Guide) {
+  const slugs = guide.blocks.flatMap((b) => (b.type === "stays" && b.slugs ? b.slugs : []));
+  return [...new Set(slugs)];
+}
+
+/** All stays in the order the page lists them: the guide's own picks first. */
+export function orderedStays(guide: Guide, stays: Property[]) {
+  const f = featuredSlugs(guide);
+  return [...f.flatMap((slug) => stays.filter((s) => s.slug === slug)), ...stays.filter((s) => !f.includes(s.slug))];
+}
 
 export function guideBySlug(slug: string) {
   return GUIDES.find((guide) => guide.slug === slug);

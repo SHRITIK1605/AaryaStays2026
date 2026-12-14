@@ -1,6 +1,10 @@
-import type { Guide } from "./guides";
+import { orderedStays, type Guide } from "./guides";
 import type { Property } from "./types";
 import { SITE_NAME, SITE_URL } from "./site";
+
+export function absUrl(src: string) {
+  return /^https?:/.test(src) ? src : `${SITE_URL}${src}`;
+}
 
 export function guideJsonLd(g: Guide, stays: Property[]) {
   const url = `${SITE_URL}${g.path}`;
@@ -9,8 +13,8 @@ export function guideJsonLd(g: Guide, stays: Property[]) {
   crumbs.push({ name: g.title, url });
   const faq = g.blocks.flatMap((b) => (b.type === "faq" ? b.items : []));
   const places = g.blocks.flatMap((b) => (b.type === "places" ? b.items : []));
-  const listed = g.blocks.flatMap((b) => (b.type === "stays" ? (b.slugs ? stays.filter((s) => b.slugs!.includes(s.slug)) : stays) : []));
-  const uniq = [...new Map(listed.map((s) => [s.slug, s])).values()];
+  // Every guide page now opens with the full stay list, in this order.
+  const uniq = orderedStays(g, stays);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -27,7 +31,7 @@ export function guideJsonLd(g: Guide, stays: Property[]) {
         author: { "@type": "Person", name: "Rohit Arya" },
         publisher: { "@id": `${SITE_URL}/#organization` },
         about: { "@type": "City", name: "Thane", containedInPlace: { "@type": "State", name: "Maharashtra" } },
-        image: uniq.length ? `${SITE_URL}${uniq[0].cardImages[0]}` : undefined,
+        image: uniq.length ? absUrl(uniq[0].homePhotos?.[0] || uniq[0].cardImages[0] || uniq[0].gallery[0]) : undefined,
       },
       {
         "@type": "BreadcrumbList",
@@ -36,7 +40,10 @@ export function guideJsonLd(g: Guide, stays: Property[]) {
       ...(uniq.length
         ? [{
             "@type": "ItemList",
+            "@id": `${url}#stays`,
             name: `${SITE_NAME} stays in Thane`,
+            numberOfItems: uniq.length,
+            itemListOrder: "https://schema.org/ItemListUnordered",
             itemListElement: uniq.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/stay/${s.slug}`, name: s.title })),
           }]
         : []),

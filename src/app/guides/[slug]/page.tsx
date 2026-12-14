@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GuideView } from "@/components/GuideView";
 import { GUIDES, guideBySlug } from "@/lib/guides";
 import { guideJsonLd } from "@/lib/guide-jsonld";
+import { orderedStays } from "@/lib/guides";
 import { loadProperties } from "@/lib/properties";
 
 export const revalidate = 3600;
@@ -15,11 +16,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const g = guideBySlug(slug);
   if (!g) return {};
+  const { properties } = await loadProperties();
+  const first = orderedStays(g, properties)[0];
+  const image = first ? first.homePhotos?.[0] || first.cardImages[0] || first.gallery[0] : "/images/stay-2.webp";
   return {
     title: { absolute: `${g.metaTitle} · Aarya Stays` },
     description: g.description,
     alternates: { canonical: g.path },
-    openGraph: { type: "article", url: g.path, title: g.metaTitle, description: g.description },
+    openGraph: { type: "article", url: g.path, title: g.metaTitle, description: g.description, images: [image] },
+    twitter: { card: "summary_large_image", title: g.metaTitle, description: g.description, images: [image] },
   };
 }
 
