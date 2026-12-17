@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { HomePage } from "@/components/HomePage";
 import { loadProperties } from "@/lib/properties";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -51,7 +52,10 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <HomePage initialProperties={properties} />
+      {/* Own boundary: if the page ever re-draws in the browser, the structured data above is left alone (no duplicates for Google). */}
+      <Suspense>
+        <HomePage initialProperties={properties} />
+      </Suspense>
     </>
   );
 }

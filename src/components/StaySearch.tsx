@@ -94,9 +94,13 @@ function MonthGrid({
 
 export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps & { appearance?: "compact" | "dock" }) {
   const root = useRef<HTMLFormElement>(null);
+  // Default dates ("tomorrow") depend on the visitor's clock, so they are filled in
+  // after the page loads. Rendering them on the server made the pre-built HTML
+  // differ from the browser, React then re-drew the whole page, and Google saw
+  // the stay's structured data (and its rating) twice.
   const initialStay = useMemo(() => defaultStayQuery(), []);
-  const [checkIn, setCheckIn] = useState(initialStay.checkIn);
-  const [checkOut, setCheckOut] = useState(initialStay.checkOut);
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
   const [hover, setHover] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [guestOpen, setGuestOpen] = useState(false);
@@ -106,6 +110,14 @@ export function StaySearch({ onSearch, appearance = "compact" }: StaySearchProps
     return new Date(start.getFullYear(), start.getMonth(), 1);
   });
   const nextMonth = useMemo(() => addMonths(month, 1), [month]);
+
+  useEffect(() => {
+    const stay = defaultStayQuery();
+    setCheckIn((current) => current || stay.checkIn);
+    setCheckOut((current) => current || stay.checkOut);
+    const start = parseIsoDate(stay.checkIn);
+    setMonth(new Date(start.getFullYear(), start.getMonth(), 1));
+  }, []);
 
   useEffect(() => {
     function close(event: MouseEvent) {
