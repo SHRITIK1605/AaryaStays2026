@@ -9,25 +9,38 @@ import { Photo } from "./Photo";
 // Plain list (not imported from lib/guides) to keep guide text out of the client bundle.
 const columns = [
   {
-    title: "Stay in Thane",
+    title: "Our stays",
     items: [
+      ["Central Located 3BHK", "/stay/central-located-3bhk"],
+      ["Boho 2 BHK", "/stay/boho-2-bhk"],
+      ["MovieMax 1BHK", "/stay/moviemax-1bhk-majiwada"],
       ["Homestay in Thane", "/homestay-in-thane"],
-      ["Best homestays in Thane", "/best-homestays-in-thane"],
-      ["Serviced apartments", "/guides/serviced-apartment-in-thane"],
-      ["Stay near Mumbai", "/guides/stay-in-thane-for-mumbai-trip"],
+      ["Best homestays, compared", "/best-homestays-in-thane"],
+    ],
+  },
+  {
+    title: "Stays for you",
+    items: [
       ["Group & family stays", "/guides/group-stay-in-thane"],
       ["Couple-friendly stay", "/guides/couple-friendly-stay-in-thane"],
       ["Pet-friendly stay", "/guides/pet-friendly-stay-in-thane"],
+      ["Serviced apartments", "/guides/serviced-apartment-in-thane"],
       ["Staycation in Thane", "/guides/staycation-in-thane"],
       ["Homestay vs hotel", "/guides/homestay-vs-hotel-in-thane"],
     ],
   },
   {
-    title: "Thane & Mumbai guides",
+    title: "Stay by area",
     items: [
       ["Best areas to stay", "/guides/best-areas-to-stay-in-thane"],
-      ["Stay near Thane Station", "/guides/stay-near-thane-station"],
-      ["Stay near Lakeshore Mall", "/guides/stay-near-lakeshore-viviana-mall"],
+      ["Near Thane Station", "/guides/stay-near-thane-station"],
+      ["Near Lakeshore (Viviana) Mall", "/guides/stay-near-lakeshore-viviana-mall"],
+      ["Thane for a Mumbai trip", "/guides/stay-in-thane-for-mumbai-trip"],
+    ],
+  },
+  {
+    title: "Explore Thane",
+    items: [
       ["Things to do in Thane", "/guides/things-to-do-in-thane"],
       ["Mumbai sightseeing", "/guides/mumbai-sightseeing-from-thane"],
       ["Day trips from Thane", "/guides/day-trips-from-thane"],
@@ -35,16 +48,10 @@ const columns = [
     ],
   },
   {
-    title: "Our Stays",
+    title: "Help & contact",
     items: [
-      ["Central Located 3BHK", "/stay/central-located-3bhk"],
-      ["Boho 2 BHK", "/stay/boho-2-bhk"],
-      ["MovieMax 1BHK", "/stay/moviemax-1bhk-majiwada"],
-    ],
-  },
-  {
-    title: "Contact",
-    items: [
+      ["FAQ", "/faq"],
+      ["WhatsApp us", "https://wa.me/917999913023"],
       ["+91 7999913023", "tel:+917999913023"],
       ["info@aaryastays.com", "mailto:info@aaryastays.com"],
     ],
@@ -81,17 +88,20 @@ export function Footer() {
               Female-Friendly Verified
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
             {columns.map((column) => (
               <div key={column.title}>
-                <p className="font-barlow text-[16px] font-medium">{column.title}</p>
-                <ul className="mt-6 space-y-3.5 text-[13px] text-white/70">
+                <p className="font-barlow text-[15px] font-semibold uppercase tracking-[0.08em] text-white">{column.title}</p>
+                <ul className="mt-4 space-y-3 text-[13px] text-white/70">
                   {column.items.map(([label, href]) => (
                     <li key={label}>
                       <a
                         href={href}
+                        {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                        className="hover:text-white"
                         onClick={() => {
-                          if (href.startsWith("tel:")) track("generate_lead", { method: "call", enquire_source: "footer_contact" });
+                          if (href.includes("wa.me")) track("generate_lead", { method: "whatsapp", enquire_source: "footer_contact" });
+                          else if (href.startsWith("tel:")) track("generate_lead", { method: "call", enquire_source: "footer_contact" });
                           else if (href.startsWith("mailto:")) track("generate_lead", { method: "email", enquire_source: "footer_contact" });
                         }}
                       >

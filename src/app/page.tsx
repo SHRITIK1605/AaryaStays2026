@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { HomePage } from "@/components/HomePage";
 import { loadProperties } from "@/lib/properties";
-import { HOME_FAQ } from "@/lib/home-faq";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Re-render hourly so monthly booking counts and stay data stay fresh.
@@ -47,11 +46,6 @@ export default async function Page() {
           url: `${SITE_URL}/stay/${property.slug}`,
           name: property.title,
         })),
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: HOME_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
   };

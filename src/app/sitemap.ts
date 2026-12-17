@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}${HUB.path}`, lastModified: new Date(HUB.updated), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}${BEST.path}`, lastModified: new Date(BEST.updated), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/faq`, lastModified: new Date("2026-12-17"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/guides`, lastModified: new Date(HUB.updated), changeFrequency: "monthly", priority: 0.6 },
     ...GUIDES.map((g) => ({
       url: `${SITE_URL}${g.path}`,

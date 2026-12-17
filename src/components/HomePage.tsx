@@ -1,6 +1,5 @@
 "use client";
 
-import { HOME_FAQ } from "@/lib/home-faq";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { saveStayQuery } from "@/lib/stay-query";
@@ -454,22 +453,6 @@ export function HomePage({ initialProperties }: { initialProperties: Property[] 
         </div>
       </section>
 
-      <section id="faq" className="mx-auto max-w-[880px] px-4 pb-12 pt-4 md:px-0">
-        <h2 className="text-center font-display text-[24px] font-semibold sm:text-[32px] md:text-[40px]">
-          Homestay in Thane: <span className="italic text-pine">your questions</span>
-        </h2>
-        <div className="mt-6 divide-y divide-[#E6DCCB] rounded-[18px] border border-[#E6DCCB] bg-white">
-          {HOME_FAQ.map((f) => (
-            <details key={f.q} className="group p-4 md:p-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold text-ink">
-                {f.q}
-                <span className="text-[20px] leading-none text-pine transition-transform group-open:rotate-45" aria-hidden>+</span>
-              </summary>
-              <p className="mt-2 text-[15px] leading-[1.7] text-[#4a4a4a]">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
       <Footer />
     </div>
   );
