@@ -50,7 +50,7 @@ export function readStayQuery(): StayQuery {
 export function stayMessage(stay: StayQuery, stayName?: string) {
   const guests = stay.guests === 1 ? "1 guest" : `${stay.guests} guests`;
   const where = stayName && stayName !== "general" ? `the ${stayName}` : "Aarya Stays";
-  return `Hi Rohit, I'd like to stay at ${where} from ${formatStayDay(stay.checkIn)} to ${formatStayDay(stay.checkOut)} for ${guests}. Is it available?`;
+  return `Hi Rohit, I'd like to stay at ${where} from ${formatStayDay(stay.checkIn)} to ${formatStayDay(stay.checkOut)} for ${guests}.`;
 }
 
 export const PHONE_TEL = "+917999913023";
