@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useId, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { readStayQuery, stayMessage, STAY_QUERY_EVENT } from "@/lib/stay-query";
 import { Logo } from "./Logo";
@@ -28,6 +28,25 @@ export function useEnquire() {
 
 export function EnquireProvider({ children }: { children: React.ReactNode }) {
   const [request, setRequest] = useState<EnquireRequest | null>(null);
+  const requestRef = useRef<EnquireRequest | null>(null);
+  requestRef.current = request;
+
+  // Someone selecting our phone number anywhere on the site (the Enquire popup, the footer)
+  // and copying it by hand, e.g. long-press > Copy on a phone, counts as a lead too.
+  useEffect(() => {
+    function onCopy() {
+      const digits = (window.getSelection()?.toString() ?? "").replace(/\D/g, "");
+      if (!digits.includes(PHONE_TEL.slice(-10))) return;
+      const open = requestRef.current;
+      track("generate_lead", {
+        method: "copy_phone",
+        enquire_source: open ? open.source ?? "other" : "manual_copy",
+        stay: open?.stay ?? "general",
+      });
+    }
+    document.addEventListener("copy", onCopy);
+    return () => document.removeEventListener("copy", onCopy);
+  }, []);
 
   return (
     <EnquireContext.Provider value={{ openEnquire: (next) => {
@@ -68,9 +87,14 @@ function EnquireDialog({ request, onClose }: { request: EnquireRequest; onClose:
   }, [onClose]);
 
   async function copyPhone() {
-    await navigator.clipboard.writeText(PHONE_DISPLAY);
+    // Count the copy first, so a browser that blocks the clipboard (some in-app browsers) still records it.
     track("generate_lead", { method: "copy_phone", ...leadParams });
     setCopied(true);
+    try {
+      await navigator.clipboard.writeText(PHONE_DISPLAY);
+    } catch {
+      /* clipboard blocked: the number is still on screen to copy by hand */
+    }
   }
 
   return (
