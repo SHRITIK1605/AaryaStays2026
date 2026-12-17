@@ -21,8 +21,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/check-in", destination: "/webcheckin", permanent: true },
-      // Removed listing: send old links and search results to the stays list instead of a 404.
-      { source: "/stay/1-bhk-apartment", destination: "/#stays", permanent: true },
+      // Removed listing: send old links and search results to the closest stay, the other 1BHK.
+      { source: "/stay/1-bhk-apartment", destination: "/stay/moviemax-1bhk-majiwada", permanent: true },
     ];
   },
   // Mehmaaan landing page lives in its own Vercel project; show it at aaryastays.com/mehmaaan

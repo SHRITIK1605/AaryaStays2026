@@ -282,7 +282,7 @@ export function BackToStaysBar({ count, listName }: { count: number; listName: s
     return () => io.disconnect();
   }, []);
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E6DCCB] bg-white/95 px-4 py-3 backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!show}>
+    <div data-bottom-dock className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E6DCCB] bg-white/95 px-4 py-3 backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!show}>
       <a
         href="#stays"
         tabIndex={show ? 0 : -1}

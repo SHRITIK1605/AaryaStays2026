@@ -27,11 +27,18 @@ export async function generateStaticParams() {
   return properties.map((property) => ({ slug: property.slug }));
 }
 
+/** Search-focused page titles (the site name is added by the layout template). */
+const SEO_TITLES: Record<string, string> = {
+  "boho-2-bhk": "Homestay near Thane Station: Boho 2BHK, Sleeps 15",
+  "moviemax-1bhk-majiwada": "Couple-Friendly 1BHK in Thane with Private Projector · MovieMax",
+  "central-located-3bhk": "3BHK for 10 Guests near Viviana Mall & Jupiter Hospital, Thane",
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const stay = await findStay(slug);
   if (!stay) return { title: "Stay not found", robots: { index: false } };
-  const title = `${stay.title} in ${stay.city} · ${stay.bedroomsLabel}, ${stay.maxGuests.replace(/^Up to /i, "up to ")}`;
+  const title = SEO_TITLES[stay.slug] ?? `${stay.title} in ${stay.city} · ${stay.bedroomsLabel}, ${stay.maxGuests.replace(/^Up to /i, "up to ")}`;
   const description = summary(stay);
   const images = [...new Set([...(stay.cardImages || []), ...(stay.gallery || [])])].slice(0, 4).map((src) => ({
     url: absolute(src),

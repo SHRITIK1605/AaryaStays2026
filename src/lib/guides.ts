@@ -11,7 +11,9 @@ export type Block =
   | { type: "faq"; items: { q: string; a: string }[] }
   | { type: "links"; items: { href: string; label: string }[] }
   | { type: "table"; caption: string; head: string[]; rows: string[][] }
-  | { type: "places"; items: Place[] };
+  | { type: "places"; items: Place[] }
+  /** One-line link to a stay at the end of a section, e.g. "Stay 5 minutes from Masunda Lake: see the Boho 2BHK". */
+  | { type: "staylink"; slug: string; text: string };
 
 export type Place = { name: string; image?: string; tag?: string; text: string };
 
@@ -26,6 +28,8 @@ export type Guide = {
   group?: "stay" | "explore";
   updated: string;
   keywords: string[];
+  /** Stay shown in the "Where to stay near here" card half way down the guide. */
+  nearStay?: string;
   blocks: Block[];
 };
 
@@ -472,33 +476,34 @@ export const GUIDES: Guide[] = [
     slug: "things-to-do-in-thane",
     path: "/guides/things-to-do-in-thane",
     title: "Things to do in Thane",
-    metaTitle: "Things to Do in Thane: 15 Lakes, Hills, Temples & Fun Places",
+    metaTitle: "24 Things to Do in Thane (2026): Fun Places, Nightlife, Food & Lakes",
     description:
-      "The best things to do in Thane, with photos: Masunda and Upvan lakes, Yeoor Hills, the Thane Creek flamingos, Kopineshwar Temple, water parks, malls, theatre and food streets.",
+      "Fun things to do in Thane: water parks, bowling and gaming zones, malls, pubs and bars in Hiranandani, famous misal and vada pav, Masunda and Upvan lakes, Yeoor Hills and the flamingos.",
     eyebrow: "EXPLORE THANE",
     group: "explore",
-    updated: "2026-12-11",
-    keywords: ["things to do in Thane", "places to visit in Thane", "Thane tourism", "Thane tourist places", "picnic spots in Thane", "fun places in Thane"],
+    updated: "2026-12-17",
+    nearStay: "boho-2-bhk",
+    keywords: ["things to do in Thane", "places to visit in Thane", "fun places in Thane", "Thane nightlife", "things to do in Thane at night", "amusement park in Thane", "famous food in Thane", "Thane tourist places"],
     blocks: [
       {
         type: "p",
-        text: "Thane is called the city of lakes, and it sits between the forested hills of Sanjay Gandhi National Park and the mangroves of Thane Creek. Here are the local favourites we recommend to our guests, from sunrise walks to water parks and late-night snacks.",
+        text: "Thane is a lot more fun than people expect. In one weekend you can hit a water park, go bowling, shop in some of the biggest malls around Mumbai, eat the city's famous misal pav and end the night at a bar in Hiranandani. And when you want a break, it is still the city of lakes, with Yeoor Hills and the flamingos of Thane Creek close by. Here is our local list, picked by your host Rohit.",
       },
-      { type: "h2", text: "Lakes and nature" },
+      { type: "h2", text: "Popular attractions" },
       {
         type: "places",
         items: [
           {
             name: "Masunda Lake (Talao Pali)",
             image: "/images/places/masunda-lake.webp",
-            tag: "Lake",
-            text: "The city's central lake, with a promenade, boating, street food and evening lights. The heart of old Thane, close to Thane Station.",
+            tag: "Lake & promenade",
+            text: "The heart of old Thane: a lakeside promenade with boating, street food and evening lights, a short walk from Thane Station. Busiest and most fun after sunset.",
           },
           {
             name: "Upvan Lake",
             image: "/images/places/upvan-lake.webp",
             tag: "Lake",
-            text: "A calm lake at the foot of Yeoor Hills with a long lakeside walk. Lovely at sunrise and sunset.",
+            text: "A calm lake at the foot of Yeoor Hills with a long lakeside walk. Lovely at sunrise and sunset, and the venue for art and music festivals.",
           },
           {
             name: "Yeoor Hills",
@@ -510,51 +515,63 @@ export const GUIDES: Guide[] = [
             name: "Thane Creek Flamingo Sanctuary",
             image: "/images/places/flamingos.webp",
             tag: "Birdwatching",
-            text: "Thousands of lesser and greater flamingos feed on the creek in the cooler months, roughly November to May. Seasonal boat rides run from the Airoli side.",
+            text: "Thousands of flamingos feed on the creek in the cooler months, roughly November to May. Seasonal boat rides run from the Airoli side.",
+          },
+          {
+            name: "Kopineshwar Temple",
+            image: "/images/places/kopineshwar-temple.webp",
+            tag: "Temple",
+            text: "One of Thane's oldest Shiva temples, beside Masunda Lake. Colourful and crowded on Mahashivratri.",
           },
           {
             name: "Ghodbunder Fort",
             image: "/images/places/ghodbunder-fort.webp",
             tag: "Fort",
-            text: "A small hilltop fort above Ghodbunder village with views over the Ulhas river creek. A short climb, best in the evening.",
+            text: "A small hilltop fort above Ghodbunder village with views over the creek. A short climb, best in the evening.",
           },
         ],
       },
-      { type: "h2", text: "Temples and culture" },
-      {
-        type: "places",
-        items: [
-          {
-            name: "Kopineshwar Temple",
-            image: "/images/places/kopineshwar-temple.webp",
-            tag: "Temple",
-            text: "One of Thane's oldest Shiva temples, beside Masunda Lake. Busy and colourful on Mahashivratri.",
-          },
-          {
-            name: "Gadkari Rangayatan",
-            tag: "Theatre",
-            text: "Thane's much-loved auditorium on the banks of Masunda Lake, staging Marathi plays, concerts and comedy.",
-          },
-        ],
-      },
-      { type: "h2", text: "Fun with family and kids" },
+      { type: "staylink", slug: "boho-2-bhk", text: "Stay 5 minutes from Masunda Lake: see the Boho 2BHK" },
+      { type: "h2", text: "Amusement and water parks" },
       {
         type: "places",
         items: [
           {
             name: "Tikuji-ni-Wadi",
             image: "/images/near-waterpark.webp",
-            tag: "Water & amusement park",
-            text: "A long-running amusement and water park off Ghodbunder Road, with rides, wave pools and a dinosaur park.",
+            tag: "Amusement & water park",
+            text: "Thane's classic day out off Ghodbunder Road: rides, wave pools, slides and a dinosaur park. Plan a full day.",
           },
           {
             name: "Suraj Water Park",
             tag: "Water park",
-            text: "A big water park on Ghodbunder Road with slides and pools for all ages. Best on a hot day.",
+            text: "A big water park on Ghodbunder Road with slides and pools for all ages. Best on a hot day; go early on weekends.",
           },
         ],
       },
-      { type: "h2", text: "Shopping and food" },
+      { type: "staylink", slug: "moviemax-1bhk-majiwada", text: "Closest to Ghodbunder Road: see the MovieMax 1BHK in Majiwada" },
+      { type: "h2", text: "Bowling, gaming and indoor fun" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Timezone (R Mall and Korum Mall)",
+            tag: "Arcade & bowling",
+            text: "Arcade games, bumper cars and VR. The R Mall centre also has bowling. A good rainy-day plan with kids or friends.",
+          },
+          {
+            name: "The Game Palacio",
+            tag: "Bowling & trampoline",
+            text: "Bowling, a trampoline park and a restaurant under one roof near Lakeshore (Viviana) Mall. Popular for birthdays and group nights out.",
+          },
+          {
+            name: "Movies in the malls",
+            tag: "Cinema",
+            text: "Lakeshore (Viviana) Mall and Korum Mall both have multiplexes. Book the late show and walk out to the food court.",
+          },
+        ],
+      },
+      { type: "h2", text: "Malls and shopping" },
       {
         type: "places",
         items: [
@@ -562,29 +579,89 @@ export const GUIDES: Guide[] = [
             name: "Lakeshore (Viviana) Mall",
             image: "/images/near-mall.webp",
             tag: "Mall",
-            text: "Thane's biggest mall on the Eastern Express Highway: brands, food court, restaurants and a multiplex. Still widely called Viviana Mall.",
+            text: "Thane's biggest mall on the Eastern Express Highway: brands, a food court, restaurants and a multiplex. Still widely called Viviana Mall.",
           },
           {
             name: "Korum Mall",
             tag: "Mall",
-            text: "A family mall on the Eastern Express Highway near Cadbury Junction, with a hypermarket and cinema.",
+            text: "A family mall near Cadbury Junction with a hypermarket, cinema and gaming zone.",
+          },
+          {
+            name: "R Mall",
+            tag: "Mall",
+            text: "A neighbourhood mall on Ghodbunder Road, handy for the Timezone bowling alley and a quick meal.",
           },
           {
             name: "Ram Maruti Road and Gokhale Road",
             image: "/images/near-station.webp",
-            tag: "Street shopping & food",
-            text: "Thane's busiest shopping streets near the station: clothes, sweets, chaat, vada pav and cafés, busy late into the evening.",
+            tag: "Street shopping",
+            text: "Thane's busiest shopping streets near the station: clothes, sweets, chaat and cafés, buzzing late into the evening.",
           },
         ],
       },
-      { type: "h2", text: "Local food to try" },
+      { type: "staylink", slug: "central-located-3bhk", text: "Walk to Lakeshore (Viviana) Mall: see the Central Located 3BHK" },
+      { type: "h2", text: "Nightlife: pubs, bars and late nights" },
       {
-        type: "ul",
+        type: "places",
         items: [
-          "Misal pav: Thane is famous for spicy misal, and locals queue for it at breakfast.",
-          "Vada pav and chaat around Thane Station and Masunda Lake.",
-          "Seafood thalis and Malvani food in Thane West and on Ghodbunder Road.",
-          "Cafés and pubs near Lakeshore Mall and on Ghodbunder Road.",
+          {
+            name: "Hiranandani Meadows and Hiranandani Estate",
+            tag: "Bars & cafés",
+            text: "Thane's busiest going-out area: rows of bars, gastropubs and cafés along the high streets. Weekend nights get lively.",
+          },
+          {
+            name: "Ghodbunder Road",
+            tag: "Lounges & restaurants",
+            text: "Rooftop restaurants, lounges and late-night dining spread along the highway towards Kasarvadavali.",
+          },
+          {
+            name: "Masunda Lake after dark",
+            tag: "Late-night food",
+            text: "For a no-alcohol night out, the lake promenade and Ram Maruti Road keep the snack stalls and dessert shops busy late.",
+          },
+        ],
+      },
+      { type: "staylink", slug: "moviemax-1bhk-majiwada", text: "Prefer a night in? A private projector and recliners: see the MovieMax 1BHK" },
+      { type: "h2", text: "Famous food and restaurants" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Mamledar Misal",
+            tag: "Misal pav",
+            text: "The most famous misal in Thane, near Talao Pali. Fiery, cheap and worth the queue at breakfast.",
+          },
+          {
+            name: "Kunj Vihar",
+            tag: "Vada pav",
+            text: "A Thane Station institution for vada pav. Grab one on the way in or out of the station.",
+          },
+          {
+            name: "Prashant Corner",
+            tag: "Sweets & farsan",
+            text: "Thane's best-known sweet shop chain. Pick up mithai and namkeen to take home.",
+          },
+          {
+            name: "Panchpakhadi street food",
+            tag: "Street food",
+            text: "Evening street-food lanes near the Thane Municipal Corporation offices: chaat, dosa, sandwiches and more.",
+          },
+          {
+            name: "Malvani and seafood thalis",
+            tag: "Coastal food",
+            text: "Thane West and Ghodbunder Road have plenty of Malvani and seafood restaurants. Order the fish thali.",
+          },
+        ],
+      },
+      { type: "h2", text: "Theatre and culture" },
+      {
+        type: "places",
+        items: [
+          {
+            name: "Gadkari Rangayatan",
+            tag: "Theatre",
+            text: "Thane's much-loved auditorium on Masunda Lake, staging Marathi plays, concerts and stand-up comedy. Check what's on the week you visit.",
+          },
         ],
       },
       { type: "h2", text: "Further afield" },
@@ -596,22 +673,28 @@ export const GUIDES: Guide[] = [
           { href: "/guides/staycation-in-thane", label: "Staycation in Thane" },
         ],
       },
-      { type: "h2", text: "Where to stay" },
-      { type: "stays" },
       {
         type: "faq",
         items: [
           {
+            q: "What are the most fun things to do in Thane?",
+            a: "A day at Tikuji-ni-Wadi or Suraj Water Park, bowling at Timezone (R Mall) or The Game Palacio, shopping and a movie at Lakeshore (Viviana) Mall, misal at Mamledar, and an evening at Masunda Lake or the bars of Hiranandani Meadows.",
+          },
+          {
+            q: "What can you do in Thane at night?",
+            a: "Go out in Hiranandani Meadows and Hiranandani Estate (bars, gastropubs and cafés), eat at the rooftop restaurants on Ghodbunder Road, catch a late movie at Lakeshore or Korum Mall, or walk Masunda Lake for late-night snacks.",
+          },
+          {
+            q: "Which is the best amusement park in Thane?",
+            a: "Tikuji-ni-Wadi off Ghodbunder Road is the best known, with rides, water slides and a dinosaur park. Suraj Water Park, also on Ghodbunder Road, is the other big water park.",
+          },
+          {
+            q: "What food is Thane famous for?",
+            a: "Misal pav (Mamledar Misal is the most famous), vada pav near Thane Station, sweets from Prashant Corner and Malvani seafood.",
+          },
+          {
             q: "What is Thane famous for?",
-            a: "Its many lakes (including Masunda and Upvan), Yeoor Hills on the edge of Sanjay Gandhi National Park, the flamingos of Thane Creek, and its misal pav.",
-          },
-          {
-            q: "When is the best time to see flamingos in Thane?",
-            a: "Roughly November to May, when large flocks feed on the mudflats of Thane Creek.",
-          },
-          {
-            q: "What are the best places to visit in Thane with kids?",
-            a: "Tikuji-ni-Wadi and Suraj Water Park on Ghodbunder Road, boating at Masunda Lake, and the flamingo boat rides in season.",
+            a: "Its many lakes (including Masunda and Upvan), Yeoor Hills on the edge of Sanjay Gandhi National Park, the flamingos of Thane Creek, big malls and its misal pav.",
           },
         ],
       },

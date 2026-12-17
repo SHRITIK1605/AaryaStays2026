@@ -35,8 +35,11 @@ function HostCard({ stay, onContact }: { stay: Property; onContact: () => void }
         </p>
         <p className="mt-1 text-[11px] leading-none text-[#64748b] sm:text-[13px]">{stay.hostNote}</p>
       </div>
-      <button type="button" onClick={onContact} className="shrink-0 whitespace-nowrap rounded-[10px] border border-[#203321]/50 bg-sage/30 px-2.5 py-2 text-[12px] font-medium leading-none text-[#474732]">
-        Contact Host
+      <button type="button" onClick={onContact} className="contact-cta flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[12px] px-4 py-2.5 text-[14px] font-semibold leading-none text-white transition-transform active:scale-[0.97] sm:text-[15px]">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V5.5Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+        </svg>
+        Contact host
       </button>
     </div>
   );
@@ -57,7 +60,6 @@ export function PropertyView({
   const [warm, setWarm] = useState<number | null>(null);
   const { openEnquire } = useEnquire();
   const hostRef = useRef<HTMLDivElement>(null);
-  const [showDock, setShowDock] = useState(false);
   const contactHost = (source: string) => () => openEnquire({ stay: stay.title, source });
   const photoBrowsed = useRef(false);
   function showPhoto(next: number | ((value: number) => number)) {
@@ -67,15 +69,6 @@ export function PropertyView({
     }
     setIndex(next);
   }
-  useEffect(() => {
-    const el = hostRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setShowDock(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
   useEffect(() => {
     track("view_item", { item_id: property.slug, item_name: property.title, item_category: property.bedroomsLabel });
   }, [property.slug, property.title, property.bedroomsLabel]);
@@ -90,7 +83,7 @@ export function PropertyView({
   }
 
   return (
-    <div className="bg-cream text-ink">
+    <div className="bg-cream text-ink" data-stay-name={stay.title}>
       <Navbar search={<StaySearch onSearch={search} />} desktopSearch={<StaySearch appearance="dock" onSearch={search} />} />
       <main className="mx-auto max-w-[1240px] px-4 pt-3 md:px-0">
         <div className="flex flex-col gap-3">
@@ -206,8 +199,8 @@ export function PropertyView({
       <Footer />
       <div className="h-[76px] lg:hidden" aria-hidden />
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E1DCD4] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] backdrop-blur transition-transform duration-300 lg:hidden ${showDock ? "translate-y-0" : "translate-y-full"}`}
-        aria-hidden={!showDock}
+        data-bottom-dock
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E1DCD4] bg-white/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden"
       >
         <HostCard stay={stay} onContact={contactHost("host_card_sticky_bar")} />
       </div>

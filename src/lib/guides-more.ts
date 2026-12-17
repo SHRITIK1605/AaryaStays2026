@@ -345,6 +345,7 @@ export const EXPLORE_GUIDES: Guide[] = [
       "The best of Mumbai on day trips from Thane: Gateway of India, Marine Drive, CSMT, Elephanta Caves, Haji Ali, Siddhivinayak, the Sea Link, Juhu and Kanheri Caves.",
     eyebrow: "MUMBAI SIGHTSEEING",
     group: "explore",
+    nearStay: "boho-2-bhk",
     updated: UPDATED,
     keywords: [
       "Mumbai sightseeing",
@@ -386,6 +387,7 @@ export const EXPLORE_GUIDES: Guide[] = [
           },
         ],
       },
+      { type: "staylink", slug: "boho-2-bhk", text: "Catch the CSMT train from Thane Station: see the Boho 2BHK" },
       { type: "h2", text: "Day 2: Temples, sea and suburbs" },
       {
         type: "places",
@@ -436,7 +438,7 @@ export const EXPLORE_GUIDES: Guide[] = [
         type: "p",
         text: "For the most train trips, stay near Thane Station. For driving, choose a flat with free parking.",
       },
-      { type: "stays" },
+      { type: "staylink", slug: "boho-2-bhk", text: "Fast trains from Thane Station: see the Boho 2BHK, 5 minutes' walk away" },
       {
         type: "faq",
         items: [
@@ -465,6 +467,7 @@ export const EXPLORE_GUIDES: Guide[] = [
       "The best day trips and weekend getaways from Thane: Lonavala, Matheran, Karjat, Igatpuri, Mahuli Fort, Vajreshwari, Titwala, Ambernath's ancient Shiva temple and the Palghar coast.",
     eyebrow: "DAY TRIPS",
     group: "explore",
+    nearStay: "boho-2-bhk",
     updated: UPDATED,
     keywords: [
       "day trips from Thane",
@@ -506,6 +509,7 @@ export const EXPLORE_GUIDES: Guide[] = [
           },
         ],
       },
+      { type: "staylink", slug: "boho-2-bhk", text: "Central line trains to Karjat and Kasara leave from Thane Station: see the Boho 2BHK" },
       { type: "h2", text: "Forts and treks" },
       {
         type: "places",
@@ -556,7 +560,7 @@ export const EXPLORE_GUIDES: Guide[] = [
         type: "p",
         text: "After a long day out, a homestay with a kitchen, a washing machine and separate bedrooms beats squeezing into a hotel room. Our flats with free parking suit road trips best.",
       },
-      { type: "stays" },
+      { type: "staylink", slug: "central-located-3bhk", text: "Coming back with a big group? See the Central Located 3BHK for 10" },
       {
         type: "faq",
         items: [

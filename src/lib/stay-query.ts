@@ -47,7 +47,16 @@ export function readStayQuery(): StayQuery {
   return defaultStayQuery();
 }
 
-export function stayMessage(stay: StayQuery) {
+export function stayMessage(stay: StayQuery, stayName?: string) {
   const guests = stay.guests === 1 ? "1 guest" : `${stay.guests} guests`;
-  return `Hi Rohit, I am looking to stay at Aarya Stays from ${formatStayDay(stay.checkIn)} to ${formatStayDay(stay.checkOut)}.`;
+  const where = stayName && stayName !== "general" ? `the ${stayName}` : "Aarya Stays";
+  return `Hi Rohit, I'd like to stay at ${where} from ${formatStayDay(stay.checkIn)} to ${formatStayDay(stay.checkOut)} for ${guests}. Is it available?`;
+}
+
+export const PHONE_TEL = "+917999913023";
+export const PHONE_DISPLAY = "+91 7999913023";
+
+/** WhatsApp chat link with the visitor's dates, guests and (optionally) the stay filled in. */
+export function whatsappHref(stayName?: string) {
+  return `https://wa.me/${PHONE_TEL.replace("+", "")}?text=${encodeURIComponent(stayMessage(readStayQuery(), stayName))}`;
 }
