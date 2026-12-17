@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { GuideView } from "@/components/GuideView";
 import { BEST } from "@/lib/guides";
@@ -18,7 +19,10 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(BEST, properties)) }} />
-      <GuideView guide={BEST} stays={properties} />
+      {/* Own boundary: if the page ever re-draws in the browser, the structured data above is left alone (no duplicates for Google). */}
+      <Suspense>
+        <GuideView guide={BEST} stays={properties} />
+      </Suspense>
     </>
   );
 }

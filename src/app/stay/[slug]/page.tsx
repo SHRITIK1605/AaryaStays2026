@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PropertyView } from "@/components/PropertyView";
@@ -110,7 +111,10 @@ export default async function StayPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PropertyView property={property} />
+      {/* Own boundary: if the page ever re-draws in the browser, the structured data above is left alone (no duplicates for Google). */}
+      <Suspense>
+        <PropertyView property={property} />
+      </Suspense>
     </>
   );
 }
