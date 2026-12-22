@@ -6,8 +6,8 @@ import { ALL_GUIDES, EXPLORE_GROUP, STAY_GROUP } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Thane & Mumbai Travel Guides: Where to Stay, What to Do · Aarya Stays" },
-  description: "Local guides to staying in Thane and visiting Mumbai: best areas, serviced apartments, couple, pet and group stays, things to do, Mumbai sightseeing and day trips.",
+  title: { absolute: "Thane Guides: Where to Stay & What to Do · Aarya Stays" },
+  description: "Local guides to staying in Thane and visiting Mumbai: best areas, serviced apartments, couple, pet and group stays, fun things, Mumbai sightseeing and day trips.",
   alternates: { canonical: "/guides" },
 };
 

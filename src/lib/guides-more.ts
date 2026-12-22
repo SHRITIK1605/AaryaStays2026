@@ -10,7 +10,7 @@ export const STAY_GUIDES: Guide[] = [
     slug: "serviced-apartment-in-thane",
     path: "/guides/serviced-apartment-in-thane",
     title: "Serviced apartments and furnished flats in Thane",
-    metaTitle: "Serviced Apartment in Thane: Furnished Flats by Day, Week or Month",
+    metaTitle: "Serviced Apartments in Thane by Day, Week or Month",
     description:
       "Need a furnished flat in Thane for a few days, weeks or a month? Private 1, 2 and 3 BHK serviced apartments with a kitchen, Wi-Fi, AC and a washing machine.",
     eyebrow: "SERVICED APARTMENTS",
@@ -84,9 +84,9 @@ export const STAY_GUIDES: Guide[] = [
     slug: "stay-in-thane-for-mumbai-trip",
     path: "/guides/stay-in-thane-for-mumbai-trip",
     title: "Staying in Thane for a Mumbai trip",
-    metaTitle: "Homestay Near Mumbai: Why Stay in Thane for Your Mumbai Trip",
+    metaTitle: "Stay in Thane for a Mumbai Trip: Homestay Near Mumbai",
     description:
-      "Looking for a homestay near Mumbai? Thane gives families and groups more space for the money, local trains straight to CSMT, and quick road links to the rest of the city.",
+      "Looking for a homestay near Mumbai? Thane gives families and groups more space for the money, direct local trains to CSMT and quick road links across the city.",
     eyebrow: "STAY NEAR MUMBAI",
     group: "stay",
     updated: UPDATED,
@@ -160,7 +160,7 @@ export const STAY_GUIDES: Guide[] = [
     slug: "couple-friendly-stay-in-thane",
     path: "/guides/couple-friendly-stay-in-thane",
     title: "Couple-friendly stays in Thane",
-    metaTitle: "Couple-Friendly Stay in Thane: Private 1 BHK with a Home Theatre",
+    metaTitle: "Couple-Friendly Stay in Thane with a Home Theatre",
     description:
       "A private, couple-friendly stay in Thane: a whole 1 BHK in Majiwada with its own projector and recliners, self-contained and quiet, with free parking.",
     eyebrow: "FOR COUPLES",
@@ -222,7 +222,7 @@ export const STAY_GUIDES: Guide[] = [
     slug: "pet-friendly-stay-in-thane",
     path: "/guides/pet-friendly-stay-in-thane",
     title: "Pet-friendly stay in Thane",
-    metaTitle: "Pet-Friendly Stay in Thane: 2 BHK Homestay Near Thane Station",
+    metaTitle: "Pet-Friendly Stay in Thane: 2BHK Near Thane Station",
     description:
       "Travelling with your dog or cat? The Boho 2 BHK near Thane Station welcomes one pet, with two bedrooms, a kitchen and Masunda Lake a short walk away.",
     eyebrow: "PET FRIENDLY",
@@ -273,7 +273,7 @@ export const STAY_GUIDES: Guide[] = [
     slug: "staycation-in-thane",
     path: "/guides/staycation-in-thane",
     title: "Staycation in Thane: movie nights and weekend breaks",
-    metaTitle: "Staycation in Thane & Near Mumbai: Private Flats for a Weekend Break",
+    metaTitle: "Staycation in Thane: Private Flats for a Weekend",
     description:
       "Plan a staycation in Thane: a private movie-night flat, a family 3 BHK near Lakeshore Mall or a group flat by Masunda Lake, plus what to do nearby.",
     eyebrow: "STAYCATION",
@@ -340,9 +340,9 @@ export const EXPLORE_GUIDES: Guide[] = [
     slug: "mumbai-sightseeing-from-thane",
     path: "/guides/mumbai-sightseeing-from-thane",
     title: "Mumbai sightseeing from Thane",
-    metaTitle: "Mumbai Sightseeing from Thane: Top Places & How to Get There",
+    metaTitle: "Mumbai Sightseeing from Thane: Top Places & How to Go",
     description:
-      "The best of Mumbai on day trips from Thane: Gateway of India, Marine Drive, CSMT, Elephanta Caves, Haji Ali, Siddhivinayak, the Sea Link, Juhu and Kanheri Caves.",
+      "The best of Mumbai on day trips from Thane: Gateway of India, Marine Drive, CSMT, Elephanta Caves, Haji Ali, Siddhivinayak, the Sea Link, Juhu, Kanheri Caves.",
     eyebrow: "MUMBAI SIGHTSEEING",
     group: "explore",
     nearStay: "boho-2-bhk",
@@ -462,9 +462,9 @@ export const EXPLORE_GUIDES: Guide[] = [
     slug: "day-trips-from-thane",
     path: "/guides/day-trips-from-thane",
     title: "Day trips and weekend getaways from Thane",
-    metaTitle: "Day Trips from Thane: Lonavala, Matheran, Igatpuri & More",
+    metaTitle: "Day Trips from Thane: Lonavala, Matheran, Igatpuri",
     description:
-      "The best day trips and weekend getaways from Thane: Lonavala, Matheran, Karjat, Igatpuri, Mahuli Fort, Vajreshwari, Titwala, Ambernath's ancient Shiva temple and the Palghar coast.",
+      "The best day trips and weekend getaways from Thane: Lonavala, Matheran, Karjat, Igatpuri, Mahuli Fort, Vajreshwari, Titwala, Ambernath's temple and the coast.",
     eyebrow: "DAY TRIPS",
     group: "explore",
     nearStay: "boho-2-bhk",

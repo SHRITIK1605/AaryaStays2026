@@ -108,8 +108,10 @@ export function PropertyView({
         </div>
         <div className="mt-8 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="whitespace-nowrap font-display text-[20px] leading-none tracking-[-0.2px] sm:text-[28px] md:text-[36px]">{title}</h1>
-            <p className="mt-1 truncate text-[12px] leading-tight text-pine sm:text-[14px]">{area}</p>
+            <h1>
+              <span className="block whitespace-nowrap font-display text-[20px] leading-none tracking-[-0.2px] sm:text-[28px] md:text-[36px]">{title}</span>
+              <span className="mt-1 block truncate text-[12px] font-normal leading-tight text-pine sm:text-[14px]">{area}</span>
+            </h1>
           </div>
           <div className="shrink-0 text-right">
             <p className="font-display text-[20px] font-semibold leading-none sm:text-[28px] md:text-[36px]">★ {stay.rating.toFixed(1)}</p>
@@ -130,10 +132,11 @@ export function PropertyView({
             <p className="text-[14px] italic text-pine">About the stay</p>
             <h2 className="font-display text-[32px]">Why You’ll Love This Stay</h2>
             <p className="mt-3 text-[15px] font-semibold leading-[1.9]">{stay.tagline || `A comfortable home in ${stay.city}, made for easy stays.`}</p>
-            <p className="text-[15px] leading-[1.9] text-mist">
-              {more ? stay.description : stay.description.slice(0, 140)}
+            {/* Full text is always in the page (Google reads it); it is only visually clamped until "Read More". */}
+            <p className={`text-[15px] leading-[1.9] text-mist ${more ? "" : "line-clamp-2"}`}>{stay.description}</p>
+            <p>
               {stay.description.length > 140 && (
-                <button type="button" className="ml-2 font-bold text-clay underline" onClick={() => setMore((value) => !value)}>
+                <button type="button" className="text-[15px] font-bold text-clay underline" onClick={() => setMore((value) => !value)}>
                   {more ? "Show less" : "Read More →"}
                 </button>
               )}

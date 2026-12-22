@@ -44,7 +44,7 @@ export const HUB: Guide = {
   title: "Homestays in Thane",
   metaTitle: "Homestay in Thane: Private 1, 2 & 3 BHK Flats · Aarya Stays",
   description:
-    "Looking for a homestay in Thane? Book a whole private 1, 2 or 3 BHK flat in Thane West with AC, Wi-Fi, a full kitchen and a Superhost who replies within an hour.",
+    "Looking for a homestay in Thane? Book a whole private 1, 2 or 3 BHK flat in Thane West with AC, Wi-Fi, a full kitchen and a Superhost who replies in an hour.",
   eyebrow: "HOMESTAY IN THANE",
   updated: UPDATED,
   keywords: ["homestay in Thane", "homestays in Thane", "serviced apartment Thane", "Thane West homestay", "private flat on rent for a few days in Thane"],
@@ -263,7 +263,7 @@ export const GUIDES: Guide[] = [
     title: "Best areas to stay in Thane",
     metaTitle: "Best Areas to Stay in Thane (Local Guide)",
     description:
-      "A local's guide to the best areas to stay in Thane, from Thane Station and Masunda Lake to Lakeshore (Viviana) Mall, Majiwada and Ghodbunder Road, and who each area suits.",
+      "A local's guide to the best areas to stay in Thane: Thane Station and Masunda Lake, Lakeshore (Viviana) Mall, Majiwada and Ghodbunder Road, and who each suits.",
     eyebrow: "THANE AREA GUIDE",
     updated: UPDATED,
     keywords: ["best area to stay in Thane", "where to stay in Thane", "best location to stay in Thane"],
@@ -475,15 +475,15 @@ export const GUIDES: Guide[] = [
   {
     slug: "things-to-do-in-thane",
     path: "/guides/things-to-do-in-thane",
-    title: "Things to do in Thane",
-    metaTitle: "24 Things to Do in Thane (2026): Fun Places, Nightlife, Food & Lakes",
+    title: "Things to do and places to visit in Thane",
+    metaTitle: "Things to Do & Places to Visit in Thane (2026)",
     description:
-      "Fun things to do in Thane: water parks, bowling and gaming zones, malls, pubs and bars in Hiranandani, famous misal and vada pav, Masunda and Upvan lakes, Yeoor Hills and the flamingos.",
+      "24 fun things to do and places to visit in Thane: water parks, bowling, malls, Hiranandani bars, famous misal, Masunda and Upvan lakes, Yeoor Hills, flamingos.",
     eyebrow: "EXPLORE THANE",
     group: "explore",
     updated: "2026-12-17",
     nearStay: "boho-2-bhk",
-    keywords: ["things to do in Thane", "places to visit in Thane", "fun places in Thane", "Thane nightlife", "things to do in Thane at night", "amusement park in Thane", "famous food in Thane", "Thane tourist places"],
+    keywords: ["things to do in Thane", "places to visit in Thane", "places to visit near Thane station", "best places to visit in Thane with family", "fun places in Thane", "Thane nightlife", "things to do in Thane at night", "amusement park in Thane", "famous food in Thane", "Thane tourist places"],
     blocks: [
       {
         type: "p",

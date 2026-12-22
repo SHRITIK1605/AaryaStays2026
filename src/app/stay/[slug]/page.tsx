@@ -30,8 +30,8 @@ export async function generateStaticParams() {
 /** Search-focused page titles (the site name is added by the layout template). */
 const SEO_TITLES: Record<string, string> = {
   "boho-2-bhk": "Homestay near Thane Station: Boho 2BHK, Sleeps 15",
-  "moviemax-1bhk-majiwada": "Couple-Friendly 1BHK in Thane with Private Projector · MovieMax",
-  "central-located-3bhk": "3BHK for 10 Guests near Viviana Mall & Jupiter Hospital, Thane",
+  "moviemax-1bhk-majiwada": "Couple-Friendly 1BHK with Projector, Thane",
+  "central-located-3bhk": "3BHK for 10 Guests near Viviana Mall, Thane",
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

@@ -167,7 +167,7 @@ export function GuideView({ guide, stays }: { guide: Guide; stays: Property[] })
   const updated = new Date(guide.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return (
     <div className="bg-cream text-ink">
-      <GuideNavbar />
+      <GuideNavbar hideSearch={guide.group === "explore"} />
       <main className="mx-auto max-w-[1120px] px-4 pb-24 pt-4 md:pb-16 md:pt-6">
         <nav aria-label="Breadcrumb" className="text-[13px] text-mist">
           <Link href="/" className="hover:text-pine">Home</Link>

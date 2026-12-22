@@ -6,7 +6,7 @@ import { FAQ } from "@/lib/faq";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQ: Homestays in Thane, Prices, Check-in, Parking & Pets",
+  title: "FAQ: Thane Homestay Prices, Check-in, Parking & Pets",
   description: "Answers to common questions about Aarya Stays homestays in Thane: price, check-in and check-out times, parking, couples, pets, cancellation and booking.",
   alternates: { canonical: "/faq" },
 };
