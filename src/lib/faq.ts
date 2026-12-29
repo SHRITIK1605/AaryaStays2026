@@ -44,4 +44,8 @@ export const FAQ: { q: string; a: string }[] = [
     q: "How do I book or ask a question?",
     a: "Message us on WhatsApp or call +91 7999913023. Rohit, the host, usually replies within an hour.",
   },
+  {
+    q: "Are these the same flats as on Airbnb?",
+    a: "Yes. Our three Thane flats are also listed on Airbnb under the same host, Rohit. You can book them there, or message Rohit directly on WhatsApp to ask about dates and book with him.",
+  },
 ];

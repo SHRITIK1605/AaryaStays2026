@@ -399,12 +399,12 @@ export const GUIDES: Guide[] = [
     slug: "stay-near-lakeshore-viviana-mall",
     path: "/guides/stay-near-lakeshore-viviana-mall",
     title: "Staying near Lakeshore (Viviana) Mall and Jupiter Hospital",
-    metaTitle: "Stay near Viviana Mall & Jupiter Hospital, Thane",
+    metaTitle: "Hotels & Homestays near Viviana Mall, Thane",
     description:
       "A private 3 BHK homestay about 300 m from Lakeshore (Viviana) Mall and next to Jupiter Hospital in Thane West, with parking, Wi-Fi, AC and a kitchen.",
     eyebrow: "NEAR LAKESHORE MALL",
     updated: UPDATED,
-    keywords: ["stay near Viviana Mall", "hotel near Jupiter Hospital Thane", "stay near Lakeshore Mall Thane"],
+    keywords: ["hotels near Viviana Mall Thane", "stay near Viviana Mall", "hotel near Jupiter Hospital Thane", "stay near Lakeshore Mall Thane"],
     blocks: [
       {
         type: "p",
